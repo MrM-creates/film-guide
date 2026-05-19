@@ -42,6 +42,9 @@ module.exports = async function handler(request, response) {
                   "Erzeuge faktenbasierte, kurze und ansprechende Admin-Vorschlaege.",
                   "Trenne belegte technische Fakten von Interpretation.",
                   "Erfinde keine harten technischen Werte. Wenn etwas unsicher ist, markiere review_needed und ergaenze review_notes.",
+                  "Bestimme Marke, Name, Filmtyp und Prozess bevorzugt aus Dateiname, Titel/Kopfbereich und ausdruecklichen Produktzeilen.",
+                  "Ignoriere Markennamen oder Begriffe wie Fuji, Reversal, Slide oder E-6, wenn sie nur in Scanner-, Labor- oder Workflow-Hinweisen vorkommen.",
+                  "C41/C-41 colour/color negative ist Color Negative, auch wenn ein spaeterer Scan-Workflow Reversal oder Slide erwaehnt.",
                   "Ton: menschlich, praktisch, bildorientiert, nicht werblich, nicht technisch trocken."
                 ].join(" ")
               }

@@ -1373,24 +1373,38 @@ function buildFactsheetProposal(text, sourceName) {
       brand: getEvidence(compact, [brand]) || "Aus Quelle/Dateiname abgeleitet",
       name: getEvidence(compact, [name]) || "Aus Quelle/Dateiname abgeleitet",
       iso_box: getEvidence(compact, [`ISO ${iso}`, `ASA ${iso}`, `EI ${iso}`, String(iso)]) || "Aus Name oder Film-Speed-Tabelle abgeleitet",
-      film_type: getEvidence(compact, ["color negative", "black-and-white", "black and white", "panchromatic", "reversal", "slide"]),
-      process: getEvidence(compact, [process, "Process C-41", "E-6", "black-and-white"]),
+      film_type: getEvidence(compact, ["colour negative", "color negative", "black-and-white", "black and white", "panchromatic", "colour reversal", "color reversal", "slide film"]),
+      process: getEvidence(compact, [process, "C41", "Process C-41", "E-6", "black-and-white"]),
       formats: formats.length ? `Erkannt: ${formats.join(", ")}` : ""
     }
   };
 }
 
 function inferBrand(text, sourceName) {
-  const value = `${sourceName} ${text}`;
   const brands = [
     ["CineStill", /cinestill/i],
     ["Fujifilm", /fuji|fujifilm|fujichrome/i],
     ["Ilford", /ilford/i],
     ["Kodak", /kodak/i],
+    ["Harman", /harman(?:\s+photo)?/i],
     ["Foma", /foma|fomapan/i],
     ["Lomography", /lomography/i]
   ];
-  return brands.find(([, pattern]) => pattern.test(value))?.[0] || "";
+  const source = String(sourceName || "");
+  const lead = String(text || "").slice(0, 1800);
+  const full = `${sourceName} ${text}`;
+  const scored = brands
+    .map(([brand, pattern]) => {
+      let score = 0;
+      if (pattern.test(source)) score += 100;
+      if (pattern.test(lead)) score += 30;
+      if (pattern.test(full)) score += 1;
+      return { brand, score };
+    })
+    .filter(result => result.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored[0]?.brand || "";
 }
 
 function inferFilmName(text, sourceName, brand) {
@@ -1402,6 +1416,7 @@ function inferFilmName(text, sourceName, brand) {
     .replace(/^Fujifilm\s+/i, "")
     .trim();
   const known = [
+    ["Phoenix 200", /phoenix\s*200/i],
     ["HP5 Plus", /hp5\s*plus/i],
     ["FP4 Plus", /fp4\s*plus/i],
     ["Delta 3200", /delta\s*3200/i],
@@ -1459,16 +1474,19 @@ function inferIso(text, sourceName, name) {
 
 function inferFilmType(text, sourceName, name) {
   const value = `${sourceName} ${name} ${text}`;
-  if (/reversal|slide|transparency|e-6|e6|velvia|provia/i.test(value)) return "Slide";
   if (/black[-\s]?and[-\s]?white|black & white|panchromatic|monochrome|b&w|hp5|fp4|tri[-\s]?x|delta|fomapan/i.test(value)) return "B&W";
+  if (/colo[u]?r\s+reversal|reversal\s+film|slide\s+film|transparency\s+film|e-6|e6|velvia|provia/i.test(value)) return "Slide";
+  if (/colo[u]?r\s+negative|negative\s+film|c-?41\s+process\s+colo[u]?r\s+film|c-?41\s+colo[u]?r\s+film|phoenix\s*200/i.test(value)) return "Color Negative";
   return "Color Negative";
 }
 
 function inferProcess(text, filmType) {
+  if (filmType === "B&W") return "B&W";
+  if (filmType === "Slide") return "E-6";
   if (/ecn-2|ecn2/i.test(text)) return "ECN-2";
-  if (/c-41|c41|color negative/i.test(text)) return "C-41";
+  if (/c-41|c41|colo[u]?r negative|c-?41\s+process\s+colo[u]?r\s+film/i.test(text)) return "C-41";
   if (/e-6|e6|reversal|slide/i.test(text)) return "E-6";
-  return filmType === "B&W" ? "B&W" : filmType === "Slide" ? "E-6" : "C-41";
+  return "C-41";
 }
 
 function inferFormats(text, sourceName, name) {
@@ -1479,6 +1497,7 @@ function inferFormats(text, sourceName, name) {
     "fomapan 400": ["135", "120", "Sheet"],
     "fp4 plus": ["135", "120", "Sheet"],
     "gold 200": ["135", "120"],
+    "phoenix 200": ["135", "120"],
     "hp5 plus": ["135", "120", "Sheet"],
     "portra 160": ["135", "120", "4x5"],
     "portra 400": ["135", "120", "4x5"],
