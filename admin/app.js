@@ -621,6 +621,7 @@ function normalizeRemoteProposal(payload, sourceName, fallback) {
   };
 
   if (!film.id) film.id = fallback.film.id;
+  normalizeProposalCopy(film);
 
   return {
     sourceName: payload.sourceName || sourceName,
@@ -707,7 +708,15 @@ async function saveProposalDraft(extractedText, proposal) {
       .insert({
         factsheet_source_id: source.id,
         proposed_data: proposal.film,
-        field_sources: proposal.field_sources || {},
+        field_sources: {
+          ...(proposal.field_sources || {}),
+          _proposal: {
+            provider: proposal.provider || "local",
+            model: proposal.model || "",
+            confidence: Number(proposal.confidence || 0),
+            warnings: proposal.warnings || []
+          }
+        },
         status: "draft"
       });
 
@@ -1358,6 +1367,7 @@ function buildFactsheetProposal(text, sourceName) {
     review_needed: true,
     notes: `Aus Factsheet-Vorschlag übernommen. Quelle: ${sourceName}. Bitte technische Werte und interpretierte Texte prüfen.`
   };
+  normalizeProposalCopy(film);
 
   const filled = Object.entries(film).filter(([, value]) => {
     if (Array.isArray(value)) return value.length > 0;
@@ -1596,6 +1606,12 @@ function inferFilmVoice(brand, name, filmType) {
       look: "Der Look ist farbig, direkt und etwas unberechenbarer. Genau das kann gut passen, wenn die Bilder locker, lebendig und weniger perfektionistisch wirken sollen."
     };
   }
+  if (/harman|phoenix/.test(value)) {
+    return {
+      short: "Ein experimenteller C-41-Farbfilm für kräftige Farben, sichtbares Korn und Motive mit klarer Lichtführung. Am besten passt er zu gleichmäßigem Licht und bewusster Belichtung.",
+      look: "Der Look ist kontrastreich, körnig und deutlich analog. Farben können punchy wirken, Halation und Scanner-Workflow prägen das Ergebnis stärker als bei klassischen Farbnegativfilmen."
+    };
+  }
   return null;
 }
 
@@ -1617,7 +1633,7 @@ function inferExposure(text, filmType) {
 }
 
 function makeShortDescription(brand, name, filmType, iso, useCases, look, voice) {
-  if (voice?.short) return `${brand} ${name}: ${voice.short}`;
+  if (voice?.short) return voice.short;
 
   const typeLabel = filmType === "B&W" ? "Schwarzweissfilm" : filmType === "Slide" ? "Diafilm" : "Farbnegativfilm";
   const use = getUseCasePhrase(useCases);
@@ -1625,27 +1641,57 @@ function makeShortDescription(brand, name, filmType, iso, useCases, look, voice)
   const grain = getGrainPhrase(look.grain);
 
   if (filmType === "B&W") {
-    return `${brand} ${name} ist ein vielseitiger ISO-${iso}-${typeLabel}${use}. Er passt gut, wenn Bilder direkt, zeitlos und etwas rau wirken dürfen${grain ? `, ohne dass ${grain} stört` : ""}.`;
+    return `Ein vielseitiger ISO-${iso}-${typeLabel}${use}. Er passt gut, wenn Bilder direkt, zeitlos und etwas rau wirken dürfen${grain ? `, ohne dass ${grain} stört` : ""}.`;
   }
 
   if (filmType === "Slide") {
-    return `${brand} ${name} ist ein ISO-${iso}-${typeLabel}${use}. Er belohnt präzise Belichtung mit klaren Farben, hoher Schärfe und einem Look, der sehr bewusst wirkt.`;
+    return `Ein ISO-${iso}-${typeLabel}${use}. Er belohnt präzise Belichtung mit klaren Farben, hoher Schärfe und einem Look, der sehr bewusst wirkt.`;
   }
 
-  return `${brand} ${name} ist ein ISO-${iso}-${typeLabel}${use}. Er liefert ${saturation}e Farben, bleibt dabei unkompliziert und eignet sich gut für Situationen, in denen der Filmcharakter sichtbar sein soll${grain ? `, aber ${grain} fein bleibt` : ""}.`;
+  return `Ein ISO-${iso}-${typeLabel}${use}. Er liefert ${saturation} Farben und eignet sich gut für Situationen, in denen der Filmcharakter sichtbar sein soll${grain ? `, aber ${grain} fein bleibt` : ""}.`;
 }
 
 function makeLookDescription(brand, name, filmType, look, text, voice) {
   if (voice?.look) return voice.look;
 
   if (filmType === "B&W") {
-    return `${brand} ${name} zeichnet mit ${getContrastPhrase(look.contrast)} und ${getGrainPhrase(look.grain) || "sichtbarem Korn"}. Der Look wirkt klassisch, ehrlich und eignet sich besonders gut für Motive mit Struktur, Lichtkanten und Bewegung.`;
+    return `Klassisch, ehrlich und strukturbetont, mit ${getContrastPhrase(look.contrast)} und ${getGrainPhrase(look.grain) || "sichtbarem Korn"}. Besonders gut funktioniert das bei Motiven mit Struktur, Lichtkanten und Bewegung.`;
   }
   if (filmType === "Slide") {
-    return `${brand} ${name} wirkt dicht, klar und sehr präzise. Farben stehen schnell im Vordergrund, der Kontrast ist präsent, und Lichter brauchen Aufmerksamkeit.`;
+    return "Dicht, klar und sehr präzise. Farben stehen schnell im Vordergrund, der Kontrast ist präsent, und Lichter brauchen Aufmerksamkeit.";
   }
   const sharp = /sharpness|high sharpness|schärfe/i.test(text) ? " und guter Schärfe" : "";
-  return `${brand} ${name} zeigt ${getSaturationSentencePart(look.saturation)}, ${getTonePhrase(look.tone)} und ${getContrastPhrase(look.contrast)}${sharp}. Der Look bleibt zugänglich, wirkt aber deutlich analog statt neutral-digital.`;
+  return `Der Look zeigt ${getSaturationSentencePart(look.saturation)}, ${getTonePhrase(look.tone)} und arbeitet mit ${getContrastPhrase(look.contrast)}${sharp}. Er bleibt zugänglich, wirkt aber deutlich analog statt neutral-digital.`;
+}
+
+function normalizeProposalCopy(film) {
+  const label = [film.brand, film.name].filter(Boolean).join(" ").trim();
+  const names = [label, film.name, film.brand].filter(Boolean);
+
+  for (const field of ["short_description", "look_description"]) {
+    let value = clean(film[field]);
+    for (const name of names) {
+      value = stripLeadingFilmName(value, name);
+    }
+    film[field] = value
+      .replace(/\bnatürlichee\b/g, "natürliche")
+      .replace(/\bausgewogenee\b/g, "ausgewogene")
+      .replace(/\bmonochromee\b/g, "monochrome")
+      .replace(/\s+und hohem Kontrast\b/g, " und arbeitet mit hohem Kontrast")
+      .trim();
+  }
+}
+
+function stripLeadingFilmName(value, name) {
+  if (!value || !name) return value;
+  const escaped = escapeRegExp(name);
+  return value
+    .replace(new RegExp(`^${escaped}\\s*:\\s*`, "i"), "")
+    .replace(new RegExp(`^${escaped}\\s+ist\\s+ein\\s+`, "i"), "Ein ")
+    .replace(new RegExp(`^${escaped}\\s+ist\\s+eine\\s+`, "i"), "Eine ")
+    .replace(new RegExp(`^${escaped}\\s+zeigt\\s+`, "i"), "Der Look zeigt ")
+    .replace(new RegExp(`^${escaped}\\s+wirkt\\s+`, "i"), "Wirkt ")
+    .replace(new RegExp(`^${escaped}\\s+zeichnet\\s+`, "i"), "Zeichnet ");
 }
 
 function getSaturationPhrase(value) {

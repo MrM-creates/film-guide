@@ -44,6 +44,10 @@ module.exports = async function handler(request, response) {
                   "Bestimme Marke, Name, Filmtyp und Prozess bevorzugt aus Dateiname, Titel/Kopfbereich und ausdruecklichen Produktzeilen.",
                   "Ignoriere Markennamen oder Begriffe wie Fuji, Reversal, Slide oder E-6, wenn sie nur in Scanner-, Labor- oder Workflow-Hinweisen vorkommen.",
                   "C41/C-41 colour/color negative ist Color Negative, auch wenn ein spaeterer Scan-Workflow Reversal oder Slide erwaehnt.",
+                  "Schreibe short_description und look_description so, als seien Marke und Filmname bereits als Seitentitel sichtbar.",
+                  "Beginne diese Beschreibungstexte nie mit Marke, Filmname oder ISO-Feldwerten.",
+                  "Wiederhole technische Felder nur, wenn sie fuer die Nutzerentscheidung konkret wichtig sind.",
+                  "Vermeide generische oder widerspruechliche Aussagen wie unkompliziert, wenn das Factsheet experimentelle Eigenschaften, engen Belichtungsspielraum oder Scan-Abhaengigkeit nennt.",
                   "Ton: menschlich, praktisch, bildorientiert, nicht werblich, nicht technisch trocken."
                 ].join(" ")
               }
