@@ -1,6 +1,5 @@
 const openAiBaseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
 const openAiModel = process.env.OPENAI_MODEL || "gpt-5-mini";
-const maxFactsheetChars = 36000;
 
 module.exports = async function handler(request, response) {
   if (request.method !== "POST") {
@@ -16,7 +15,7 @@ module.exports = async function handler(request, response) {
   try {
     const body = await readJsonBody(request);
     const sourceName = clean(body.sourceName) || "Factsheet";
-    const factsheetText = clean(body.text).slice(0, maxFactsheetChars);
+    const factsheetText = clean(body.text);
     const localProposal = body.localProposal && typeof body.localProposal === "object" ? body.localProposal : null;
 
     if (factsheetText.length < 120) {

@@ -13,7 +13,7 @@ const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || "127.0.0.1";
 const openAiBaseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
 const openAiModel = process.env.OPENAI_MODEL || "gpt-5-mini";
-const maxFactsheetChars = 36000;
+const maxJsonBodyBytes = 8 * 1024 * 1024;
 const maxPdfUploadBytes = 20 * 1024 * 1024;
 
 const mimeTypes = {
@@ -76,7 +76,7 @@ async function handleFactsheetProposal(request, response) {
 
   const body = await readJsonBody(request);
   const sourceName = clean(body.sourceName) || "Factsheet";
-  const factsheetText = clean(body.text).slice(0, maxFactsheetChars);
+  const factsheetText = clean(body.text);
   const localProposal = body.localProposal && typeof body.localProposal === "object" ? body.localProposal : null;
 
   if (factsheetText.length < 120) {
@@ -197,7 +197,7 @@ async function handleReadUrl(request, response) {
   }
 
   const raw = await fetched.text();
-  const text = extractReadableText(raw).slice(0, maxFactsheetChars);
+  const text = extractReadableText(raw);
   if (text.length < 120) {
     sendJson(response, 422, { error: "Aus der URL konnte zu wenig Text extrahiert werden." });
     return;
@@ -222,7 +222,7 @@ async function handleExtractPdf(request, response, url) {
     const sourceName = clean(url.searchParams.get("sourceName")) || "PDF Factsheet";
     parser = new PDFParse({ data: buffer });
     const result = await parser.getText();
-    const text = clean(result.text).slice(0, maxFactsheetChars);
+    const text = clean(result.text);
     if (text.length < 120) {
       sendJson(response, 422, { error: "Aus dem PDF konnte zu wenig Text extrahiert werden. OCR ist noch nicht integriert." });
       return;
@@ -315,7 +315,7 @@ async function readJsonBody(request) {
 
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 1_000_000) throw new Error("Request body too large");
+    if (size > maxJsonBodyBytes) throw new Error("Request body too large");
     chunks.push(chunk);
   }
 

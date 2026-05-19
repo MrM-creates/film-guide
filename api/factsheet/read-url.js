@@ -1,5 +1,3 @@
-const maxFactsheetChars = 36000;
-
 module.exports = async function handler(request, response) {
   if (request.method !== "POST") {
     return sendJson(response, 405, { error: "Method not allowed" });
@@ -41,7 +39,7 @@ module.exports = async function handler(request, response) {
     }
 
     const raw = await fetched.text();
-    const text = extractReadableText(raw).slice(0, maxFactsheetChars);
+    const text = extractReadableText(raw);
 
     if (text.length < 120) {
       return sendJson(response, 422, { error: "Aus der URL konnte zu wenig Text extrahiert werden." });

@@ -1,5 +1,4 @@
 const maxPdfUploadBytes = 20 * 1024 * 1024;
-const maxFactsheetChars = 36000;
 
 module.exports = async function handler(request, response) {
   if (request.method !== "POST") {
@@ -14,7 +13,7 @@ module.exports = async function handler(request, response) {
 
     const sourceName = clean(request.query?.sourceName) || "PDF Factsheet";
     const result = await extractPdfText(buffer);
-    const text = clean(result.text).slice(0, maxFactsheetChars);
+    const text = clean(result.text);
 
     if (text.length < 120) {
       return sendJson(response, 422, {
