@@ -558,12 +558,18 @@ function renderFactsheetProposalSummary(proposal) {
     if (Array.isArray(value)) return value.length > 0;
     return value !== "" && value !== 0 && value !== null && value !== undefined;
   }).length;
+  const isLocalProposal = proposal.provider !== "openai";
   els.proposalPanel.classList.remove("hidden");
   els.proposalPanel.innerHTML = `
     <div class="proposal-title">
       <strong>${escapeHtml(proposal.film.brand || "Unbekannt")} ${escapeHtml(proposal.film.name || "")} übernommen</strong>
       <span>${escapeHtml(proposal.sourceName)} · ${proposal.provider === "openai" ? "LLM-Vorschlag" : "Lokaler Vorschlag"}</span>
     </div>
+    ${isLocalProposal ? `
+      <p class="proposal-warning proposal-warning-strong">
+        LLM nicht verfügbar. Es wurde ein technischer Basisvorschlag erstellt. Bitte Beschreibungstexte besonders prüfen.
+      </p>
+    ` : ""}
     <p class="proposal-warning">${fieldCount} Felder vorgeschlagen. Bitte im Formular prüfen.</p>
   `;
   setStatus("Factsheet-Vorschlag übernommen. Bitte prüfen.");

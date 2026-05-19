@@ -568,6 +568,12 @@ textarea:focus {
   padding: 9px;
 }
 
+.proposal-warning-strong {
+  background: rgba(231, 198, 107, 0.14);
+  border-color: rgba(231, 198, 107, 0.34);
+  color: var(--text);
+}
+
 .editor-panel {
   min-width: 0;
   overflow: hidden;
