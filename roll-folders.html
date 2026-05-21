@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FilmGuide Ordner-Sync</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --surface: #1a1c20;
+      --surface-soft: #22252b;
+      --line: rgba(255, 255, 255, 0.11);
+      --text: #f4f1ec;
+      --muted: #b7b0a6;
+      --accent: #e0b25c;
+      --accent-strong: #f3c86d;
+      --danger: #ff7c7c;
+      --ok: #8bd8a5;
+      --planned: #8fb8ff;
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      width: min(1040px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.75rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    .status-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+
+    .panel {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.7fr;
+      gap: 16px;
+      padding: 20px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    input, select {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      background: #101114;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 178, 92, 0.18);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px 20px;
+    }
+
+    button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 16px;
+      color: var(--text);
+      background: var(--surface-soft);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button.primary {
+      border-color: transparent;
+      background: var(--accent);
+      color: #17130a;
+      font-weight: 700;
+    }
+
+    .path-control {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: auto;
+      color: var(--muted);
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.7rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .results {
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .results-header, .row {
+      display: grid;
+      grid-template-columns: 160px 1fr 1.6fr;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 16px;
+    }
+
+    .results-header {
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .row {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .badge {
+      width: fit-content;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .badge.planned {
+      color: var(--planned);
+    }
+
+    .badge.created {
+      color: var(--ok);
+    }
+
+    .badge.existing {
+      color: var(--accent-strong);
+    }
+
+    .badge.skipped {
+      color: var(--danger);
+    }
+
+    .path {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    .empty {
+      padding: 24px;
+      color: var(--muted);
+    }
+
+    .error {
+      margin-top: 16px;
+      border: 1px solid rgba(255, 124, 124, 0.4);
+      border-radius: var(--radius);
+      padding: 14px;
+      color: #ffd1d1;
+      background: rgba(255, 124, 124, 0.08);
+    }
+
+    @media (max-width: 800px) {
+      main {
+        width: min(100% - 24px, 1040px);
+        padding: 24px 0;
+      }
+
+      header {
+        display: block;
+      }
+
+      .status-pill {
+        display: inline-block;
+        margin-top: 18px;
+      }
+
+      .form-grid, .summary, .results-header, .row {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        display: grid;
+      }
+
+      .path-control {
+        grid-template-columns: 1fr;
+      }
+
+      .results-header {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Ordner-Sync</h1>
+        <p>Erstellt Scan-Ordner für entwickelte Rollen. Bestehende Ordner werden erkannt und nicht erneut angelegt.</p>
+      </div>
+      <div class="status-pill" id="statusPill">Bereit</div>
+    </header>
+
+    <section class="panel" aria-label="Ordner-Sync Einstellungen">
+      <div class="form-grid">
+        <div>
+          <label for="targetDir">Zielordner</label>
+          <div class="path-control">
+            <input id="targetDir" type="text" autocomplete="off">
+            <button type="button" id="chooseTargetBtn">Wählen</button>
+          </div>
+        </div>
+        <div>
+          <label for="userEmail">FilmGuide E-Mail</label>
+          <input id="userEmail" type="email" value="maniwinkler@icloud.com" autocomplete="email">
+        </div>
+        <div>
+          <label for="status">Status</label>
+          <select id="status">
+            <option>Entwickelt</option>
+            <option>Belichtet</option>
+            <option>In Kamera</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="toggle" for="showMissingOnly">
+          <input id="showMissingOnly" type="checkbox" checked>
+          Nur neue anzeigen
+        </label>
+        <button type="button" id="previewBtn">Prüfen</button>
+        <button type="button" id="createBtn" class="primary" disabled>Ordner erstellen</button>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Zusammenfassung">
+      <div class="metric"><strong id="plannedCount">0</strong><span>neu</span></div>
+      <div class="metric"><strong id="existingCount">0</strong><span>vorhanden</span></div>
+      <div class="metric"><strong id="skippedCount">0</strong><span>übersprungen</span></div>
+      <div class="metric"><strong id="matchCount">0</strong><span>entwickelte Rollen</span></div>
+    </section>
+
+    <section class="panel results" aria-label="Ergebnisliste">
+      <div class="results-header">
+        <div>Status</div>
+        <div>Rolle</div>
+        <div>Ordner</div>
+      </div>
+      <div id="resultsList">
+        <div class="empty">Noch nicht geprüft.</div>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error" hidden></div>
+  </main>
+
+  <script>
+    const els = {
+      targetDir: document.querySelector("#targetDir"),
+      chooseTargetBtn: document.querySelector("#chooseTargetBtn"),
+      userEmail: document.querySelector("#userEmail"),
+      status: document.querySelector("#status"),
+      showMissingOnly: document.querySelector("#showMissingOnly"),
+      statusPill: document.querySelector("#statusPill"),
+      previewBtn: document.querySelector("#previewBtn"),
+      createBtn: document.querySelector("#createBtn"),
+      plannedCount: document.querySelector("#plannedCount"),
+      existingCount: document.querySelector("#existingCount"),
+      skippedCount: document.querySelector("#skippedCount"),
+      matchCount: document.querySelector("#matchCount"),
+      resultsList: document.querySelector("#resultsList"),
+      errorBox: document.querySelector("#errorBox")
+    };
+
+    let lastPreview = null;
+
+    init();
+
+    async function init() {
+      try {
+        const response = await fetch("/api/roll-folders/defaults");
+        const defaults = await response.json();
+        els.targetDir.value = defaults.targetDir || "/Volumes/Fotos/analog photography";
+        els.status.value = defaults.status || "Entwickelt";
+      } catch {
+        els.targetDir.value = "/Volumes/Fotos/analog photography";
+      }
+
+      els.previewBtn.addEventListener("click", () => runSync(true));
+      els.createBtn.addEventListener("click", () => runSync(false));
+      els.chooseTargetBtn.addEventListener("click", chooseTargetDir);
+      els.showMissingOnly.addEventListener("change", () => {
+        if (lastPreview) renderResult(lastPreview);
+      });
+      [els.targetDir, els.userEmail, els.status].forEach(input => {
+        input.addEventListener("input", () => {
+          lastPreview = null;
+          els.createBtn.disabled = true;
+        });
+      });
+    }
+
+    async function chooseTargetDir() {
+      setBusy("Wähle Ordner...");
+      showError("");
+
+      try {
+        const response = await fetch("/api/roll-folders/choose-target", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targetDir: els.targetDir.value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Ordner konnte nicht gewählt werden.");
+
+        if (result.cancelled) {
+          els.statusPill.textContent = "Bereit";
+          return;
+        }
+
+        els.targetDir.value = result.targetDir;
+        lastPreview = null;
+        els.createBtn.disabled = true;
+        els.statusPill.textContent = "Ordner gewählt";
+      } catch (error) {
+        showError(error.message || "Ordner konnte nicht gewählt werden.");
+        els.statusPill.textContent = "Bereit";
+      } finally {
+        setBusy("");
+      }
+    }
+
+    async function runSync(dryRun) {
+      setBusy(dryRun ? "Prüfe..." : "Erstelle...");
+      showError("");
+
+      try {
+        const response = await fetch(dryRun ? "/api/roll-folders/preview" : "/api/roll-folders/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            targetDir: els.targetDir.value,
+            userEmail: els.userEmail.value,
+            status: els.status.value
+          })
+        });
+
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Ordner-Sync konnte nicht ausgeführt werden.");
+
+        lastPreview = result;
+        renderResult(result);
+        els.statusPill.textContent = result.finalMessage;
+        els.createBtn.disabled = !dryRun || result.summary.created === 0;
+      } catch (error) {
+        showError(error.message || "Unbekannter Fehler");
+        els.statusPill.textContent = "Fehler";
+      } finally {
+        setBusy("");
+      }
+    }
+
+    function renderResult(result) {
+      els.plannedCount.textContent = result.summary.created;
+      els.existingCount.textContent = result.summary.existing;
+      els.skippedCount.textContent = result.summary.skipped;
+      els.matchCount.textContent = result.matchingRolls;
+
+      const visibleItems = els.showMissingOnly.checked
+        ? result.items.filter(item => item.status === "planned" || item.status === "created" || item.status === "skipped")
+        : result.items;
+
+      if (!visibleItems.length) {
+        els.resultsList.innerHTML = `<div class="empty">${escapeHtml(result.finalMessage)}</div>`;
+        return;
+      }
+
+      els.resultsList.innerHTML = visibleItems.map(item => `
+        <div class="row">
+          <div><span class="badge ${escapeHtml(item.status)}">${formatStatus(item.status)}</span></div>
+          <div>${escapeHtml(item.rollName || "Ohne Name")}</div>
+          <div class="path">${escapeHtml(item.folderPath || item.message || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function setBusy(label) {
+      const busy = Boolean(label);
+      els.previewBtn.disabled = busy;
+      els.createBtn.disabled = busy || !lastPreview || lastPreview.summary.created === 0;
+      if (label) els.statusPill.textContent = label;
+    }
+
+    function showError(message) {
+      els.errorBox.hidden = !message;
+      els.errorBox.textContent = message;
+    }
+
+    function formatStatus(status) {
+      return {
+        planned: "neu",
+        created: "erstellt",
+        existing: "vorhanden",
+        skipped: "übersprungen"
+      }[status] || status;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>

@@ -1,11 +1,15 @@
 import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
+import { execFile } from "node:child_process";
 import { createServer } from "node:http";
-import { extname, join, normalize, resolve } from "node:path";
+import { dirname, extname, join, normalize, resolve } from "node:path";
+import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { PDFParse } from "pdf-parse";
+import { createDevelopedRollFolders, defaultStatus, defaultTargetDir } from "../tools/create-developed-roll-folders.mjs";
 
 const rootDir = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const execFileAsync = promisify(execFile);
 
 await loadDotEnv(join(rootDir, ".env"));
 
@@ -48,6 +52,29 @@ const server = createServer(async (request, response) => {
 
     if (request.method === "POST" && url.pathname === "/api/factsheet/extract-pdf") {
       await handleExtractPdf(request, response, url);
+      return;
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/roll-folders/defaults") {
+      sendJson(response, 200, {
+        targetDir: defaultTargetDir,
+        status: defaultStatus
+      });
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/roll-folders/preview") {
+      await handleRollFolders(request, response, true);
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/roll-folders/create") {
+      await handleRollFolders(request, response, false);
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/roll-folders/choose-target") {
+      await handleChooseRollFolder(request, response);
       return;
     }
 
@@ -179,7 +206,7 @@ async function handleReadUrl(request, response) {
   }
 
   if (isBlockedUrlHost(parsedUrl.hostname)) {
-    sendJson(response, 400, { error: "Lokale oder private Netzwerkadressen sind fuer URL-Import nicht erlaubt." });
+    sendJson(response, 400, { error: "Lokale oder private Netzwerkadressen sind für URL-Import nicht erlaubt." });
     return;
   }
 
@@ -243,6 +270,50 @@ async function handleExtractPdf(request, response, url) {
     });
   } finally {
     await parser?.destroy();
+  }
+}
+
+async function handleRollFolders(request, response, dryRun) {
+  const body = await readJsonBody(request);
+  const result = await createDevelopedRollFolders({
+    targetDir: clean(body.targetDir) || defaultTargetDir,
+    userEmail: clean(body.userEmail),
+    status: clean(body.status) || defaultStatus,
+    dryRun
+  });
+  sendJson(response, 200, result);
+}
+
+async function handleChooseRollFolder(request, response) {
+  if (process.platform !== "darwin") {
+    sendJson(response, 501, { error: "Ordnerauswahl ist aktuell nur auf macOS verfügbar." });
+    return;
+  }
+
+  const body = await readJsonBody(request);
+  const currentTarget = clean(body.targetDir) || defaultTargetDir;
+  const startDir = await getExistingFolder(currentTarget);
+  const script = [
+    `set startFolder to POSIX file "${escapeAppleScriptString(startDir)}"`,
+    'POSIX path of (choose folder with prompt "FilmGuide Zielordner wählen" default location startFolder)'
+  ].join("\n");
+
+  try {
+    const { stdout } = await execFileAsync("osascript", ["-e", script], { timeout: 120000 });
+    sendJson(response, 200, {
+      cancelled: false,
+      targetDir: stdout.trim().replace(/\/$/, "") || currentTarget
+    });
+  } catch (error) {
+    if (error.code === 1 && String(error.stderr || error.message || "").includes("-128")) {
+      sendJson(response, 200, {
+        cancelled: true,
+        targetDir: currentTarget
+      });
+      return;
+    }
+
+    throw error;
   }
 }
 
@@ -311,6 +382,19 @@ function isBlockedUrlHost(hostname) {
     /^192\.168\./.test(host) ||
     /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
   );
+}
+
+async function getExistingFolder(targetDir) {
+  const targetStat = await stat(targetDir).catch(() => null);
+  if (targetStat?.isDirectory()) return targetDir;
+
+  const parentDir = dirname(targetDir);
+  const parentStat = await stat(parentDir).catch(() => null);
+  return parentStat?.isDirectory() ? parentDir : "/";
+}
+
+function escapeAppleScriptString(value) {
+  return String(value || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 
 async function readJsonBody(request) {
