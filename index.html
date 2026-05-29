@@ -1119,7 +1119,7 @@
         const CAMERA_LENSES_KEY = 'filmGuideCameraLenses_v1';
         const USER_PROFILE_KEY = 'filmGuideUserProfile_v1';
         // Nach dem Deploy des Apps Scripts hier die Web-App-URL eintragen.
-        const ROLLS_API_URL = 'https://script.google.com/macros/s/AKfycbxzdz1ma0vVxY8U8lzQFPwrKnR6OiU_1ItsUzfBToR8J7kSBIeXOh6CLC_Qlg7bWoFQLw/exec';
+        const ROLLS_API_URL = 'https://script.google.com/macros/s/AKfycbzbf1j9Ocgndpkl9fsRSFLriJ7c41m6bAR5kEsCbQahUfseOMwns2LvQlajE-MYNr7NRg/exec';
         let filmsData = [];
         let rollsData = [];
         let camerasData = [];
@@ -1182,6 +1182,33 @@
             return String(value || '').trim().toLowerCase();
         }
 
+        function normalizeAccessStatus(value) {
+            const status = String(value || '').trim().toLowerCase();
+            if (['approved', 'freigegeben', 'ja', 'yes'].includes(status)) return 'approved';
+            if (['rejected', 'abgelehnt', 'nein', 'no'].includes(status)) return 'rejected';
+            if (['pending', 'offen', 'wartet'].includes(status)) return 'pending';
+            return status || 'unknown';
+        }
+
+        function getAccessStatus() {
+            if (!hasUserProfile()) return 'missing_profile';
+            if (!hasRollsApi()) return 'approved';
+            return normalizeAccessStatus(userProfile.accessStatus);
+        }
+
+        function hasApprovedAccess() {
+            return getAccessStatus() === 'approved';
+        }
+
+        function getAccessStatusText() {
+            const status = getAccessStatus();
+            if (status === 'approved') return 'Freigegeben';
+            if (status === 'pending') return 'Freigabe offen';
+            if (status === 'rejected') return 'Nicht freigegeben';
+            if (status === 'missing_profile') return 'Kein Profil gesetzt';
+            return 'Freigabe nicht geprüft';
+        }
+
         function loadUserProfile() {
             const savedProfile = localStorage.getItem(USER_PROFILE_KEY);
             if (!savedProfile) {
@@ -1194,7 +1221,11 @@
                 const parsedProfile = JSON.parse(savedProfile);
                 userProfile = {
                     name: String(parsedProfile.name || '').trim(),
-                    email: normalizeEmail(parsedProfile.email)
+                    email: normalizeEmail(parsedProfile.email),
+                    accessInfo: String(parsedProfile.accessInfo || '').trim(),
+                    accessStatus: normalizeAccessStatus(parsedProfile.accessStatus),
+                    accessRequestedAt: parsedProfile.accessRequestedAt || '',
+                    accessCheckedAt: parsedProfile.accessCheckedAt || ''
                 };
             } catch (error) {
                 console.error("Fehler beim Lesen des Profils", error);
@@ -1207,7 +1238,23 @@
         function saveUserProfile(profile) {
             userProfile = {
                 name: String(profile.name || '').trim(),
-                email: normalizeEmail(profile.email)
+                email: normalizeEmail(profile.email),
+                accessInfo: String(profile.accessInfo || '').trim(),
+                accessStatus: normalizeAccessStatus(profile.accessStatus || (hasRollsApi() ? 'pending' : 'approved')),
+                accessRequestedAt: profile.accessRequestedAt || new Date().toISOString(),
+                accessCheckedAt: profile.accessCheckedAt || ''
+            };
+            localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(userProfile));
+            updateProfileSummary();
+        }
+
+        function updateUserAccessStatus(status, extra = {}) {
+            if (!userProfile) return;
+            userProfile = {
+                ...userProfile,
+                ...extra,
+                accessStatus: normalizeAccessStatus(status),
+                accessCheckedAt: new Date().toISOString()
             };
             localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(userProfile));
             updateProfileSummary();
@@ -1222,7 +1269,7 @@
             if (!profileSummary) return;
 
             if (hasUserProfile()) {
-                profileSummary.textContent = `${userProfile.name || 'Profil'} · ${userProfile.email}`;
+                profileSummary.textContent = `${userProfile.name || 'Profil'} · ${userProfile.email} · ${getAccessStatusText()}`;
             } else {
                 profileSummary.textContent = 'Kein Profil gesetzt';
             }
@@ -1230,6 +1277,13 @@
 
         function requireUserProfile() {
             if (hasUserProfile()) return true;
+            openProfileForm();
+            return false;
+        }
+
+        function requireApprovedAccess() {
+            if (!requireUserProfile()) return false;
+            if (hasApprovedAccess()) return true;
             openProfileForm();
             return false;
         }
@@ -1501,7 +1555,7 @@
         }
 
         async function fetchRollsFromSync(options = {}) {
-            if (!requireUserProfile()) {
+            if (!hasUserProfile()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
             }
@@ -1511,6 +1565,15 @@
                 return;
             }
 
+            if (!options.skipAccessCheck && !hasApprovedAccess()) {
+                await fetchAccessStatusFromSync({ silent: true });
+                if (!hasApprovedAccess()) {
+                    setRollsSyncStatus(getAccessStatusText());
+                    renderRolls();
+                    return;
+                }
+            }
+
             if (!options.silent) setRollsSyncStatus('Synchronisiere...');
 
             try {
@@ -1518,6 +1581,12 @@
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                 const payload = await response.json();
+                if (payload.ok === false && payload.accessStatus) {
+                    updateUserAccessStatus(payload.accessStatus);
+                    setRollsSyncStatus(getAccessStatusText());
+                    renderRolls();
+                    return;
+                }
                 const nextRolls = Array.isArray(payload) ? payload : (payload.rolls || []);
                 rollsData = mergeSyncedRolls(nextRolls);
                 cacheRolls();
@@ -1530,13 +1599,64 @@
         }
 
         async function syncAllData() {
+            if (!requireApprovedAccess()) return;
             await fetchCamerasFromSync();
             await fetchLensesFromSync();
             await fetchRollsFromSync();
         }
 
+        async function requestAccessFromSync() {
+            if (!hasUserProfile() || !hasRollsApi()) return;
+
+            setRollsSyncStatus('Freigabe angefragt...');
+
+            try {
+                const response = await fetch(ROLLS_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'requestAccess',
+                        userEmail: userProfile.email,
+                        userName: userProfile.name || '',
+                        accessInfo: userProfile.accessInfo || ''
+                    })
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const payload = await response.json();
+                if (payload.ok === false) throw new Error(payload.error || 'Access request failed');
+                updateUserAccessStatus(payload.accessStatus || 'pending', {
+                    accessRequestedAt: payload.requestedAt || userProfile.accessRequestedAt || new Date().toISOString()
+                });
+                setRollsSyncStatus(getAccessStatusText());
+                renderRolls();
+            } catch (error) {
+                console.error("Fehler beim Anfragen der Freigabe", error);
+                updateUserAccessStatus('unknown');
+                setRollsSyncStatus('Freigabe nicht geprüft');
+            }
+        }
+
+        async function fetchAccessStatusFromSync(options = {}) {
+            if (!hasUserProfile() || !hasRollsApi()) return;
+
+            try {
+                const response = await fetch(`${ROLLS_API_URL}?action=accessStatus&userEmail=${encodeURIComponent(userProfile.email)}&ts=${Date.now()}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const payload = await response.json();
+                updateUserAccessStatus(payload.accessStatus || 'unknown', {
+                    accessRequestedAt: payload.requestedAt || userProfile.accessRequestedAt || ''
+                });
+                if (!options.silent) setRollsSyncStatus(getAccessStatusText());
+                renderRolls();
+            } catch (error) {
+                console.error("Fehler beim Prüfen der Freigabe", error);
+                if (!options.silent) setRollsSyncStatus('Freigabe nicht geprüft');
+            }
+        }
+
         async function syncRollMutation(action, roll) {
-            if (!requireUserProfile()) {
+            if (!requireApprovedAccess()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
             }
@@ -1579,7 +1699,7 @@
         }
 
         async function fetchCamerasFromSync(options = {}) {
-            if (!requireUserProfile()) {
+            if (!hasUserProfile()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
             }
@@ -1588,6 +1708,8 @@
                 setRollsSyncStatus('Lokal gespeichert');
                 return;
             }
+
+            if (!options.skipAccessCheck && !hasApprovedAccess()) return;
 
             try {
                 const response = await fetch(`${ROLLS_API_URL}?action=listCameras&userEmail=${encodeURIComponent(userProfile.email)}&ts=${Date.now()}`);
@@ -1605,7 +1727,7 @@
         }
 
         async function fetchLensesFromSync(options = {}) {
-            if (!requireUserProfile()) {
+            if (!hasUserProfile()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
             }
@@ -1614,6 +1736,8 @@
                 setRollsSyncStatus('Lokal gespeichert');
                 return;
             }
+
+            if (!options.skipAccessCheck && !hasApprovedAccess()) return;
 
             try {
                 const response = await fetch(`${ROLLS_API_URL}?action=listLenses&userEmail=${encodeURIComponent(userProfile.email)}&ts=${Date.now()}`);
@@ -1633,7 +1757,7 @@
         }
 
         async function syncCameraMutation(action, camera) {
-            if (!requireUserProfile()) {
+            if (!requireApprovedAccess()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
             }
@@ -1676,7 +1800,7 @@
         }
 
         async function syncLensMutation(action, lens, cameraIds = []) {
-            if (!requireUserProfile()) {
+            if (!requireApprovedAccess()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
             }
@@ -1725,6 +1849,9 @@
             document.getElementById('rollsView').classList.toggle('hidden', showGuide);
             document.getElementById('guideNavBtn').classList.toggle('active', showGuide);
             document.getElementById('rollsNavBtn').classList.toggle('active', !showGuide);
+            if (!showGuide && hasUserProfile() && !hasApprovedAccess()) {
+                fetchAccessStatusFromSync({ silent: true });
+            }
         }
 
         function escapeHtml(value) {
@@ -2349,8 +2476,25 @@
                 grid.innerHTML = `
                     <div class="empty-state">
                         <strong>Profil fehlt.</strong><br>
-                        Lege ein Profil mit Name und Mail an, damit nur deine Rollen angezeigt werden.<br><br>
+                        Lege ein Profil mit Name, Mail und kurzer Info an. Danach kann der Zugriff freigegeben werden.<br><br>
                         <button type="button" class="primary-btn" onclick="openProfileForm()">Profil anlegen</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!hasApprovedAccess()) {
+                const status = getAccessStatus();
+                const message = status === 'rejected'
+                    ? 'Dieser Zugriff ist nicht freigegeben.'
+                    : status === 'pending'
+                        ? 'Deine Anfrage ist gespeichert und wartet auf Freigabe.'
+                        : 'Prüfe oder sende deine Freigabe-Anfrage.';
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <strong>${escapeHtml(getAccessStatusText())}.</strong><br>
+                        ${escapeHtml(message)}<br><br>
+                        <button type="button" class="primary-btn" onclick="openProfileForm()">Profil öffnen</button>
                     </div>
                 `;
                 return;
@@ -2420,6 +2564,7 @@
         }
 
         function openEmptyRollForm() {
+            if (!requireApprovedAccess()) return;
             openRollForm('');
         }
 
@@ -2520,7 +2665,7 @@
         }
 
         function openCamerasForm() {
-            if (!requireUserProfile()) return;
+            if (!requireApprovedAccess()) return;
             const overlay = document.getElementById('modalOverlay');
             const contentBlock = document.querySelector('.modal-content');
             const cameraRows = camerasData.length
@@ -2554,7 +2699,7 @@
         }
 
         function openCameraForm(cameraId = '') {
-            if (!requireUserProfile()) return;
+            if (!requireApprovedAccess()) return;
             const existingCamera = cameraId ? getCameraById(cameraId) : null;
             const overlay = document.getElementById('modalOverlay');
             const contentBlock = document.querySelector('.modal-content');
@@ -2662,7 +2807,7 @@
         }
 
         function openLensesForm() {
-            if (!requireUserProfile()) return;
+            if (!requireApprovedAccess()) return;
             const overlay = document.getElementById('modalOverlay');
             const contentBlock = document.querySelector('.modal-content');
             const lensRows = lensesData.length
@@ -2703,7 +2848,7 @@
         }
 
         function openLensForm(lensId = '') {
-            if (!requireUserProfile()) return;
+            if (!requireApprovedAccess()) return;
             const existingLens = lensId ? getLensById(lensId) : null;
             const overlay = document.getElementById('modalOverlay');
             const contentBlock = document.querySelector('.modal-content');
@@ -2824,13 +2969,22 @@
             const contentBlock = document.querySelector('.modal-content');
             const name = userProfile ? userProfile.name : '';
             const email = userProfile ? userProfile.email : '';
+            const accessInfo = userProfile ? userProfile.accessInfo : '';
+            const statusText = getAccessStatusText();
+            const statusHelp = hasApprovedAccess()
+                ? 'Du kannst Rollen, Kameras und Objektive synchronisieren.'
+                : 'Nach dem Speichern wird eine Freigabe-Anfrage im Admin-Sheet angelegt.';
 
             contentBlock.innerHTML = `
                 <button class="close-btn" onclick="closeModal(null)">&times;</button>
                 <div class="modal-body">
                     <span class="card-brand" style="color:var(--primary);">Profil</span>
-                    <h2 style="font-family: var(--font-headings); font-weight:800; margin: 5px 0 12px; font-size: 2rem; color: #fff; line-height:1.1;">Rollen zuordnen</h2>
-                    <p style="color:#a1a1aa; line-height:1.5; margin:0 0 24px;">Name und Mail trennen deine Rollen von anderen Nutzern. Es ist keine echte Anmeldung mit Passwort.</p>
+                    <h2 style="font-family: var(--font-headings); font-weight:800; margin: 5px 0 12px; font-size: 2rem; color: #fff; line-height:1.1;">Zugriff anfragen</h2>
+                    <p style="color:#a1a1aa; line-height:1.5; margin:0 0 16px;">Name, Mail und eine kurze Info reichen. Es gibt kein Passwort; der Zugriff wird manuell freigegeben.</p>
+                    <div class="info-card" style="margin:0 0 20px;">
+                        <div class="info-item"><label>Status</label><span>${escapeHtml(statusText)}</span></div>
+                        <p style="color:#a1a1aa; line-height:1.5; margin:10px 0 0;">${escapeHtml(statusHelp)}</p>
+                    </div>
                     <form class="form-grid" onsubmit="saveProfileFromForm(event)">
                         <div class="form-field">
                             <label for="profileName">Name</label>
@@ -2840,7 +2994,11 @@
                             <label for="profileEmail">Mail</label>
                             <input id="profileEmail" type="email" value="${escapeHtml(email)}" placeholder="name@example.com" required>
                         </div>
-                        <button type="submit" class="primary-btn">Speichern</button>
+                        <div class="form-field">
+                            <label for="profileAccessInfo">Kurzinfo</label>
+                            <textarea id="profileAccessInfo" placeholder="Wer bist du, und warum möchtest du FilmGuide nutzen?" required>${escapeHtml(accessInfo)}</textarea>
+                        </div>
+                        <button type="submit" class="primary-btn">Freigabe anfragen</button>
                     </form>
                 </div>
             `;
@@ -2849,11 +3007,16 @@
             document.body.style.overflow = 'hidden';
         }
 
-        function saveProfileFromForm(event) {
+        async function saveProfileFromForm(event) {
             event.preventDefault();
             const name = document.getElementById('profileName').value.trim();
             const email = document.getElementById('profileEmail').value.trim();
-            saveUserProfile({ name, email });
+            const accessInfo = document.getElementById('profileAccessInfo').value.trim();
+            const previousStatus = userProfile && normalizeEmail(userProfile.email) === normalizeEmail(email)
+                ? userProfile.accessStatus
+                : '';
+            saveUserProfile({ name, email, accessInfo, accessStatus: previousStatus || 'pending' });
+            await requestAccessFromSync();
             closeModal(null);
             loadCameras();
             loadLenses();
@@ -2861,7 +3024,7 @@
         }
 
         function openRollForm(filmId, rollId) {
-            if (!requireUserProfile()) return;
+            if (!requireApprovedAccess()) return;
             const existingRoll = rollId ? rollsData.find(roll => roll.id === rollId) : null;
             const fallbackFilmName = existingRoll ? getRollValue(existingRoll, ['filmName', 'Film']) : '';
             const film = getFilmById(filmId) || getFilmByName(fallbackFilmName) || null;
@@ -3283,6 +3446,9 @@
 
         // Direkt starten
         loadUserProfile();
+        if (hasUserProfile() && !hasApprovedAccess()) {
+            fetchAccessStatusFromSync({ silent: true });
+        }
         loadCameras();
         loadLenses();
         loadRolls();

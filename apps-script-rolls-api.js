@@ -3,6 +3,8 @@ const SHEET_NAME = 'Rolls';
 const CAMERA_SHEET_NAME = 'Cameras';
 const LENS_SHEET_NAME = 'Lenses';
 const CAMERA_LENS_SHEET_NAME = 'CameraLenses';
+const ACCESS_REQUEST_SHEET_NAME = 'AccessRequests';
+const ACCESS_NOTIFICATION_EMAIL = 'maniwinkler@icloud.com';
 const HEADERS = [
   'id',
   'filmId',
@@ -56,10 +58,25 @@ const CAMERA_LENS_HEADERS = [
   'userEmail',
   'userName'
 ];
+const ACCESS_REQUEST_HEADERS = [
+  'userEmail',
+  'userName',
+  'accessInfo',
+  'status',
+  'requestedAt',
+  'updatedAt',
+  'note'
+];
 
 function doGet(event) {
   const action = event && event.parameter && event.parameter.action;
-  const userEmail = event && event.parameter && event.parameter.userEmail;
+  const userEmail = normalizeEmail(event && event.parameter && event.parameter.userEmail);
+  if (action === 'accessStatus') {
+    return jsonResponse(getAccessPayload(userEmail));
+  }
+  if (['listCameras', 'listLenses', 'list'].indexOf(action) !== -1 && !isApprovedUser(userEmail)) {
+    return jsonResponse({ ok: false, ...getAccessPayload(userEmail), rolls: [], cameras: [], lenses: [], cameraLenses: [] });
+  }
   if (action === 'listCameras') {
     return jsonResponse({ cameras: listCameras(userEmail) });
   }
@@ -69,9 +86,13 @@ function doGet(event) {
   if (action === 'list') {
     return jsonResponse({ rolls: listRolls(userEmail) });
   }
+  if (!isApprovedUser(userEmail)) {
+    return jsonResponse({ ok: false, ...getAccessPayload(userEmail), rolls: [], cameras: [], lenses: [], cameraLenses: [] });
+  }
 
   return jsonResponse({
     ok: true,
+    ...getAccessPayload(userEmail),
     rolls: listRolls(userEmail),
     cameras: listCameras(userEmail),
     lenses: listLenses(userEmail),
@@ -85,10 +106,21 @@ function doPost(event) {
     (payload.roll && payload.roll.userEmail) ||
     (payload.camera && payload.camera.userEmail) ||
     (payload.lens && payload.lens.userEmail));
+  if (payload.action === 'requestAccess') {
+    try {
+      return jsonResponse(requestAccess(payload));
+    } catch (error) {
+      return jsonResponse({ ok: false, error: String(error) });
+    }
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
 
   try {
+    if (!isApprovedUser(userEmail)) {
+      throw new Error('Access not approved');
+    }
+
     if (payload.action === 'delete') {
       deleteRoll(payload.id || (payload.roll && payload.roll.id), userEmail);
     } else if (payload.action === 'upsert') {
@@ -118,6 +150,125 @@ function doPost(event) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function requestAccess(payload) {
+  const userEmail = normalizeEmail(payload.userEmail);
+  if (!userEmail) throw new Error('Missing userEmail');
+
+  const sheet = getAccessRequestsSheet();
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+  const emailIndex = headers.indexOf('userEmail');
+  const statusIndex = headers.indexOf('status');
+  const existingRowIndex = values.slice(1).findIndex(row => normalizeEmail(row[emailIndex]) === userEmail);
+  const now = new Date().toISOString();
+  const existingStatus = existingRowIndex === -1 ? '' : normalizeAccessStatus(normalizeCell(values[existingRowIndex + 1][statusIndex]));
+  const status = existingStatus === 'approved' || existingStatus === 'rejected' ? existingStatus : 'pending';
+  const isNewRequest = existingRowIndex === -1;
+  const request = {
+    userEmail,
+    userName: payload.userName || '',
+    accessInfo: payload.accessInfo || '',
+    status,
+    requestedAt: existingRowIndex === -1 ? now : normalizeCell(values[existingRowIndex + 1][headers.indexOf('requestedAt')]) || now,
+    updatedAt: now,
+    note: existingRowIndex === -1 ? '' : normalizeCell(values[existingRowIndex + 1][headers.indexOf('note')])
+  };
+  const rowValues = headers.map(header => request[header] || '');
+
+  if (existingRowIndex === -1) {
+    sheet.appendRow(rowValues);
+  } else {
+    sheet.getRange(existingRowIndex + 2, 1, 1, headers.length).setValues([rowValues]);
+  }
+
+  let notificationSent = false;
+  if (isNewRequest) {
+    notificationSent = notifyAccessRequest(request);
+  }
+
+  return { ok: true, accessStatus: status, requestedAt: request.requestedAt, notificationSent };
+}
+
+function notifyAccessRequest(request) {
+  try {
+    const recipient = getAccessNotificationEmail();
+    if (!recipient) return false;
+
+    const spreadsheetUrl = getSpreadsheet().getUrl();
+    const subject = `FilmGuide Freigabe-Anfrage: ${request.userName || request.userEmail}`;
+    const body = [
+      'Neue FilmGuide Freigabe-Anfrage',
+      '',
+      `Name: ${request.userName || '-'}`,
+      `Mail: ${request.userEmail}`,
+      `Info: ${request.accessInfo || '-'}`,
+      `Status: ${request.status}`,
+      `Zeit: ${request.requestedAt}`,
+      '',
+      'Freigeben:',
+      '1. Sheet "AccessRequests" öffnen.',
+      '2. In der Spalte "status" approved oder freigegeben eintragen.',
+      '',
+      spreadsheetUrl
+    ].join('\n');
+
+    MailApp.sendEmail({
+      to: recipient,
+      replyTo: request.userEmail,
+      subject,
+      body
+    });
+    return true;
+  } catch (error) {
+    console.error('Access notification failed', error);
+    return false;
+  }
+}
+
+function getAccessNotificationEmail() {
+  const configuredEmail = normalizeEmail(ACCESS_NOTIFICATION_EMAIL);
+  if (configuredEmail) return configuredEmail;
+
+  try {
+    return normalizeEmail(Session.getEffectiveUser().getEmail());
+  } catch (error) {
+    return '';
+  }
+}
+
+function getAccessPayload(userEmail) {
+  const request = getAccessRequest(userEmail);
+  return {
+    accessStatus: request ? normalizeAccessStatus(request.status) : 'unknown',
+    requestedAt: request ? request.requestedAt : ''
+  };
+}
+
+function isApprovedUser(userEmail) {
+  const request = getAccessRequest(userEmail);
+  return Boolean(request && normalizeAccessStatus(request.status) === 'approved');
+}
+
+function getAccessRequest(userEmail) {
+  const normalizedEmail = normalizeEmail(userEmail);
+  if (!normalizedEmail) return null;
+
+  const sheet = getAccessRequestsSheet();
+  const values = sheet.getDataRange().getValues();
+  if (values.length <= 1) return null;
+
+  const headers = values[0];
+  const emailIndex = headers.indexOf('userEmail');
+  const match = values.slice(1).find(row => normalizeEmail(row[emailIndex]) === normalizedEmail);
+  if (!match) return null;
+
+  const request = {};
+  headers.forEach((header, index) => {
+    request[header] = normalizeCell(match[index]);
+  });
+  return request;
 }
 
 function listCameras(userEmail) {
@@ -439,6 +590,18 @@ function getCameraLensesSheet() {
   return sheet;
 }
 
+function getAccessRequestsSheet() {
+  const spreadsheet = getSpreadsheet();
+  let sheet = spreadsheet.getSheetByName(ACCESS_REQUEST_SHEET_NAME);
+
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(ACCESS_REQUEST_SHEET_NAME);
+  }
+
+  ensureHeaders(sheet, ACCESS_REQUEST_HEADERS);
+  return sheet;
+}
+
 function ensureHeaders(sheet, expectedHeaders) {
   const headerRange = sheet.getRange(1, 1, 1, Math.max(expectedHeaders.length, sheet.getLastColumn() || expectedHeaders.length));
   const currentHeaders = headerRange.getValues()[0].filter(header => String(header || '').trim());
@@ -469,6 +632,14 @@ function normalizeCell(value) {
 
 function normalizeEmail(value) {
   return String(value || '').trim().toLowerCase();
+}
+
+function normalizeAccessStatus(value) {
+  const status = String(value || '').trim().toLowerCase();
+  if (['approved', 'freigegeben', 'ja', 'yes'].indexOf(status) !== -1) return 'approved';
+  if (['rejected', 'abgelehnt', 'nein', 'no'].indexOf(status) !== -1) return 'rejected';
+  if (['pending', 'offen', 'wartet'].indexOf(status) !== -1) return 'pending';
+  return status || 'unknown';
 }
 
 function jsonResponse(payload) {
