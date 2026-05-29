@@ -65,7 +65,9 @@ const ACCESS_REQUEST_HEADERS = [
   'status',
   'requestedAt',
   'updatedAt',
-  'note'
+  'note',
+  'notificationSent',
+  'notificationError'
 ];
 
 function doGet(event) {
@@ -174,8 +176,18 @@ function requestAccess(payload) {
     status,
     requestedAt: existingRowIndex === -1 ? now : normalizeCell(values[existingRowIndex + 1][headers.indexOf('requestedAt')]) || now,
     updatedAt: now,
-    note: existingRowIndex === -1 ? '' : normalizeCell(values[existingRowIndex + 1][headers.indexOf('note')])
+    note: existingRowIndex === -1 ? '' : normalizeCell(values[existingRowIndex + 1][headers.indexOf('note')]),
+    notificationSent: existingRowIndex === -1 ? '' : normalizeCell(values[existingRowIndex + 1][headers.indexOf('notificationSent')]),
+    notificationError: existingRowIndex === -1 ? '' : normalizeCell(values[existingRowIndex + 1][headers.indexOf('notificationError')])
   };
+
+  let notification = { sent: false, error: '' };
+  if (isNewRequest) {
+    notification = notifyAccessRequest(request);
+    request.notificationSent = notification.sent ? 'yes' : 'no';
+    request.notificationError = notification.error || '';
+  }
+
   const rowValues = headers.map(header => request[header] || '');
 
   if (existingRowIndex === -1) {
@@ -184,18 +196,13 @@ function requestAccess(payload) {
     sheet.getRange(existingRowIndex + 2, 1, 1, headers.length).setValues([rowValues]);
   }
 
-  let notificationSent = false;
-  if (isNewRequest) {
-    notificationSent = notifyAccessRequest(request);
-  }
-
-  return { ok: true, accessStatus: status, requestedAt: request.requestedAt, notificationSent };
+  return { ok: true, accessStatus: status, requestedAt: request.requestedAt, notificationSent: notification.sent };
 }
 
 function notifyAccessRequest(request) {
   try {
     const recipient = getAccessNotificationEmail();
-    if (!recipient) return false;
+    if (!recipient) return { sent: false, error: 'No notification recipient configured' };
 
     const spreadsheetUrl = getSpreadsheet().getUrl();
     const subject = `FilmGuide Freigabe-Anfrage: ${request.userName || request.userEmail}`;
@@ -221,10 +228,10 @@ function notifyAccessRequest(request) {
       subject,
       body
     });
-    return true;
+    return { sent: true, error: '' };
   } catch (error) {
     console.error('Access notification failed', error);
-    return false;
+    return { sent: false, error: String(error) };
   }
 }
 
@@ -237,6 +244,14 @@ function getAccessNotificationEmail() {
   } catch (error) {
     return '';
   }
+}
+
+function sendAccessNotificationTest() {
+  MailApp.sendEmail({
+    to: getAccessNotificationEmail(),
+    subject: 'FilmGuide Mail-Test',
+    body: 'Wenn du diese Mail bekommst, darf Apps Script FilmGuide-Benachrichtigungen senden.'
+  });
 }
 
 function getAccessPayload(userEmail) {
