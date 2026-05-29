@@ -164,7 +164,8 @@ function requestAccess(payload) {
   const existingRowIndex = values.slice(1).findIndex(row => normalizeEmail(row[emailIndex]) === userEmail);
   const now = new Date().toISOString();
   const existingStatus = existingRowIndex === -1 ? '' : normalizeAccessStatus(normalizeCell(values[existingRowIndex + 1][statusIndex]));
-  const status = existingStatus === 'approved' || existingStatus === 'rejected' ? existingStatus : 'pending';
+  const legacyStatus = existingRowIndex === -1 && userHasExistingData(userEmail) ? 'approved' : '';
+  const status = existingStatus === 'approved' || existingStatus === 'rejected' ? existingStatus : (legacyStatus || 'pending');
   const isNewRequest = existingRowIndex === -1;
   const request = {
     userEmail,
@@ -239,7 +240,7 @@ function getAccessNotificationEmail() {
 }
 
 function getAccessPayload(userEmail) {
-  const request = getAccessRequest(userEmail);
+  const request = getAccessRequestOrLegacy(userEmail);
   return {
     accessStatus: request ? normalizeAccessStatus(request.status) : 'unknown',
     requestedAt: request ? request.requestedAt : ''
@@ -247,8 +248,20 @@ function getAccessPayload(userEmail) {
 }
 
 function isApprovedUser(userEmail) {
-  const request = getAccessRequest(userEmail);
+  const request = getAccessRequestOrLegacy(userEmail);
   return Boolean(request && normalizeAccessStatus(request.status) === 'approved');
+}
+
+function getAccessRequestOrLegacy(userEmail) {
+  const request = getAccessRequest(userEmail);
+  if (request) return request;
+  if (!userHasExistingData(userEmail)) return null;
+
+  return {
+    userEmail: normalizeEmail(userEmail),
+    status: 'approved',
+    requestedAt: ''
+  };
 }
 
 function getAccessRequest(userEmail) {
@@ -269,6 +282,27 @@ function getAccessRequest(userEmail) {
     request[header] = normalizeCell(match[index]);
   });
   return request;
+}
+
+function userHasExistingData(userEmail) {
+  const normalizedEmail = normalizeEmail(userEmail);
+  if (!normalizedEmail) return false;
+
+  return sheetHasUserEmail(getRollsSheet(), normalizedEmail) ||
+    sheetHasUserEmail(getCamerasSheet(), normalizedEmail) ||
+    sheetHasUserEmail(getLensesSheet(), normalizedEmail) ||
+    sheetHasUserEmail(getCameraLensesSheet(), normalizedEmail);
+}
+
+function sheetHasUserEmail(sheet, userEmail) {
+  const values = sheet.getDataRange().getValues();
+  if (values.length <= 1) return false;
+
+  const headers = values[0];
+  const emailIndex = headers.indexOf('userEmail');
+  if (emailIndex === -1) return false;
+
+  return values.slice(1).some(row => normalizeEmail(row[emailIndex]) === userEmail);
 }
 
 function listCameras(userEmail) {
