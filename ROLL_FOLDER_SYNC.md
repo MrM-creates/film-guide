@@ -4,6 +4,24 @@ Lokaler Helfer fuer Scan-Ordner auf dem Mac mini.
 
 ## UI
 
+Einfach:
+
+```text
+FilmGuide Rollordner starten.command doppelklicken
+```
+
+Dann oeffnen:
+
+```text
+http://127.0.0.1:4173/roll-folders.html
+```
+
+Terminal:
+
+```bash
+scripts/start-roll-folder-sync.sh
+```
+
 Oeffnen:
 
 ```text
@@ -21,13 +39,13 @@ Default-Ziel:
 Installieren:
 
 ```bash
-npm run rolls:agent:install
+scripts/install-roll-folder-sync-agent.sh
 ```
 
 Entfernen:
 
 ```bash
-npm run rolls:agent:uninstall
+scripts/uninstall-roll-folder-sync-agent.sh
 ```
 
 Der LaunchAgent startet den lokalen Server beim Login automatisch und startet ihn nach Absturz neu.

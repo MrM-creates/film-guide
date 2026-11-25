@@ -5,15 +5,10 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LABEL="ch.mrm.filmguide.roll-folder-sync"
 PLIST_PATH="$HOME/Library/LaunchAgents/$LABEL.plist"
 LOG_DIR="$HOME/Library/Logs/FilmGuide"
-NODE_BIN="${NODE_BIN:-$(command -v node)}"
+NODE_BIN="$("$ROOT_DIR/scripts/find-node-bin.sh")"
 PORT="${PORT:-4173}"
 HOST="${HOST:-127.0.0.1}"
 UID_VALUE="$(id -u)"
-
-if [[ -z "$NODE_BIN" ]]; then
-  echo "Node wurde nicht gefunden. Installiere Node oder setze NODE_BIN."
-  exit 1
-fi
 
 mkdir -p "$HOME/Library/LaunchAgents" "$LOG_DIR"
 

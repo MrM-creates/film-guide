@@ -5,7 +5,6 @@ import { createServer } from "node:http";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
-import { PDFParse } from "pdf-parse";
 import { createDevelopedRollFolders, defaultStatus, defaultTargetDir } from "../tools/create-developed-roll-folders.mjs";
 
 const rootDir = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -244,6 +243,7 @@ async function handleReadUrl(request, response) {
 async function handleExtractPdf(request, response, url) {
   let parser;
   try {
+    const { PDFParse } = await import("pdf-parse");
     const buffer = await readRawBody(request, maxPdfUploadBytes);
     if (!buffer.length) {
       sendJson(response, 400, { error: "PDF-Datei fehlt." });
