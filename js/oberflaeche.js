@@ -16,6 +16,8 @@ const FILTERGRUPPEN = [
     {schluessel: 'spielraum', spec: 'exposure', titel: 'Spielraum', werte: ['Gering', 'Hoch', 'Sehr hoch']},
     {schluessel: 'preis', spec: 'budget', titel: 'Preis', werte: ['Budget', 'Mittel', 'Premium']}
 ];
+/* Nachtrag P7 (30.11.2026): Hinweis für schon Freigegebene auf einem neuen Gerät */
+const SCHON_FREIGEGEBEN = 'Schon freigegeben? Trag deinen Namen und deine bisherige E-Mail-Adresse ein, dann laden deine Rollen.';
 const STATUS_WEITER = {'In Kamera': 'Belichtet', 'Belichtet': 'Entwickelt'};
 const STATUS_KNOPF = {'In Kamera': 'Als belichtet markieren', 'Belichtet': 'Als entwickelt markieren'};
 const ABGLEICH_PROBLEM = ['Offline: lokaler Stand', 'Nicht synchronisiert', 'Kamera nicht synchronisiert', 'Objektiv nicht synchronisiert', 'Kameras lokal', 'Objektive lokal'];
@@ -413,8 +415,8 @@ function filmSeiteZeichnen(film) {
         ['Spielraum', wertAnzeige('exposure', film.specs.exposure)],
         ['Sättigung', wertAnzeige('saturation', film.specs.saturation)],
         ['Preis', wertAnzeige('budget', film.specs.budget)],
-        ['Farbton', film.specs.tone],
-        ['Kontrast', film.specs.contrast]
+        ['Farbton', wertAnzeige('tone', film.specs.tone)],
+        ['Kontrast', wertAnzeige('contrast', film.specs.contrast)]
     ].filter(([, w]) => w);
     const abschnitt = (titel, text) => text ? `<section class="abschnitt"><h3 class="abschnitt__titel">${titel}</h3><p>${escapeHtml(text)}</p></section>` : '';
     $('filmInhalt').innerHTML = `
@@ -531,6 +533,7 @@ function zugriffZustand() {
             <h2 class="leer__titel">Rollen führen</h2>
             <p>Halte fest, welcher Film in welcher Kamera steckt, vom Einlegen bis zum Entwickeln. Dafür braucht es eine Freigabe.</p>
             <button type="button" class="hs-btn hs-btn--haupt" data-aktion="zugriff-anfragen">Zugriff anfragen</button>
+            <p class="hs-hilfe">${SCHON_FREIGEGEBEN}</p>
         </div>`;
     }
     if (status === 'pending') {
@@ -1354,6 +1357,7 @@ function zugriffOeffnen() {
     $('zugriffSenden').textContent = hasUserProfile() ? 'Profil sichern' : 'Anfrage senden';
     $('zugriffInhalt').innerHTML = `
         <p class="blatt__hinweis">Name, E-Mail und eine kurze Info reichen. Ein Passwort gibt es nicht, der Zugriff wird von Hand freigegeben.</p>
+        ${hasUserProfile() ? '' : `<p class="blatt__hinweis">${SCHON_FREIGEGEBEN}</p>`}
         ${feld('profileName', 'Name', `<div class="hs-input"><input id="profileName" type="text" value="${escapeHtml(name)}" placeholder="Dein Name" autocomplete="name"></div>`)}
         ${feld('profileEmail', 'E-Mail', `<div class="hs-input"><input id="profileEmail" type="email" value="${escapeHtml(email)}" placeholder="name@beispiel.ch" autocomplete="email" autocapitalize="off" spellcheck="false"></div>`)}
         ${feld('profileAccessInfo', 'Kurzinfo', `<textarea class="hs-textarea" id="profileAccessInfo" rows="3" placeholder="Wer bist du, und wofür möchtest du den Film Stock Guide nutzen?">${escapeHtml(accessInfo)}</textarea>`)}`;

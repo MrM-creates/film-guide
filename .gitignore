@@ -2,4 +2,4 @@
 .env.local
 .DS_Store
 node_modules/
-docs/hausstil-pruefung/*/bilder/
+docs/hausstil-pruefung/**/bilder/

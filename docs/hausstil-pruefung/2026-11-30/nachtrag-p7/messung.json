@@ -1,0 +1,3156 @@
+{
+  "ergebnisse": [
+    {
+      "zustand": "film-detail",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 15 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "15 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 15 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "15 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "film-detail",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 14 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "15 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 14 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "15 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "film-detail",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 13 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "15 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 13 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "15 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "film-detail-ohne-profil",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 15 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "14 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 15 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "14 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "film-detail-ohne-profil",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 14 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "14 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 14 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "14 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "film-detail-ohne-profil",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 13 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "14 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "4 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 13 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#filmRolleAnlegen.hs-btn.hs-btn--haupt «Rolle anlegen» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "14 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "profil-aendern",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "25 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "4 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "3 fixierte Elemente, keines über 45 %. Zusammen 15 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Profil sichern» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "34 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "25 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "4 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "3 fixierte Elemente, keines über 45 %. Zusammen 15 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Profil sichern» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "34 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "profil-aendern",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "25 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "4 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "3 fixierte Elemente, keines über 45 %. Zusammen 14 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Profil sichern» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "34 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "25 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "4 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "3 fixierte Elemente, keines über 45 %. Zusammen 14 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Profil sichern» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "34 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "profil-aendern",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "25 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "4 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "3 fixierte Elemente, keines über 45 %. Zusammen 13 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Profil sichern» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "34 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "25 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "4 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "3 fixierte Elemente, keines über 45 %. Zusammen 13 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Profil sichern» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "34 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-ohne-profil",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-ohne-profil",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-ohne-profil",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "zugriff-anfragen",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "14 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "3 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Anfrage senden» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "19 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "14 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "3 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Anfrage senden» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "19 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "zugriff-anfragen",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "14 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "3 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Anfrage senden» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "19 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "14 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "3 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Anfrage senden» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "19 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "zugriff-anfragen",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "14 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "3 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Anfrage senden» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "19 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "14 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "bestanden",
+                "details": "3 Felder geprüft"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "2 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "bestanden",
+                "details": "button#zugriffSenden.hs-btn.hs-btn--haupt «Anfrage senden» im sichtbaren Bereich, bleibt beim Scrollen stehen"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "2 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "19 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-anfrage-wartet",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-anfrage-wartet",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-anfrage-wartet",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "10 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-anfrage-abgelehnt",
+      "geraet": "375",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "11 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 375,
+            "hoehe": 812,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 375 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 7 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "11 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 50, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-anfrage-abgelehnt",
+      "geraet": "390",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "11 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 390,
+            "hoehe": 844,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 390 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "11 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 47, unten 34, links 0, rechts 0 px frei"
+      }
+    },
+    {
+      "zustand": "rollen-anfrage-abgelehnt",
+      "geraet": "430",
+      "messungen": [
+        [
+          "oben",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "11 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ],
+        [
+          "unten",
+          {
+            "breite": 430,
+            "hoehe": 932,
+            "ergebnisse": [
+              {
+                "regel": "Kein seitliches Scrollen",
+                "status": "bestanden",
+                "details": "nichts ragt über den Rand (Seitenbreite 430 px)"
+              },
+              {
+                "regel": "Tippflächen mindestens 44 × 44 px",
+                "status": "bestanden",
+                "details": "9 Bedienelemente geprüft"
+              },
+              {
+                "regel": "Eingabefelder mindestens 16 px Schrift",
+                "status": "nicht geprüft",
+                "details": "keine Eingabefelder"
+              },
+              {
+                "regel": "Fixierte Fläche höchstens 45 % der Höhe",
+                "status": "bestanden",
+                "details": "1 fixierte Elemente, keines über 45 %. Zusammen 6 % (höchstens 65 %)."
+              },
+              {
+                "regel": "Hauptaktion erreichbar",
+                "status": "nicht geprüft",
+                "details": "Option «hauptaktion» nicht angegeben"
+              },
+              {
+                "regel": "Sichere Ränder (env(safe-area-inset-*))",
+                "status": "bestanden",
+                "details": "1 Element(e) unten fixiert, safe-area-inset verwendet"
+              },
+              {
+                "regel": "Datei-Menü als Blatt von unten",
+                "status": "nicht geprüft",
+                "details": "Option «menuBlatt» nicht angegeben"
+              },
+              {
+                "regel": "Schnellleiste scrollt seitlich",
+                "status": "nicht geprüft",
+                "details": "Option «schnellleiste» nicht angegeben"
+              },
+              {
+                "regel": "Alles da wie am Desktop",
+                "status": "nicht geprüft",
+                "details": "Option «referenz» fehlt (zuerst hausstilInventar() am Desktop)"
+              },
+              {
+                "regel": "Nichts abgeschnitten",
+                "status": "bestanden",
+                "details": "11 Einträge geprüft"
+              },
+              {
+                "regel": "Innenabstand in Feldern mindestens 6 px",
+                "status": "bestanden",
+                "details": "alle Felder mit Abstand"
+              },
+              {
+                "regel": "Keine Überlappung",
+                "status": "bestanden",
+                "details": "keine Überlappung"
+              }
+            ],
+            "nichtBestanden": []
+          }
+        ]
+      ],
+      "raender": {
+        "status": true,
+        "details": "Aussparungen oben 59, unten 34, links 0, rechts 0 px frei"
+      }
+    }
+  ],
+  "fremd": [],
+  "seitenFehler": []
+}

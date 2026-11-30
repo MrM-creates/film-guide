@@ -87,3 +87,11 @@ Filme: Liste, Kopf erscheint beim Zurückscrollen, Blatt «Filter» leer und mit
 - Ein Blatt mit `overflow: hidden` lässt Regel 10 Felder melden, die nur im scrollenden Inhalt verschoben sind.
 - Einzeilige Felder mit Daten des Nutzers (Kameraname) kürzen den Text unsichtbar; Regel 10 findet das, C4 nennt bisher nur Anzeigen, nicht Felder.
 - Zeilen mit mehreren Angaben brechen mitten in einer Angabe um, ohne dass etwas abgeschnitten ist; Vorschlag für C5: «Eine Angabe (Wort und Wert) bricht nicht in sich um.»
+
+## Nachtrag 30.11.2026 · P7 und Werte im Film-Detail
+
+Auftrag der Hausstil-Sitzung (Nachtrag in `21-Film-Stock-Guide-Aufbau-Entscheide.md`), ausgelöst durch die Rückmeldung des Nutzers: Ein schon Freigegebener sieht auf einem neuen Gerät «Zugriff anfragen».
+
+- **P7 ohne Profil:** Unter «Zugriff anfragen» steht der Nebentext «Schon freigegeben? Trag deinen Namen und deine bisherige E-Mail-Adresse ein, dann laden deine Rollen.» Derselbe Hinweis steht im Blatt «Zugriff anfragen» über den Feldern. Bei einer wartenden oder abgelehnten Anfrage und im Blatt «Profil ändern» erscheint er nicht. Knopf, Felder und Ablauf sind unverändert.
+- **Film-Detail, Befund der Gegenprüfung (C2/B2):** Farbton und Kontrast standen gross geschrieben («Neutral», «Mittel»), die übrigen Eigenschaften klein. Jetzt sind alle Werte klein geschrieben wie in den Filtern, nur in der Anzeige.
+- **Prüfung:** `npm test` bestanden (Funktionsvergleich unverändert mit 1 begründeter Abweichung). Gestaltungsprüfung für ohne Profil, Zugriff anfragen, Film-Detail mit und ohne Profil, Anfrage wartet, Anfrage abgelehnt, Profil ändern: 21 Aufnahmen bei 375, 390 und 430 px, 0 nicht bestanden, fremd angefragt nichts (`nachtrag-p7/MESSUNG.md`).

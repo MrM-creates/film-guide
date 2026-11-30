@@ -10,7 +10,8 @@ import {ladePlaywright, starteServer, neueSeite, warteRuhe, AppsScriptAttrappe, 
 import {GAST_DATEN, NUTZER_DATEN, profil} from './testdaten.mjs';
 
 const heute = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Zurich'});
-const aus = path.resolve(process.argv[2] || path.join(wurzel, 'docs/hausstil-pruefung', heute));
+const ausArg = process.argv.slice(2).find(a => !a.startsWith('--'));
+const aus = path.resolve(ausArg || path.join(wurzel, 'docs/hausstil-pruefung', heute));
 fs.mkdirSync(path.join(aus, 'bilder'), {recursive: true});
 const pruefSkript = path.join(os.homedir(), '.claude/skills/hausstil/pruefung/handy-pruefung.js');
 
@@ -107,6 +108,13 @@ async function stileEinbetten(seite) {
       link.replaceWith(st);
     }
   });
+}
+
+/* --nur name1,name2: nur diese Zustände (z. B. für einen Nachtrag) */
+const nurArg = process.argv.find(a => a.startsWith('--nur='));
+if (nurArg) {
+  const nur = nurArg.slice(6).split(',');
+  ZUSTAENDE.splice(0, ZUSTAENDE.length, ...ZUSTAENDE.filter(z => nur.includes(z.name)));
 }
 
 const {chromium} = ladePlaywright();
