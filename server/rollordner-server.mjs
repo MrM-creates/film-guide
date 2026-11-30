@@ -79,8 +79,8 @@ server.listen(port, host, () => {
 async function serveStatic(pathname, headOnly, response) {
   const decoded = decodeURIComponent(pathname);
   const rel = decoded === '/' ? 'index.html' : decoded.slice(1);
-  const dateien = ['index.html', 'roll-folders.html', 'icon.png', 'data/films.json', 'fonts/filmguide.css'];
-  if (!dateien.includes(rel) && !/^img\/filme\/[a-z0-9_-]+\.(?:jpg|jpeg|png)$/.test(rel) && !/^fonts\/[a-zA-Z0-9_-]+\.woff2$/.test(rel)) {
+  const dateien = ['index.html', 'roll-folders.html', 'icon.png', 'data/films.json', 'data/ausruestung.json', 'data/ausruestung-zuordnung.json', 'fonts/filmguide.css'];
+  if (!dateien.includes(rel) && !/^img\/(?:filme|ausruestung)\/[a-z0-9_-]+\.(?:jpg|jpeg|png)$/.test(rel) && !/^fonts\/[a-zA-Z0-9_-]+\.woff2$/.test(rel)) {
     sendJson(response, 404, { error: 'Datei fehlt.' });
     return;
   }

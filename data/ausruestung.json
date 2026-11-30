@@ -1,0 +1,51 @@
+{
+  "fundus_commit": "8dd70280fe9d4462659c84a2dbc67245d75f96e5",
+  "abgeholt_am": "2026-11-30",
+  "kameras": [
+    {
+      "id": "rolleiflex",
+      "anzeige": "Rolleiflex 2.8F",
+      "marke": "Rolleiflex",
+      "name": "2.8F",
+      "format": "Mittelformat 6×6",
+      "status": "im-einsatz",
+      "image": "img/ausruestung/rolleiflex.jpg"
+    },
+    {
+      "id": "nikon-f3",
+      "anzeige": "Nikon F3",
+      "marke": "Nikon",
+      "name": "F3",
+      "format": "Kleinbild",
+      "status": "im-einsatz",
+      "image": "img/ausruestung/nikon-f3.jpg"
+    },
+    {
+      "id": "nikon-fm3a",
+      "anzeige": "Nikon FM3a",
+      "marke": "Nikon",
+      "name": "FM3a",
+      "format": "Kleinbild",
+      "status": "nicht-mehr-da",
+      "image": "img/ausruestung/nikon-fm3a.jpg"
+    },
+    {
+      "id": "nikon-fe2",
+      "anzeige": "Nikon FE2",
+      "marke": "Nikon",
+      "name": "FE2",
+      "format": "Kleinbild",
+      "status": "im-einsatz",
+      "image": "img/ausruestung/nikon-fe2.jpg"
+    },
+    {
+      "id": "nikon-f2as",
+      "anzeige": "Nikon F2AS",
+      "marke": "Nikon",
+      "name": "F2AS",
+      "format": "Kleinbild",
+      "status": "im-einsatz",
+      "image": "img/ausruestung/nikon-f2as.jpg"
+    }
+  ]
+}
