@@ -19,6 +19,7 @@ import {
 } from './hilfen.mjs';
 import {GAST_DATEN, NUTZER_DATEN, FILMFAELLE, ROLLENFAELLE, ORDNERNAMEN, profil} from './testdaten.mjs';
 import * as treiber from './treiber.mjs';
+/* Die Referenz entstand mit tests/treiber-alt.mjs an main 7e8cd5b. */
 
 const referenzPfad = path.join(wurzel, 'tests/referenz/funktionsvergleich.json');
 const schreiben = process.argv.includes('--referenz');
@@ -195,6 +196,16 @@ if (schreiben) {
 }
 
 const referenz = JSON.parse(fs.readFileSync(referenzPfad, 'utf8')).ergebnis;
+/* Bewusste Abweichungen (tests/referenz/abweichungen.json) in die Erwartung übernehmen */
+const abweichungen = JSON.parse(fs.readFileSync(path.join(wurzel, 'tests/referenz/abweichungen.json'), 'utf8')).abweichungen;
+for (const a of abweichungen) {
+  let ziel = referenz[a.teil];
+  if (a.schritt) ziel = ziel.find(x => x.schritt === a.schritt);
+  const pfad = [...a.pfad];
+  const letzter = pfad.pop();
+  for (const k of pfad) ziel = ziel[k];
+  ziel[letzter] = a.erwartet;
+}
 const befunde = [];
 for (const teil of Object.keys(referenz)) {
   if (Array.isArray(referenz[teil]) && referenz[teil][0]?.schritt) {
@@ -216,4 +227,4 @@ if (befunde.length) {
   for (const b of befunde) console.log('  - ' + b);
   process.exit(1);
 }
-console.log(`Funktionsvergleich bestanden: ${anzahl} Teile gleich wie main 7e8cd5b (${treiber.name}). Fremd angefragt: ${ergebnis.fremdeAnfragen.length ? ergebnis.fremdeAnfragen.join(', ') : 'nichts ausser script.google.com'}.`);
+console.log(`Funktionsvergleich bestanden: ${anzahl} Teile gleich wie main 7e8cd5b, ${abweichungen.length} begründete Abweichung(en) (${treiber.name}). Fremd angefragt: ${ergebnis.fremdeAnfragen.length ? ergebnis.fremdeAnfragen.join(', ') : 'nichts ausser script.google.com'}.`);

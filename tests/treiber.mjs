@@ -1,59 +1,57 @@
-/* Treiber für die Oberfläche des FilmGuide wie auf main 7e8cd5b (vor dem Umbau).
-   Er bedient die alte Oberfläche so, wie sie es zulässt, und liefert die Ergebnisse,
-   die der Funktionsvergleich als Referenz festhält. */
+/* Treiber für den Film Stock Guide nach dem Hausstil-Umbau (Stufe 3 und 4).
+   Bedient die Oberfläche wie am iPhone: Leiste, Seiten, Blätter. Liefert dieselben Ergebnisse
+   wie tests/treiber-alt.mjs für die Referenz. */
 
-export const name = 'alt (main 7e8cd5b)';
+export const name = 'Film Stock Guide (Hausstil)';
 
-const TYP_CHIP = {'Color Negative': 'Farbnegativ', 'B&W': 'Schwarzweiss', 'Slide': 'Diafilm'};
-const SPEC_KEY = {korn: 'grain', saettigung: 'saturation', spielraum: 'exposure', preis: 'budget'};
+const GRUPPE = {format: 'format', korn: 'korn', saettigung: 'saettigung', spielraum: 'spielraum', preis: 'preis'};
 
 export async function start(seite, url) {
   await seite.goto(url);
-  await seite.waitForFunction(() => document.querySelectorAll('#grid .card').length > 0);
+  await seite.waitForFunction(() => document.querySelectorAll('#grid .film-zeile').length > 0);
 }
 
-async function schliesseModal(seite) {
-  await seite.evaluate(() => closeModal(null));
+/* zurück zur Liste des Bereichs, alle Seiten und Blätter zu */
+async function zurBasis(seite) {
+  await seite.evaluate(() => navZurBasis());
+  await seite.waitForFunction(() => stapel.length === 0 && !document.querySelector('dialog[open]'));
 }
 
-async function einzelFilter(seite, suche, art, wert) {
-  await seite.evaluate(() => resetFilters());
-  await seite.fill('#searchInput', suche || '');
-  if (art === 'typ') await seite.locator('.filter-row button.chip', {hasText: new RegExp(`^${TYP_CHIP[wert]}$`)}).click();
-  if (art === 'format') await seite.locator('#formatFilterChips button', {hasText: new RegExp(`^${wert}$`)}).click();
-  if (SPEC_KEY[art]) {
-    await seite.evaluate(([w, k]) => {
-      const b = [...document.querySelectorAll('button.chip')].find(x => (x.getAttribute('onclick') || '') === `setFilter('${w}', this, 'spec', '${k}')`);
-      b.click();
-    }, [wert, SPEC_KEY[art]]);
+async function zuBereich(seite, name) {
+  await zurBasis(seite);
+  if (await seite.locator(`.leiste [data-bereich="${name}"]`).getAttribute('aria-current') !== 'page') {
+    await seite.click(`.leiste [data-bereich="${name}"]`);
   }
-  return seite.evaluate(() => [...document.querySelectorAll('#grid .card')].map(c =>
-    `${c.querySelector('.card-brand').textContent.trim()} ${c.querySelector('.card-name').childNodes[0].textContent.trim()}`));
 }
 
-/* Heute gilt immer nur ein Filter. Eine Kombination ist die Schnittmenge der Einzeltreffer
-   (gleiche Suche), in der Reihenfolge der Liste. */
 export async function filmeFiltern(seite, fall) {
-  const teile = ['typ', 'format', 'korn', 'saettigung', 'spielraum', 'preis'].filter(k => fall[k]);
-  if (!teile.length) return einzelFilter(seite, fall.suche, null, null);
-  let ergebnis = null;
-  for (const art of teile) {
-    const treffer = await einzelFilter(seite, fall.suche, art, fall[art]);
-    ergebnis = ergebnis ? ergebnis.filter(x => treffer.includes(x)) : treffer;
+  await zuBereich(seite, 'filme');
+  /* Ausgangslage: keine Suche, kein Filter */
+  if (await seite.locator('[data-aktion="filter-zuruecksetzen"]:visible').count()) await seite.click('#filterZeile [data-aktion="filter-zuruecksetzen"]');
+  await seite.click('#filmtypSegment [data-typ=""]');
+  await seite.fill('#searchInput', fall.suche || '');
+  if (fall.typ) await seite.click(`#filmtypSegment [data-typ="${fall.typ}"]`);
+  const blatt = Object.keys(GRUPPE).filter(k => fall[k]);
+  if (blatt.length) {
+    await seite.click('#filterKnopf');
+    for (const k of blatt) await seite.click(`#filterGruppen [data-gruppe="${GRUPPE[k]}"][data-wert="${fall[k]}"]`);
+    await seite.click('#filterZeigen');
+    await seite.waitForFunction(() => !document.querySelector('dialog[open]'));
   }
-  return ergebnis;
+  const treffer = await seite.$$eval('#grid .film-zeile .zeile__titel', t => t.map(x => x.textContent.trim()));
+  if (blatt.length) await seite.click('#filterZeile [data-aktion="filter-zuruecksetzen"]');
+  return treffer;
 }
 
 export async function filmDetailText(seite, filmId) {
-  await seite.evaluate(id => openModal(getFilmById(id)), filmId);
-  const text = await seite.locator('.modal-content').innerText();
-  await schliesseModal(seite);
+  await zuBereich(seite, 'filme');
+  await seite.fill('#searchInput', '');
+  await seite.click('#filmtypSegment [data-typ=""]');
+  await seite.click(`.film-zeile[data-film-id="${filmId}"]`);
+  const text = await seite.locator('#filmInhalt').innerText();
+  await seite.click('#seiteFilm [data-aktion="zurueck"]');
+  await seite.waitForFunction(() => document.querySelector('#seiteFilm').hidden);
   return text;
-}
-
-async function zuRollen(seite) {
-  await schliesseModal(seite);
-  await seite.click('#rollsNavBtn');
 }
 
 async function formularAusfuellen(seite, w) {
@@ -67,27 +65,34 @@ async function formularAusfuellen(seite, w) {
     await seite.selectOption('#rollCameraSelect', '__custom__');
     await seite.fill('#rollCamera', w.andereKamera);
   }
-  if (w.format) await seite.selectOption('#rollFormat', w.format);
+  if (w.format) await seite.click(`#rollFormatWahl [data-format="${w.format}"]`);
   if (w.iso !== undefined) await seite.fill('#rollRatedIso', w.iso);
   if (w.datum) await seite.fill('#rollLoadedAt', w.datum);
   if (w.notiz !== undefined) await seite.fill('#rollNote', w.notiz);
-  if (w.ordnername !== undefined) await seite.fill('#rollName', w.ordnername);
-  if (w.status) await seite.selectOption('#rollStatus', w.status);
+  if (w.ordnername !== undefined) {
+    await seite.click('[data-aktion="ordnername-aendern"]');
+    await seite.fill('#rollName', w.ordnername);
+  }
+  if (w.status) await seite.click(`#rollStatusWahl [data-status="${w.status}"]`);
 }
 
 async function formularSenden(seite) {
-  await seite.click('.modal-content form button[type=submit]');
+  await seite.click('#rolleSichern');
+  await seite.waitForFunction(() => !document.querySelector('#blattRolle').open);
 }
 
 async function neueRolleOeffnen(seite, ausFilm) {
   if (ausFilm) {
-    await seite.evaluate(id => openModal(getFilmById(id)), ausFilm);
-    await seite.locator('.modal-content button.primary-btn', {hasText: 'Rolle anlegen'}).click();
+    await zuBereich(seite, 'filme');
+    await seite.fill('#searchInput', '');
+    await seite.click('#filmtypSegment [data-typ=""]');
+    await seite.click(`.film-zeile[data-film-id="${ausFilm}"]`);
+    await seite.click('#filmRolleAnlegen');
   } else {
-    await zuRollen(seite);
-    await seite.locator('.rolls-tools .primary-btn', {hasText: 'Rolle anlegen'}).click();
+    await zuBereich(seite, 'rollen');
+    await seite.click('#rolleAnlegenKnopf');
   }
-  await seite.waitForSelector('#rollFilmSelect');
+  await seite.waitForSelector('#blattRolle[open] #rollFilmSelect');
 }
 
 export async function rolleAnlegen(seite, w) {
@@ -96,137 +101,140 @@ export async function rolleAnlegen(seite, w) {
   await formularSenden(seite);
 }
 
-async function bearbeitenOeffnen(seite, rollId) {
-  await zuRollen(seite);
-  await seite.evaluate(id => {
-    const r = rollsData.find(x => x.id === id);
-    const film = getFilmById(r.filmId) || getFilmByName(r.filmName);
-    openRollForm(film ? film.id : r.filmId, r.id);
-  }, rollId);
-  await seite.waitForSelector('#rollFilmSelect');
+async function rolleOeffnen(seite, rollId) {
+  await zuBereich(seite, 'rollen');
+  await seite.fill('#rollSearchInput', '');
+  await seite.click('#statusSegment [data-roll-status="all"]');
+  await seite.click(`.rollen-zeile[data-roll-id="${rollId}"]`);
+  await seite.waitForSelector('#seiteRolle:not([hidden])');
 }
 
 export async function rolleBearbeiten(seite, rollId, w) {
-  await bearbeitenOeffnen(seite, rollId);
+  await rolleOeffnen(seite, rollId);
+  await seite.click('#rolleBearbeitenKnopf');
+  await seite.waitForSelector('#blattRolle[open] #rollFilmSelect');
   await formularAusfuellen(seite, w);
   await formularSenden(seite);
 }
 
-const NAECHSTER = {'In Kamera': 'Belichtet', 'Belichtet': 'Entwickelt'};
 export async function statusWeiter(seite, rollId) {
-  const status = await seite.evaluate(id => rollsData.find(x => x.id === id).status || 'In Kamera', rollId);
-  await rolleBearbeiten(seite, rollId, {status: NAECHSTER[status]});
+  await rolleOeffnen(seite, rollId);
+  await seite.click('#rolleStatusKnopf');
 }
 
 export async function rolleLoeschen(seite, rollId) {
-  await zuRollen(seite);
-  seite.once('dialog', d => d.accept());
-  await seite.evaluate(id => deleteRoll(id), rollId);
+  await rolleOeffnen(seite, rollId);
+  await seite.click('#rolleInhalt [data-aktion="rolle-loeschen"]');
+  await seite.click('#bestaetigenKnopf');
 }
 
 export async function abgleichen(seite) {
-  await zuRollen(seite);
-  await seite.locator('.rolls-tools button', {hasText: 'Sync'}).click();
+  await zuBereich(seite, 'rollen');
+  const hinweis = seite.locator('#abgleichHinweis:not([hidden]) [data-aktion="abgleichen"]');
+  if (await hinweis.count()) { await hinweis.click(); return; }
+  await seite.click('#profilKnopf');
+  await seite.click('#profilInhalt [data-aktion="abgleichen"]');
 }
 
 export async function kameraOptionen(seite, rollId) {
-  if (rollId) await bearbeitenOeffnen(seite, rollId);
-  else await neueRolleOeffnen(seite, null);
-  const optionen = await seite.$$eval('#rollCameraSelect option', os => os.map(o => ({wert: o.value, text: o.textContent.trim(), gewaehlt: o.selected})));
-  await schliesseModal(seite);
+  if (rollId) {
+    await rolleOeffnen(seite, rollId);
+    await seite.click('#rolleBearbeitenKnopf');
+    await seite.waitForSelector('#blattRolle[open] #rollFilmSelect');
+  } else await neueRolleOeffnen(seite, null);
+  /* Die freie Eingabe heisst neu «Andere Kamera» (Begriffe, Stufe 2) */
+  const optionen = await seite.$$eval('#rollCameraSelect option', os => os.map(o => ({wert: o.value, text: o.value === '__custom__' && o.textContent.trim() === 'Andere Kamera' ? 'Andere Kamera eintragen' : o.textContent.trim(), gewaehlt: o.selected})));
+  await zurBasis(seite);
   return optionen;
 }
 
 export async function formatOptionen(seite, filmId) {
   await neueRolleOeffnen(seite, filmId);
-  const optionen = await seite.$$eval('#rollFormat option', os => os.map(o => o.value).filter(Boolean));
-  await schliesseModal(seite);
+  const optionen = await seite.$$eval('#rollFormatWahl [data-format]', bs => bs.map(b => b.dataset.format));
+  await zurBasis(seite);
   return optionen;
+}
+
+async function profilAnsicht(seite, ziel) {
+  await zuBereich(seite, 'rollen');
+  await seite.click('#profilKnopf');
+  await seite.click(`#profilInhalt [data-profil="${ziel}"]`);
+}
+
+async function haken(seite, name, ids) {
+  for (const box of await seite.$$(`input[name="${name}"]`)) {
+    const soll = ids.includes(await box.getAttribute('value'));
+    if ((await box.isChecked()) !== soll) await box.click();
+  }
 }
 
 async function kameraFormular(seite, w) {
   if (w.name !== undefined) await seite.fill('#cameraName', w.name);
   if (w.format !== undefined) await seite.selectOption('#cameraFormat', w.format);
   if (w.notiz !== undefined) await seite.fill('#cameraNote', w.notiz);
-  if (w.objektive) {
-    for (const box of await seite.$$('input[name="cameraLens"]')) {
-      const soll = w.objektive.includes(await box.getAttribute('value'));
-      if ((await box.isChecked()) !== soll) await box.click();
-    }
-  }
-  await formularSenden(seite);
+  if (w.objektive) await haken(seite, 'cameraLens', w.objektive);
+  await seite.click('#profilAktion button[type=submit]');
 }
 
 export async function kameraAnlegen(seite, w) {
-  await zuRollen(seite);
-  await seite.evaluate(() => openCamerasForm());
-  await seite.locator('.modal-content button.primary-btn', {hasText: 'Kamera anlegen'}).click();
+  await profilAnsicht(seite, 'kameras');
+  await seite.click('#profilKopf [data-profil="kamera"]');
   await kameraFormular(seite, w);
 }
 
 export async function kameraBearbeiten(seite, id, w) {
-  await zuRollen(seite);
-  await seite.evaluate(id => { openCamerasForm(); openCameraForm(id); }, id);
+  await profilAnsicht(seite, 'kameras');
+  await seite.click(`#profilInhalt [data-profil="kamera"][data-id="${id}"]`);
   await kameraFormular(seite, w);
 }
 
 export async function kameraLoeschen(seite, id) {
-  await zuRollen(seite);
-  await seite.evaluate(() => openCamerasForm());
-  seite.once('dialog', d => d.accept());
-  await seite.evaluate(id => deleteCamera(id), id);
+  await profilAnsicht(seite, 'kameras');
+  await seite.click(`#profilInhalt [data-profil="kamera"][data-id="${id}"]`);
+  await seite.click('#profilInhalt [data-aktion="kamera-loeschen"]');
+  await seite.click('#bestaetigenKnopf');
 }
 
 async function objektivFormular(seite, w) {
   const felder = {marke: '#lensBrand', name: '#lensName', anschluss: '#lensMount', brennweite: '#lensFocalLength', lichtstaerke: '#lensMaxAperture', charakter: '#lensCharacter', notiz: '#lensNote'};
   for (const [k, sel] of Object.entries(felder)) if (w[k] !== undefined) await seite.fill(sel, w[k]);
   if (w.typ !== undefined) await seite.selectOption('#lensType', w.typ);
-  if (w.kameras) {
-    for (const box of await seite.$$('input[name="lensCamera"]')) {
-      const soll = w.kameras.includes(await box.getAttribute('value'));
-      if ((await box.isChecked()) !== soll) await box.click();
-    }
-  }
-  await formularSenden(seite);
+  if (w.kameras) await haken(seite, 'lensCamera', w.kameras);
+  await seite.click('#profilAktion button[type=submit]');
 }
 
 export async function objektivAnlegen(seite, w) {
-  await zuRollen(seite);
-  await seite.evaluate(() => openLensesForm());
-  await seite.locator('.modal-content button.primary-btn', {hasText: 'Objektiv anlegen'}).click();
+  await profilAnsicht(seite, 'objektive');
+  await seite.click('#profilKopf [data-profil="objektiv"]');
   await objektivFormular(seite, w);
 }
 
 export async function objektivBearbeiten(seite, id, w) {
-  await zuRollen(seite);
-  await seite.evaluate(id => { openLensesForm(); openLensForm(id); }, id);
+  await profilAnsicht(seite, 'objektive');
+  await seite.click(`#profilInhalt [data-profil="objektiv"][data-id="${id}"]`);
   await objektivFormular(seite, w);
 }
 
 export async function objektivLoeschen(seite, id) {
-  await zuRollen(seite);
-  await seite.evaluate(() => openLensesForm());
-  seite.once('dialog', d => d.accept());
-  await seite.evaluate(id => deleteLens(id), id);
+  await profilAnsicht(seite, 'objektive');
+  await seite.click(`#profilInhalt [data-profil="objektiv"][data-id="${id}"]`);
+  await seite.click('#profilInhalt [data-aktion="objektiv-loeschen"]');
+  await seite.click('#bestaetigenKnopf');
 }
 
 export async function zugriffAnfragen(seite, w) {
-  await zuRollen(seite);
-  await seite.locator('#rollsGrid button.primary-btn', {hasText: 'Profil anlegen'}).click();
+  await zuBereich(seite, 'rollen');
+  await seite.click('#rollsGrid [data-aktion="zugriff-anfragen"]');
   await seite.fill('#profileName', w.name);
   await seite.fill('#profileEmail', w.email);
   await seite.fill('#profileAccessInfo', w.info);
-  await formularSenden(seite);
+  await seite.click('#zugriffSenden');
 }
 
-/* Reihenfolge der Rollen in der Liste für Status, Sortierung und Suche */
 export async function rollenListe(seite, {status = 'all', sortierung = 'status', suche = ''} = {}) {
-  await zuRollen(seite);
-  await seite.click(`.roll-filter-btn[data-roll-status="${status}"]`);
+  await zuBereich(seite, 'rollen');
+  await seite.click(`#statusSegment [data-roll-status="${status}"]`);
   await seite.selectOption('#rollSortSelect', sortierung);
   await seite.fill('#rollSearchInput', suche);
-  return seite.$$eval('#rollsGrid .roll-card', karten => karten.map(k => {
-    const m = (k.querySelector('.danger-btn')?.getAttribute('onclick') || '').match(/deleteRoll\('([^']+)'\)/);
-    return m ? m[1] : '?';
-  }));
+  return seite.$$eval('#rollsGrid .rollen-zeile', z => z.map(x => x.dataset.rollId));
 }

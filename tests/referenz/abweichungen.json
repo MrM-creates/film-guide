@@ -1,0 +1,12 @@
+{
+  "hinweis": "Bewusste Abweichungen vom Stand main 7e8cd5b. Nur Änderungen, die in Stufe 1 oder 2 entschieden sind, jede einzeln mit Grund.",
+  "abweichungen": [
+    {
+      "teil": "gast",
+      "schritt": "Rollenliste",
+      "pfad": ["wert", "{\"suche\":\"24.11\"}"],
+      "erwartet": ["roll_g4"],
+      "grund": "Begriffe aus Stufe 2: Das Datum der Rolle steht neu als 24.11.2026 da. Die Suche findet die Rolle darum auch über diese Schreibweise; die alte Schreibweise 26-11-24 findet sie weiterhin."
+    }
+  ]
+}
