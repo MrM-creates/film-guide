@@ -46,8 +46,13 @@
                 <div class="kopf-halter">
                     <header class="kopf">
                         <a class="hs-marke" href="./" id="titelFilme" data-aktion="nach-oben"><img src="favicon.svg" alt="">Film Stock Guide</a>
+                        <nav class="kopf-nav" aria-label="Bereiche" data-hs-nur-desktop>
+                            <button type="button" data-bereich="filme">Filme</button>
+                            <button type="button" data-bereich="rollen">Meine Rollen</button>
+                        </nav>
                     </header>
                 </div>
+                <div class="listenspalte">
                 <div class="werkzeuge">
                     <label class="suchfeld">
                         <svg class="hs-symbol" aria-hidden="true"><use href="#s-suche"/></svg>
@@ -71,6 +76,7 @@
                     <button type="button" class="textknopf" data-aktion="filter-zuruecksetzen">Zurücksetzen</button>
                 </div>
                 <ul class="liste" id="grid" aria-label="Filme"></ul>
+                </div>
                 <div id="fussFilme"></div>
             </section>
 
@@ -79,12 +85,18 @@
                 <div class="kopf-halter">
                     <header class="kopf">
                         <a class="hs-marke" href="./" id="titelRollen" data-aktion="nach-oben"><img src="favicon.svg" alt="">Film Stock Guide</a>
+                        <nav class="kopf-nav" aria-label="Bereiche" data-hs-nur-desktop>
+                            <button type="button" data-bereich="filme">Filme</button>
+                            <button type="button" data-bereich="rollen">Meine Rollen</button>
+                        </nav>
                         <span class="kopf__raum"></span>
                         <button type="button" class="hs-btn hs-btn--leise kopfknopf" id="profilKnopf" aria-haspopup="dialog">
                             <svg class="hs-symbol" aria-hidden="true"><use href="#s-profil"/></svg>Profil
                         </button>
+                        <button type="button" class="hs-btn hs-btn--haupt kopf-aktion" id="rolleAnlegenKopf" data-hs-nur-desktop hidden>Rolle anlegen</button>
                     </header>
                 </div>
+                <div class="listenspalte">
                 <div class="werkzeuge" id="rollenWerkzeuge">
                     <div class="hs-seg hs-seg--voll" id="statusSegment" role="group" aria-label="Status">
                         <button type="button" data-roll-status="all" aria-pressed="true">Alle</button>
@@ -116,6 +128,7 @@
                     <button type="button" class="textknopf" data-aktion="abgleichen">Erneut versuchen</button>
                 </div>
                 <div id="rollsGrid"></div>
+                </div>
                 <div id="fussRollen"></div>
                 <div class="aktion-unten" id="rolleAnlegenLeiste" hidden>
                     <button type="button" class="hs-btn hs-btn--haupt" id="rolleAnlegenKnopf">Rolle anlegen</button>

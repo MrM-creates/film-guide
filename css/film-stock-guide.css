@@ -179,9 +179,10 @@ dialog.blatt {
   background: var(--hs-flaeche); color: var(--hs-text); display: none; flex-direction: column; overflow: visible;
   transition: transform .15s ease-out;
 }
-dialog.blatt[open] { display: flex; animation: blatt-rein .2s ease-out; }
+dialog.blatt[open] { display: flex; animation: blatt-rein .18s ease-out; }
 dialog.blatt::backdrop { background: rgba(0, 0, 0, .5); }
-@keyframes blatt-rein { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+/* eine Animation für alle Breiten: startet beim Drehen nicht neu */
+@keyframes blatt-rein { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 .blatt--hoch { height: calc(100dvh - env(safe-area-inset-top, 0px) - 24px); }
 dialog.blatt > form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .blatt__griff { flex: none; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: var(--hs-linie); }
@@ -192,6 +193,7 @@ dialog.blatt > form { flex: 1; min-height: 0; display: flex; flex-direction: col
 .blatt__kopf .hs-btn--leise { color: var(--hs-text); }
 .blatt__titel { margin: 0; font: 600 17px var(--hs-font-titel); text-align: center; white-space: nowrap; }
 .blatt__platz { min-width: 44px; }
+.blatt__inhalt > * { flex-shrink: 0; }
 .blatt__inhalt { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 16px; padding: 16px var(--rand) 24px; }
 .blatt__aktion { flex: none; padding: 10px max(var(--rand), env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(var(--rand), env(safe-area-inset-left, 0px)); border-top: 1px solid var(--hs-linie-leise); }
 .blatt__aktion:empty { padding: 0 0 env(safe-area-inset-bottom, 0px); border-top: 0; }
@@ -287,3 +289,101 @@ a.zeile { text-decoration: none; color: var(--hs-text); }
 .saeulen > div { padding: 10px 12px; border: 1px solid var(--hs-linie); border-radius: var(--hs-r); background: var(--hs-karte); }
 .saeulen p { margin-top: 4px !important; font-size: 14px !important; line-height: 1.45 !important; color: var(--hs-text-neben); }
 @media (max-width: 860px) { .fsg .hs-fuss { padding-left: max(var(--rand), env(safe-area-inset-left, 0px)); padding-right: max(var(--rand), env(safe-area-inset-right, 0px)); } }
+
+/* =====================================================================
+   Stufe 5 · iPad und Mac (ab 768 × 600 px)
+   Abgeleitet aus der freigegebenen iPhone-Fassung, die darunter unverändert bleibt:
+   Kopf mit den Bereichen, keine Leiste unten, Liste schmal links, Detail rechts, beide
+   scrollen für sich; Hauptaktion unten in der Detailspalte; Fusszeile einzeilig darunter;
+   Blätter mittig mit höchstens 520 px. Nichts ist fest über dem Inhalt fixiert.
+   ===================================================================== */
+.kopf-nav, .kopf-aktion { display: none; }
+
+@media (min-width: 768px) and (min-height: 600px) {
+  :root { --liste: minmax(0, 1fr); --detail: 360px; --rand: 24px; }
+  body.fsg { background: var(--hs-flaeche); }
+  .fsg .app { max-width: none; min-height: 0; }
+  .leiste, #rolleAnlegenLeiste { display: none !important; }
+
+  #inhalt {
+    height: 100vh; height: 100dvh; box-sizing: border-box; display: grid;
+    grid-template-columns: var(--liste) var(--detail); grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  #inhalt.ohne-detail { grid-template-columns: minmax(0, 1fr); }
+  .bereich:not([hidden]) { display: contents; }
+
+  /* Kopf über die ganze Breite */
+  .bereich > .kopf-halter { grid-column: 1 / -1; grid-row: 1; height: auto; }
+  .bereich .kopf {
+    gap: 16px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+    background: var(--fsg-leiste); border-bottom: 1px solid var(--hs-linie);
+  }
+  .kopf-nav { display: flex; gap: 4px; margin-left: 16px; }
+  .kopf-nav button {
+    min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer;
+    color: var(--hs-text-neben); font: 500 15px var(--hs-font-text);
+  }
+  .kopf-nav button[aria-current] { color: var(--hs-text); box-shadow: inset 0 -2px 0 var(--hs-akzent); }
+  .kopf-aktion:not([hidden]) { display: inline-flex; min-height: 44px; padding: 0 16px; font-weight: 600; }
+
+  /* Liste links, Detail rechts, je mit eigenem Scrollen */
+  .listenspalte { grid-column: 1; grid-row: 2; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 0 24px; }
+  #inhalt.ohne-detail .listenspalte { padding-left: max(0px, calc((100% - 680px) / 2)); padding-right: max(0px, calc((100% - 680px) / 2)); }
+  #fussFilme, #fussRollen { grid-column: 1 / -1; grid-row: 3; margin-top: 0; }
+  .seite {
+    grid-column: 2; grid-row: 2; min-width: 0; overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column; padding-bottom: 0 !important; border-left: 1px solid var(--hs-linie);
+  }
+  #inhalt.ohne-detail .seite { display: none !important; }
+  .seite > .kopf-halter { height: auto; }
+  .seite .kopf { height: 52px; padding: 0 var(--rand); }
+  .seite .zurueckknopf { display: none; }
+  #seiteFilm > .kopf-halter { display: none; }
+  #seiteFilm.gestapelt > .kopf-halter { display: block; }
+  #seiteFilm.gestapelt .zurueckknopf { display: inline-flex; }
+  #filmInhalt, #rolleInhalt { flex: 1 0 auto; }
+  .seite .detail { max-width: 720px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 24px; }
+  .seite .packshot-gross { padding: 32px 24px; }
+  .seite .packshot-gross__bild { width: min(50%, 320px); }
+  .aktion-unten {
+    position: sticky; bottom: 0; left: auto; transform: none; width: auto; z-index: 2;
+    padding: 12px var(--rand);
+  }
+  .aktion-unten .hs-btn { max-width: 672px; margin: 0 auto; display: flex; }
+  /* Die Hauptaktion steht oben rechts im Kopf; der nächste Status ist daneben die Zweitaktion */
+  #rolleStatusKnopf { background: transparent; color: var(--hs-akzent); border-color: var(--hs-akzent); }
+
+  /* gewählte Zeile */
+  .zeile[aria-current] { background: var(--hs-akzent-leise); box-shadow: inset 3px 0 0 var(--hs-akzent); }
+
+  /* Blätter mittig, höchstens 520 px */
+  dialog.blatt {
+    inset: 0; margin: auto; width: min(520px, calc(100% - 48px)); height: fit-content;
+    max-height: min(820px, calc(100vh - 64px)); border-radius: 14px; border: 1px solid var(--hs-linie);
+  }
+  dialog.blatt.blatt--hoch { height: min(820px, calc(100vh - 64px)); }
+  .blatt__griff { display: none; }
+  .blatt__aktion { padding-bottom: 12px; }
+
+  /* Fusszeile einzeilig über die ganze Breite */
+  .fsg .hs-fuss {
+    flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 22px;
+    padding: 0 max(24px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(24px, env(safe-area-inset-left, 0px));
+    background: var(--fsg-leiste);
+  }
+  .fsg .hs-fuss__raum { display: block; }
+  .fsg .hs-fuss__links { flex-direction: row; gap: 0 18px; }
+  .fsg .hs-fuss__satz, .fsg .hs-fuss__stand { display: inline; padding: 0; }
+}
+
+/* Mac und iPad quer: Liste schmal, das Detail bekommt die übrige Breite */
+@media (min-width: 1024px) and (min-height: 600px) {
+  :root { --liste: minmax(420px, 540px); --detail: minmax(0, 1fr); }
+}
+
+/* Sehr schmale Handys (unter 360 px): Segmente und Filterknopf etwas knapper, Tippflächen bleiben 44 px */
+@media (max-width: 359px) {
+  .fsg .hs-seg > button { font-size: 14px; padding: 0 4px; min-width: 44px; }
+  .filterknopf { padding: 0 10px; }
+  .filterknopf .hs-symbol { display: none; }
+}

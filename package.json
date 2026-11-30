@@ -1,8 +1,11 @@
 {
   "scripts": {
-    "test": "node tests/daten-pruefen.mjs && node tests/funktionsvergleich.mjs && node tests/rollordner-seite.mjs",
+    "test": "node tests/daten-pruefen.mjs && node tests/funktionsvergleich.mjs && node tests/funktionsvergleich.mjs --breite=1280 && node tests/rollordner-seite.mjs && node tests/hausstil-breiten.mjs",
     "test:daten": "node tests/daten-pruefen.mjs",
     "test:funktion": "node tests/funktionsvergleich.mjs",
+    "test:funktion:mac": "node tests/funktionsvergleich.mjs --breite=1280",
+    "test:hausstil": "node tests/hausstil-breiten.mjs",
+    "test:gestaltung": "node tests/gestaltung.mjs && node tests/gestaltung.mjs docs/hausstil-pruefung/$(date +%F)/stufe-5 --breit",
     "filme": "node scripts/filme-aus-fundus.mjs",
     "rolls:agent:install": "bash scripts/install-roll-folder-sync-agent.sh",
     "rolls:agent:uninstall": "bash scripts/uninstall-roll-folder-sync-agent.sh",

@@ -36,7 +36,20 @@ const typen = {
 
 /* Startet einen Server für den Projektordner. ersetzePruefsumme: im ausgelieferten Text die echte
    Prüfsumme durch die des Testprofils ersetzen (nur im Test, die Datei bleibt unverändert). */
-export function starteServer({ersetzePruefsumme = true, port = 0, host = '127.0.0.1'} = {}) {
+/* htmlZusatz(url): Text, der in index.html vor dem ersten eigenen Skript eingesetzt wird (nur im Test) */
+/* stileEinbetten: eigene Stylesheets in index.html als <style> einsetzen (nur im Test). Der Breiten-Lauf
+   setzt die Aussparungen (env(safe-area-inset-*)) nur in <style>-Blöcken ein. */
+function stileEinbetten(html) {
+  return html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => {
+    const datei = path.join(wurzel, href);
+    if (!fs.existsSync(datei)) return m;
+    const ordner = path.posix.dirname(href);
+    const css = fs.readFileSync(datei, 'utf8').replace(/url\(([^)'"]+)\)/g, (u, ziel) => /^(data:|https?:|\/)/.test(ziel) ? u : `url(${ordner}/${ziel})`);
+    return `<style data-quelle="${href}">\n${css}\n</style>`;
+  });
+}
+
+export function starteServer({ersetzePruefsumme = true, port = 0, host = '127.0.0.1', htmlZusatz = null} = {}) {
   const server = http.createServer((req, res) => {
     const pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let datei = path.join(wurzel, pfad);
@@ -47,6 +60,10 @@ export function starteServer({ersetzePruefsumme = true, port = 0, host = '127.0.
     let inhalt = fs.readFileSync(datei);
     if (ersetzePruefsumme && (endung === '.html' || endung === '.js')) {
       inhalt = Buffer.from(inhalt.toString('utf8').split(ECHTE_PRUEFSUMME).join(TEST_PRUEFSUMME));
+    }
+    if (htmlZusatz && endung === '.html') {
+      const zusatz = htmlZusatz(new URL(req.url, 'http://x'));
+      if (zusatz) inhalt = Buffer.from(stileEinbetten(inhalt.toString('utf8').replace('<script src="js/', zusatz + '\n    <script src="js/')));
     }
     res.writeHead(200, {'content-type': typen[endung] || 'application/octet-stream', 'cache-control': 'no-store'});
     res.end(inhalt);
@@ -135,9 +152,9 @@ export class AppsScriptAttrappe {
 
 /* Öffnet einen Browser-Kontext wie ein iPhone (Touch, mobile Ansicht). Gibt Seite, Attrappe und
    die Liste fremder Anfragen zurück. */
-export async function neueSeite(browser, {breite = 390, hoehe = 844, skala = 1, attrappe = new AppsScriptAttrappe(), localStorage = null, zeit = '2026-11-30T09:00:00+01:00'} = {}) {
+export async function neueSeite(browser, {breite = 390, hoehe = 844, skala = 1, mobil = true, attrappe = new AppsScriptAttrappe(), localStorage = null, zeit = '2026-11-30T09:00:00+01:00'} = {}) {
   const kontext = await browser.newContext({
-    viewport: {width: breite, height: hoehe}, deviceScaleFactor: skala, isMobile: true, hasTouch: true,
+    viewport: {width: breite, height: hoehe}, deviceScaleFactor: skala, isMobile: mobil, hasTouch: mobil || breite <= 1024,
     locale: 'de-CH', timezoneId: 'Europe/Zurich', serviceWorkers: 'block'
   });
   const fremd = [];

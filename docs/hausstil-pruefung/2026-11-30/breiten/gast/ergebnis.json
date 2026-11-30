@@ -1,0 +1,6338 @@
+[
+  {
+    "zustand": "filme",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "film-detail",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filter-blatt",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "filme-gefiltert",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rollen",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-freier-film",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-anlegen",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-bearbeiten",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "rolle-loeschen",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "profil",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "kameras",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "320",
+    "breite": 320,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "340",
+    "breite": 340,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "360",
+    "breite": 360,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "380",
+    "breite": 380,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "400",
+    "breite": 400,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "420",
+    "breite": 420,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "440",
+    "breite": 440,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "460",
+    "breite": 460,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "480",
+    "breite": 480,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "500",
+    "breite": 500,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "520",
+    "breite": 520,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "540",
+    "breite": 540,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "560",
+    "breite": 560,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "580",
+    "breite": 580,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "600",
+    "breite": 600,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "620",
+    "breite": 620,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "640",
+    "breite": 640,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "660",
+    "breite": 660,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "680",
+    "breite": 680,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "700",
+    "breite": 700,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "720",
+    "breite": 720,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "740",
+    "breite": 740,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "760",
+    "breite": 760,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "780",
+    "breite": 780,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "800",
+    "breite": 800,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "820",
+    "breite": 820,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "840",
+    "breite": 840,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "860",
+    "breite": 860,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "880",
+    "breite": 880,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "900",
+    "breite": 900,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "920",
+    "breite": 920,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "940",
+    "breite": 940,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "960",
+    "breite": 960,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "980",
+    "breite": 980,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1000",
+    "breite": 1000,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1020",
+    "breite": 1020,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1040",
+    "breite": 1040,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1060",
+    "breite": 1060,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1080",
+    "breite": 1080,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1100",
+    "breite": 1100,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1120",
+    "breite": 1120,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1140",
+    "breite": 1140,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1160",
+    "breite": 1160,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1180",
+    "breite": 1180,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1200",
+    "breite": 1200,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1220",
+    "breite": 1220,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1240",
+    "breite": 1240,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1260",
+    "breite": 1260,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1280",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1300",
+    "breite": 1300,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1320",
+    "breite": 1320,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1340",
+    "breite": 1340,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1360",
+    "breite": 1360,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1380",
+    "breite": 1380,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1400",
+    "breite": 1400,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1420",
+    "breite": 1420,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "1440",
+    "breite": 1440,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "iphone-klein",
+    "breite": 375,
+    "hoehe": 812,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "iphone",
+    "breite": 390,
+    "hoehe": 844,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "iphone-gross",
+    "breite": 430,
+    "hoehe": 932,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "ipad",
+    "breite": 768,
+    "hoehe": 1024,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "iphone-klein-quer",
+    "breite": 812,
+    "hoehe": 375,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "iphone-quer",
+    "breite": 844,
+    "hoehe": 390,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "iphone-gross-quer",
+    "breite": 932,
+    "hoehe": 430,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "ipad-quer",
+    "breite": 1024,
+    "hoehe": 768,
+    "nichtBestanden": [],
+    "details": {}
+  },
+  {
+    "zustand": "datenschutz",
+    "lauf": "desktop",
+    "breite": 1280,
+    "hoehe": 800,
+    "nichtBestanden": [],
+    "details": {}
+  }
+]

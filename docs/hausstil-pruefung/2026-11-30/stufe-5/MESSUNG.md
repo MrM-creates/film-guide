@@ -1,0 +1,196 @@
+# Messung · Gestaltungsprüfung iPad und Mac
+
+Gemessen am 2026-11-30 an der echten App (Branch, lokaler Server), 44 Zustände × 4 Grössen, Touch, Aussparungen nachgebildet.
+
+Fremde Anfragen: keine (script.google.com abgefangen)
+Fehler in der Seite: keine
+
+| Zustand | Grösse | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | Ränder |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| filme | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt-gewaehlt | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt-gewaehlt | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt-gewaehlt | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filter-blatt-gewaehlt | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| filme-gefiltert | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-gefiltert | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-gefiltert | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-gefiltert | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-filmtyp-dia | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-filmtyp-dia | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-filmtyp-dia | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-filmtyp-dia | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-leer | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-leer | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-leer | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-leer | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| film-detail | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail-ohne-profil | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail-ohne-profil | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail-ohne-profil | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| film-detail-ohne-profil | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nach-datum | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nach-datum | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nach-datum | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nach-datum | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-suche | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-suche | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-suche | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-suche | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-leer | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-leer | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-leer | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-leer | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-abgleich-problem | ipad | ja | ja | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-abgleich-problem | ipad-quer | ja | ja | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-abgleich-problem | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-abgleich-problem | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-lange-notiz | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-lange-notiz | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-lange-notiz | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-lange-notiz | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-freier-film | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rolle-freier-film | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rolle-freier-film | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rolle-freier-film | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rolle-belichtet | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-belichtet | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-belichtet | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-belichtet | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-loeschen-nachfrage | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-loeschen-nachfrage | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-loeschen-nachfrage | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-loeschen-nachfrage | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-frei | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-frei | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-frei | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-frei | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-fehler | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-fehler | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-fehler | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-fehler | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-bearbeiten | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-bearbeiten | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-bearbeiten | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-bearbeiten | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| profil-gast | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-gast | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-gast | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-gast | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-gast | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-gast | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-gast | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-gast | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kamera-bearbeiten-langer-name | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-bearbeiten-langer-name | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-bearbeiten-langer-name | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-bearbeiten-langer-name | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-neu | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-neu | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-neu | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| kamera-neu | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| objektive-gast | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| objektive-gast | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| objektive-gast | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| objektive-gast | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| objektiv-bearbeiten | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| objektiv-bearbeiten | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| objektiv-bearbeiten | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| objektiv-bearbeiten | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| profil-aendern | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| profil-aendern | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| profil-aendern | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| profil-aendern | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nutzer | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nutzer | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nutzer | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-nutzer | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| profil-nutzer | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-nutzer | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-nutzer | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-nutzer | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-nutzer | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-nutzer | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-nutzer | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| kameras-nutzer | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-nutzer | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-nutzer | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-nutzer | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rolle-anlegen-nutzer | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-ohne-profil | ipad | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-ohne-profil | ipad-quer | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-ohne-profil | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-ohne-profil | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| zugriff-anfragen | ipad | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| zugriff-anfragen | ipad-quer | ja | ja | ja | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| zugriff-anfragen | mac | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| zugriff-anfragen | mac-gross | ja | – | – | ja | ja | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-wartet | ipad | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-wartet | ipad-quer | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-wartet | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-wartet | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-abgelehnt | ipad | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-abgelehnt | ipad-quer | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-abgelehnt | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| rollen-anfrage-abgelehnt | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-anfrage-wartet | ipad | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-anfrage-wartet | ipad-quer | ja | ja | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-anfrage-wartet | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| profil-anfrage-wartet | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-fusszeile | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-fusszeile | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-fusszeile | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| filme-fusszeile | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-ueber | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-ueber | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-ueber | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-ueber | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-ueber | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-ueber | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-ueber | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-ueber | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-impressum | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-impressum | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-impressum | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-impressum | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-impressum | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-impressum | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-impressum | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-impressum | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-datenschutz | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-datenschutz | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-datenschutz | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| blatt-datenschutz | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-datenschutz | ipad | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-datenschutz | ipad-quer | ja | ja | ja | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-datenschutz | mac | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+| fusszeile-datenschutz | mac-gross | ja | – | – | ja | – | – | – | – | – | ja | ja | ja | ja |
+
+Regeln: R1 Kein seitliches Scrollen · R2 Tippflächen mindestens 44 × 44 px · R3 Eingabefelder mindestens 16 px Schrift · R4 Fixierte Fläche höchstens 45 % der Höhe · R5 Hauptaktion erreichbar · R6 Sichere Ränder (env(safe-area-inset-*)) · R7 Datei-Menü als Blatt von unten · R8 Schnellleiste scrollt seitlich · R9 Alles da wie am Desktop · R10 Nichts abgeschnitten · R11 Innenabstand in Feldern mindestens 6 px · R12 Keine Überlappung
+
+ja = bestanden, nein = nicht bestanden, – = nicht geprüft (Regel trifft nicht zu)
+
+## Fixierte Flächen
+
+
+## Nicht bestanden
+
+keine

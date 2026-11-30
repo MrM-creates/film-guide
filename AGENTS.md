@@ -6,9 +6,9 @@ Schweizer Schreibweise in allen Texten. Verwende ss statt ß.
 
 ## Gestaltung
 
-Gestaltung nach Skill [Hausstil](/Users/MrM/.claude/skills/hausstil/SKILL.md), Familie Produkt mit eigener Marke «Film Stock Guide», Kopie in `hausstil/` (siehe `hausstil/LIESMICH.md`). Die Oberfläche ist dunkel, mit Bernstein aus dem App-Symbol als einzigem Akzent und Packshots als Bilder. Eigene Bausteine stehen in `css/film-stock-guide.css`, die Kopie in `hausstil/` bleibt unverändert. Hauptgerät ist das iPhone hochkant (E56). Grundlage sind der Bauplan `21-Film-Stock-Guide-Aufbau.html` und die Skizze `19-Film-Stock-Guide-Skizze.html` im Ordner «Hausstil für Apps». Für Nutzerinnen und Nutzer heisst die App überall «Film Stock Guide», «FilmGuide» bleibt nur intern für Ordner und Code.
+Gestaltung nach Skill [Hausstil](/Users/MrM/.claude/skills/hausstil/SKILL.md), Familie Produkt mit eigener Marke «Film Stock Guide», Kopie in `hausstil/` (siehe `hausstil/LIESMICH.md`). Die Oberfläche ist dunkel, mit Bernstein aus dem App-Symbol als einzigem Akzent und Packshots als Bilder. Eigene Bausteine stehen in `css/film-stock-guide.css`, die Kopie in `hausstil/` bleibt unverändert. Hauptgerät ist das iPhone hochkant (E56); ab 768 × 600 px (iPad, Mac) stehen Liste und Detail nebeneinander, die iPhone-Fassung bleibt darunter unverändert. Grundlage sind der Bauplan `21-Film-Stock-Guide-Aufbau.html` und die Skizze `19-Film-Stock-Guide-Skizze.html` im Ordner «Hausstil für Apps». Für Nutzerinnen und Nutzer heisst die App überall «Film Stock Guide», «FilmGuide» bleibt nur intern für Ordner und Code.
 
-Vor jeder Änderung an der Oberfläche: `npm test` (Datenprüfung, Funktionsvergleich mit Referenz in `tests/referenz/`) und `node tests/gestaltung.mjs` (Gestaltungsprüfung am iPhone). Aufrufe an `script.google.com` werden in den Tests immer abgefangen.
+Vor jeder Änderung an der Oberfläche: `npm test` (Datenprüfung, Funktionsvergleich bei 390 und 1280 px mit Referenz in `tests/referenz/`, Breiten-Lauf des Hausstils) und `npm run test:gestaltung` (Gestaltungsprüfung iPhone, iPad und Mac). Aufrufe an `script.google.com` werden in den Tests immer abgefangen.
 
 ## Filmdaten
 

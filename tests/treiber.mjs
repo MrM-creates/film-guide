@@ -19,10 +19,12 @@ async function zurBasis(seite) {
 
 async function zuBereich(seite, name) {
   await zurBasis(seite);
-  if (await seite.locator(`.leiste [data-bereich="${name}"]`).getAttribute('aria-current') !== 'page') {
-    await seite.click(`.leiste [data-bereich="${name}"]`);
-  }
+  const knopf = seite.locator(`button[data-bereich="${name}"]:visible`).first();
+  if (await knopf.getAttribute('aria-current') !== 'page') await knopf.click();
 }
+
+/* breite Anordnung (iPad, Mac): Detail steht neben der Liste */
+const breit = seite => seite.evaluate(() => istBreit());
 
 export async function filmeFiltern(seite, fall) {
   await zuBereich(seite, 'filme');
@@ -49,6 +51,7 @@ export async function filmDetailText(seite, filmId) {
   await seite.click('#filmtypSegment [data-typ=""]');
   await seite.click(`.film-zeile[data-film-id="${filmId}"]`);
   const text = await seite.locator('#filmInhalt').innerText();
+  if (await breit(seite)) return text;
   await seite.click('#seiteFilm [data-aktion="zurueck"]');
   await seite.waitForFunction(() => document.querySelector('#seiteFilm').hidden);
   return text;
@@ -90,7 +93,7 @@ async function neueRolleOeffnen(seite, ausFilm) {
     await seite.click('#filmRolleAnlegen');
   } else {
     await zuBereich(seite, 'rollen');
-    await seite.click('#rolleAnlegenKnopf');
+    await seite.click('#rolleAnlegenKnopf:visible, #rolleAnlegenKopf:visible');
   }
   await seite.waitForSelector('#blattRolle[open] #rollFilmSelect');
 }

@@ -1,0 +1,27 @@
+{
+  "hinweis": "Breiten-Lauf (Hausstil, breiten-pruefung.mjs): Zustände je Profil. Klicks müssen in jeder Breite gehen: Der Lauf stellt den Zustand nach der Prüfung der sicheren Ränder auch am iPhone her.",
+  "optionen": {},
+  "gruppen": [
+    {"profil": "gast", "zustaende": [
+      {"name": "filme"},
+      {"name": "film-detail", "schritte": [{"klick": ".film-zeile[data-film-id=\"fujifilm_provia_100f\"]"}]},
+      {"name": "filter-blatt", "schritte": [{"klick": "#filterKnopf"}, {"warten": 250}]},
+      {"name": "filme-gefiltert", "schritte": [{"klick": "#filterKnopf"}, {"klick": "[data-gruppe=\"format\"][data-wert=\"120\"]"}, {"klick": "[data-gruppe=\"korn\"][data-wert=\"Fein\"]"}, {"klick": "#filterZeigen"}, {"warten": 250}]},
+      {"name": "rollen", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}]},
+      {"name": "rolle-freier-film", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": ".rollen-zeile[data-roll-id=\"roll_g5\"]"}]},
+      {"name": "rolle-anlegen", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": "#rolleAnlegenKopf:visible, #rolleAnlegenKnopf:visible"}, {"warten": 250}]},
+      {"name": "rolle-bearbeiten", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": ".rollen-zeile[data-roll-id=\"roll_g4\"]"}, {"klick": "#rolleBearbeitenKnopf"}, {"warten": 250}]},
+      {"name": "rolle-loeschen", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": ".rollen-zeile[data-roll-id=\"roll_g2\"]"}, {"klick": "[data-aktion=\"rolle-loeschen\"]"}, {"warten": 250}]},
+      {"name": "profil", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": "#profilKnopf"}, {"warten": 250}]},
+      {"name": "kameras", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": "#profilKnopf"}, {"klick": "[data-profil=\"kameras\"]"}, {"warten": 200}]},
+      {"name": "datenschutz", "schritte": [{"klick": "#fussFilme [data-blatt=\"datenschutz\"]"}, {"warten": 250}]}
+    ]},
+    {"profil": "nutzer", "zustaende": [
+      {"name": "rollen-nutzer", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}]}
+    ]},
+    {"profil": "ohne", "zustaende": [
+      {"name": "rollen-ohne-profil", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}]},
+      {"name": "zugriff-anfragen", "schritte": [{"klick": "button[data-bereich=\"rollen\"]:visible"}, {"warten": 200}, {"klick": "[data-aktion=\"zugriff-anfragen\"]"}, {"warten": 250}]}
+    ]}
+  ]
+}

@@ -118,6 +118,11 @@ document.querySelectorAll('dialog.blatt').forEach(dialog => {
     }, {passive: true});
 });
 
+/* ---------- Breite Anordnung (Stufe 5): iPad und Mac, Liste und Detail nebeneinander ----------
+   Gleiche Grenze wie im CSS. Die iPhone-Fassung (schmal) bleibt unverändert. */
+const BREIT = window.matchMedia('(min-width: 768px) and (min-height: 600px)');
+const istBreit = () => BREIT.matches;
+
 /* ---------- Kopf: scrollt mit und erscheint beim Zurückscrollen wieder ---------- */
 let letzteScrollY = 0;
 function sichtbarerKopf() {
@@ -125,6 +130,7 @@ function sichtbarerKopf() {
     return ebene ? ebene.querySelector('.kopf-halter') : null;
 }
 function kopfAktualisieren() {
+    if (istBreit()) { letzteScrollY = window.scrollY; return; }
     const halter = sichtbarerKopf();
     const y = window.scrollY;
     if (halter) {
@@ -150,10 +156,11 @@ function bereichZeigen(name) {
     bereich = name === 'rollen' ? 'rollen' : 'filme';
     $('bereichFilme').hidden = bereich !== 'filme';
     $('bereichRollen').hidden = bereich !== 'rollen';
-    for (const [knopf, name] of [['guideNavBtn', 'filme'], ['rollsNavBtn', 'rollen']]) {
-        if (bereich === name) $(knopf).setAttribute('aria-current', 'page');
-        else $(knopf).removeAttribute('aria-current');
-    }
+    document.querySelectorAll('button[data-bereich]').forEach(knopf => {
+        if (knopf.dataset.bereich === bereich) knopf.setAttribute('aria-current', 'page');
+        else knopf.removeAttribute('aria-current');
+    });
+    detailSpalteZeigen();
     try { localStorage.setItem(BEREICH_KEY, bereich); } catch { /* ohne Speicher öffnet die App bei «Filme» */ }
     kopfZuruecksetzen();
 }
@@ -203,6 +210,78 @@ function seiteOeffnen(id, zeichnen) {
         }
     });
 }
+
+/* Detail neben der Liste: gewählter Film bzw. gewählte Rolle, sonst der erste Eintrag.
+   Schmal ist die Spalte versteckt und öffnet sich als eigene Seite (seiteOeffnen). */
+let gewaehlterFilmId = '';
+
+function sichtbareFilmIds() {
+    return [...document.querySelectorAll('#grid .film-zeile')].map(z => z.dataset.filmId);
+}
+function sichtbareRollIds() {
+    return [...document.querySelectorAll('#rollsGrid .rollen-zeile')].map(z => z.dataset.rollId);
+}
+
+function detailSpalteZeigen() {
+    if (!$('seiteFilm') || !$('seiteRolle')) return;
+    const filmIds = sichtbareFilmIds();
+    if (!filmIds.includes(gewaehlterFilmId)) gewaehlterFilmId = filmIds[0] || '';
+    const rollIds = sichtbareRollIds();
+    const breit = istBreit();
+    if (!rollIds.includes(offeneRolleId) && (breit || $('seiteRolle').hidden)) offeneRolleId = rollIds[0] || '';
+    /* Inhalte immer zeichnen, auch versteckt: gleiche Angaben in jeder Breite */
+    const film = getFilmById(gewaehlterFilmId);
+    if (film && (breit || $('seiteFilm').hidden)) filmSeiteZeichnen(film);
+    if (offeneRolleId) rolleSeiteZeichnen();
+    document.querySelectorAll('.film-zeile').forEach(z => z.toggleAttribute('aria-current', z.dataset.filmId === gewaehlterFilmId));
+    document.querySelectorAll('.rollen-zeile').forEach(z => z.toggleAttribute('aria-current', z.dataset.rollId === offeneRolleId));
+    document.querySelectorAll('.film-zeile[aria-current], .rollen-zeile[aria-current]').forEach(z => z.setAttribute('aria-current', 'true'));
+    if (!breit) return;
+    if (stapel.some(e => e.art === 'seite')) return;
+    const zeigeFilm = bereich === 'filme' && Boolean(film);
+    const zeigeRolle = bereich === 'rollen' && Boolean(offeneRolleId) && hasApprovedAccess();
+    $('seiteFilm').hidden = !zeigeFilm;
+    $('seiteRolle').hidden = !zeigeRolle;
+    $('seiteFilm').classList.remove('gestapelt');
+    $('inhalt').classList.toggle('ohne-detail', !zeigeFilm && !zeigeRolle);
+}
+
+function filmInSpalte(film) {
+    if (bereich === 'rollen') {
+        /* aus einer Rolle: Film in der Detailspalte darüber, «‹ Rolle» führt zurück */
+        const rolle = $('seiteRolle');
+        filmSeiteZeichnen(film);
+        rolle.hidden = true;
+        $('seiteFilm').querySelector('.zurueck-text').textContent = 'Rolle';
+        $('seiteFilm').classList.add('gestapelt');
+        $('seiteFilm').hidden = false;
+        $('seiteFilm').scrollTop = 0;
+        navPush({art: 'seite', id: 'seiteFilm', schliessen: () => {
+            $('seiteFilm').hidden = true;
+            $('seiteFilm').classList.remove('gestapelt');
+            detailSpalteZeigen();
+        }});
+        return;
+    }
+    gewaehlterFilmId = film.id;
+    detailSpalteZeigen();
+    $('seiteFilm').scrollTop = 0;
+}
+
+/* Wechsel zwischen schmal und breit (iPad drehen, Fenster ändern) */
+BREIT.addEventListener('change', async () => {
+    if (stapel.some(e => e.art === 'seite') && !stapel.some(e => e.art === 'blatt')) await navZurBasis();
+    if (!istBreit()) {
+        if (!stapel.some(e => e.art === 'seite')) {
+            $('seiteFilm').hidden = true;
+            $('seiteRolle').hidden = true;
+            $(bereich === 'rollen' ? 'bereichRollen' : 'bereichFilme').hidden = false;
+        }
+        $('inhalt').classList.remove('ohne-detail');
+    }
+    kopfZuruecksetzen();
+    detailSpalteZeigen();
+});
 
 /* ---------- Abgleich: nur sichtbar bei einem Problem ---------- */
 let abgleichMeldung = '';
@@ -378,6 +457,7 @@ function executeSearch() {
     $('filterKnopf').setAttribute('aria-label', blatt.length ? `Filter, aktiv: ${blatt.join(', ')}` : 'Filter');
     document.querySelectorAll('#filmtypSegment button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.typ === filmFilter.typ)));
     filterBlattAktualisieren(treffer.length);
+    detailSpalteZeigen();
 }
 
 function filterGruppenZeichnen() {
@@ -443,7 +523,9 @@ function filmSeiteZeichnen(film) {
 
 function openModal(film) {
     if (!film) return;
+    if (istBreit()) return filmInSpalte(film);
     const vonRolle = obersteEbene()?.id === 'seiteRolle';
+    if (!vonRolle) gewaehlterFilmId = film.id;
     $('seiteFilm').querySelector('.zurueck-text').textContent = vonRolle ? 'Rolle' : (bereich === 'rollen' ? 'Meine Rollen' : 'Filme');
     seiteOeffnen('seiteFilm', () => filmSeiteZeichnen(film));
 }
@@ -555,6 +637,7 @@ function rollenListeZeichnen() {
     const freigegeben = hasUserProfile() && hasApprovedAccess();
     $('rollenWerkzeuge').hidden = !freigegeben || rollsData.length === 0;
     $('rolleAnlegenLeiste').hidden = !freigegeben;
+    $('rolleAnlegenKopf').hidden = !freigegeben;
     $('profilKnopf').hidden = !hasUserProfile();
     $('bereichRollen').classList.toggle('mit-aktion', freigegeben);
     abgleichHinweisZeigen();
@@ -602,6 +685,7 @@ function rollenListeZeichnen() {
 
 function renderRolls() {
     rollenListeZeichnen();
+    detailSpalteZeigen();
     if (!$('seiteRolle').hidden && offeneRolleId) {
         if (rollsData.some(r => r.id === offeneRolleId)) rolleSeiteZeichnen();
     }
@@ -648,6 +732,7 @@ function rolleSeiteZeichnen() {
 
 function rolleOeffnen(rollId) {
     offeneRolleId = rollId;
+    if (istBreit()) { detailSpalteZeigen(); $('seiteRolle').scrollTop = 0; return; }
     seiteOeffnen('seiteRolle', rolleSeiteZeichnen);
 }
 
@@ -1038,6 +1123,7 @@ async function rolleSpeichern(eingaben, rollId, {ausFormular = false, bleiben = 
     if (ausFormular) await blattSchliessen();
     if (!rollId) {
         await navZurBasis();
+        offeneRolleId = roll.id;
         switchView('rollen');
         window.scrollTo(0, 0);
     } else if (!bleiben && $('seiteRolle').hidden) {
@@ -1438,6 +1524,7 @@ $('filterZeigen').addEventListener('click', () => blattSchliessen());
 $('rollSearchInput').addEventListener('input', e => setRollSearchQuery(e.target.value));
 $('rollSortSelect').addEventListener('change', e => setRollSortMode(e.target.value));
 $('rolleAnlegenKnopf').addEventListener('click', openEmptyRollForm);
+$('rolleAnlegenKopf').addEventListener('click', openEmptyRollForm);
 $('profilKnopf').addEventListener('click', profilOeffnen);
 $('filmRolleAnlegen').addEventListener('click', e => openRollForm(e.currentTarget.dataset.filmId));
 $('rolleBearbeitenKnopf').addEventListener('click', () => {

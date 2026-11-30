@@ -24,6 +24,9 @@ import * as treiber from './treiber.mjs';
 const referenzPfad = path.join(wurzel, 'tests/referenz/funktionsvergleich.json');
 const schreiben = process.argv.includes('--referenz');
 const T0 = Date.parse('2026-11-30T09:00:00+01:00');
+/* --breite=1280: derselbe Vergleich in der breiten Anordnung (iPad, Mac) */
+const breiteArg = process.argv.find(a => a.startsWith('--breite='));
+const GROESSE = breiteArg ? {breite: Number(breiteArg.slice(9)), hoehe: 800, mobil: false} : {};
 
 const {chromium} = ladePlaywright();
 const server = await starteServer();
@@ -50,7 +53,7 @@ async function neuLaden(seite) {
 
 /* Ein Szenario: Schritte nacheinander, nach jedem Schritt der festgehaltene Stand */
 async function szenario(name, {attrappe, localStorage}, schritte) {
-  const {kontext, seite, fremd, fehler} = await neueSeite(browser, {attrappe, localStorage, zeit: new Date(T0).toISOString()});
+  const {kontext, seite, fremd, fehler} = await neueSeite(browser, {...GROESSE, attrappe, localStorage, zeit: new Date(T0).toISOString()});
   const protokoll = [];
   let gesehen = 0;
   let minute = 0;
@@ -79,7 +82,7 @@ async function szenario(name, {attrappe, localStorage}, schritte) {
 
 /* ---------- Filme ---------- */
 {
-  const {kontext, seite, fremd, fehler} = await neueSeite(browser);
+  const {kontext, seite, fremd, fehler} = await neueSeite(browser, GROESSE);
   await treiber.start(seite, server.url);
   const filme = {};
   for (const fall of FILMFAELLE) filme[JSON.stringify(fall)] = await treiber.filmeFiltern(seite, fall);
@@ -223,8 +226,8 @@ if (seitenfehler.length) befunde.push(...seitenfehler.map(f => `Fehler in der Se
 
 const anzahl = Object.keys(referenz).length;
 if (befunde.length) {
-  console.log(`Funktionsvergleich nicht bestanden (${treiber.name}), ${befunde.length} Abweichung(en):`);
+  console.log(`Funktionsvergleich nicht bestanden${breiteArg ? ` bei ${GROESSE.breite} px` : ''} (${treiber.name}), ${befunde.length} Abweichung(en):`);
   for (const b of befunde) console.log('  - ' + b);
   process.exit(1);
 }
-console.log(`Funktionsvergleich bestanden: ${anzahl} Teile gleich wie main 7e8cd5b, ${abweichungen.length} begründete Abweichung(en) (${treiber.name}). Fremd angefragt: ${ergebnis.fremdeAnfragen.length ? ergebnis.fremdeAnfragen.join(', ') : 'nichts ausser script.google.com'}.`);
+console.log(`Funktionsvergleich bestanden${breiteArg ? ` bei ${GROESSE.breite} px` : ''}: ${anzahl} Teile gleich wie main 7e8cd5b, ${abweichungen.length} begründete Abweichung(en) (${treiber.name}). Fremd angefragt: ${ergebnis.fremdeAnfragen.length ? ergebnis.fremdeAnfragen.join(', ') : 'nichts ausser script.google.com'}.`);

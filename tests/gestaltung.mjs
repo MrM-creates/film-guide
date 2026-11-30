@@ -15,7 +15,13 @@ const aus = path.resolve(ausArg || path.join(wurzel, 'docs/hausstil-pruefung', h
 fs.mkdirSync(path.join(aus, 'bilder'), {recursive: true});
 const pruefSkript = path.join(os.homedir(), '.claude/skills/hausstil/pruefung/handy-pruefung.js');
 
-const GERAETE = [
+const BREIT = process.argv.includes('--breit');
+const GERAETE = BREIT ? [
+  {name: 'ipad', breite: 768, hoehe: 1024, ins: {top: 24, bottom: 20}, mobil: false},
+  {name: 'ipad-quer', breite: 1024, hoehe: 768, ins: {top: 24, bottom: 20}, mobil: false},
+  {name: 'mac', breite: 1280, hoehe: 800, ins: {}, mobil: false},
+  {name: 'mac-gross', breite: 1440, hoehe: 900, ins: {}, mobil: false}
+] : [
   {name: '375', breite: 375, hoehe: 812, ins: {top: 50, bottom: 34}},
   {name: '390', breite: 390, hoehe: 844, ins: {top: 47, bottom: 34}},
   {name: '430', breite: 430, hoehe: 932, ins: {top: 59, bottom: 34}}
@@ -25,7 +31,7 @@ const gastLS = {filmGuideUserProfile_v1: profil(GAST_ADRESSE, 'Testgast', 'appro
 const nutzerLS = {filmGuideUserProfile_v1: profil(NUTZER_ADRESSE, 'Testnutzer', 'approved')};
 const blattAktion = 'dialog[open] .blatt__aktion .hs-btn--haupt';
 
-async function zuRollen(s) { await s.click('.leiste [data-bereich="rollen"]'); }
+async function zuRollen(s) { await s.locator('button[data-bereich="rollen"]:visible').first().click(); }
 async function film(s, id) { await s.click(`.film-zeile[data-film-id="${id}"]`); }
 async function rolle(s, id) { await zuRollen(s); await s.click(`.rollen-zeile[data-roll-id="${id}"]`); }
 async function profilBlatt(s) { await zuRollen(s); await s.click('#profilKnopf'); }
@@ -51,8 +57,8 @@ const ZUSTAENDE = [
   {name: 'rolle-belichtet', profil: 'gast', haupt: '#rolleStatusKnopf', schritte: async s => { await rolle(s, 'roll_g2'); }},
   {name: 'rolle-loeschen-nachfrage', profil: 'gast', haupt: '#bestaetigenKnopf', schritte: async s => { await rolle(s, 'roll_g2'); await s.click('[data-aktion="rolle-loeschen"]'); }},
   {name: 'rolle-anlegen', profil: 'gast', haupt: blattAktion, schritte: async s => { await film(s, 'kodak_portra_400'); await s.click('#filmRolleAnlegen'); }},
-  {name: 'rolle-anlegen-frei', profil: 'gast', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('#rolleAnlegenKnopf'); await s.selectOption('#rollFilmSelect', '__custom__'); await s.selectOption('#rollCameraSelect', '__custom__'); await s.click('[data-aktion="ordnername-aendern"]'); }},
-  {name: 'rolle-anlegen-fehler', profil: 'gast', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('#rolleAnlegenKnopf'); await s.click('#rolleSichern'); }},
+  {name: 'rolle-anlegen-frei', profil: 'gast', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('#rolleAnlegenKnopf:visible, #rolleAnlegenKopf:visible'); await s.selectOption('#rollFilmSelect', '__custom__'); await s.selectOption('#rollCameraSelect', '__custom__'); await s.click('[data-aktion="ordnername-aendern"]'); }},
+  {name: 'rolle-anlegen-fehler', profil: 'gast', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('#rolleAnlegenKnopf:visible, #rolleAnlegenKopf:visible'); await s.click('#rolleSichern'); }},
   {name: 'rolle-bearbeiten', profil: 'gast', haupt: blattAktion, schritte: async s => { await rolle(s, 'roll_g5'); await s.click('#rolleBearbeitenKnopf'); }},
   {name: 'profil-gast', profil: 'gast', schritte: async s => { await profilBlatt(s); }},
   {name: 'kameras-gast', profil: 'gast', schritte: async s => { await profilBlatt(s); await s.click('[data-profil="kameras"]'); }},
@@ -64,7 +70,7 @@ const ZUSTAENDE = [
   {name: 'rollen-nutzer', profil: 'nutzer', haupt: '#rolleAnlegenKnopf', schritte: async s => { await zuRollen(s); }},
   {name: 'profil-nutzer', profil: 'nutzer', schritte: async s => { await profilBlatt(s); }},
   {name: 'kameras-nutzer', profil: 'nutzer', schritte: async s => { await profilBlatt(s); await s.click('[data-profil="kameras"]'); }},
-  {name: 'rolle-anlegen-nutzer', profil: 'nutzer', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('#rolleAnlegenKnopf'); }},
+  {name: 'rolle-anlegen-nutzer', profil: 'nutzer', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('#rolleAnlegenKnopf:visible, #rolleAnlegenKopf:visible'); }},
   {name: 'rollen-ohne-profil', profil: 'ohne', schritte: async s => { await zuRollen(s); }},
   {name: 'zugriff-anfragen', profil: 'ohne', haupt: blattAktion, schritte: async s => { await zuRollen(s); await s.click('[data-aktion="zugriff-anfragen"]'); }},
   {name: 'rollen-anfrage-wartet', profil: 'wartet', schritte: async s => { await zuRollen(s); }},
@@ -124,10 +130,11 @@ const ergebnisse = [];
 const fremd = new Set();
 const seitenFehler = [];
 
+if (BREIT) ZUSTAENDE.splice(0, ZUSTAENDE.length, ...ZUSTAENDE.filter(z => z.name !== 'filme-kopf-erscheint'));
 for (const z of ZUSTAENDE) {
   for (const g of GERAETE) {
     const attrappe = attrappeFuer(z.profil);
-    const {kontext, seite, fremd: f, fehler} = await neueSeite(browser, {breite: g.breite, hoehe: g.hoehe, skala: 2, attrappe, localStorage: speicherFuer(z.profil)});
+    const {kontext, seite, fremd: f, fehler} = await neueSeite(browser, {breite: g.breite, hoehe: g.hoehe, skala: BREIT ? 1 : 2, mobil: g.mobil ?? true, attrappe, localStorage: speicherFuer(z.profil)});
     attrappe.fehlerModus = Boolean(z.fehler);
     await seite.goto(server.url);
     await seite.waitForFunction(() => document.querySelectorAll('#grid .film-zeile').length > 0);
@@ -136,7 +143,8 @@ for (const z of ZUSTAENDE) {
     await seite.waitForTimeout(350);
     await warteRuhe(seite, attrappe);
     await seite.addScriptTag({path: pruefSkript});
-    const opt = z.haupt ? {hauptaktion: z.haupt} : {};
+    const haupt = BREIT && z.haupt === '#rolleAnlegenKnopf' ? '#rolleAnlegenKopf' : z.haupt;
+    const opt = haupt ? {hauptaktion: haupt} : {};
     const basis = `${z.name}-${g.name}`;
     const messungen = [];
     if (!z.nurUnten) {
@@ -166,7 +174,7 @@ await server.schliessen();
 /* Bericht der Messung */
 const regeln = [...new Set(ergebnisse.flatMap(e => e.messungen.flatMap(([, m]) => m.ergebnisse.map(r => r.regel))))];
 const nichtBestanden = [];
-const zeilen = ['# Messung · Gestaltungsprüfung iPhone', '', `Gemessen am ${heute} an der echten App (Branch, lokaler Server), ${ZUSTAENDE.length} Zustände × ${GERAETE.length} Grössen, Touch, Aussparungen nachgebildet.`, '',
+const zeilen = [`# Messung · Gestaltungsprüfung ${BREIT ? 'iPad und Mac' : 'iPhone'}`, '', `Gemessen am ${heute} an der echten App (Branch, lokaler Server), ${ZUSTAENDE.length} Zustände × ${GERAETE.length} Grössen, Touch, Aussparungen nachgebildet.`, '',
   `Fremde Anfragen: ${fremd.size ? [...fremd].join(', ') : 'keine (script.google.com abgefangen)'}`, `Fehler in der Seite: ${seitenFehler.length ? seitenFehler.join('; ') : 'keine'}`, '',
   '| Zustand | Grösse | ' + regeln.map((r, i) => `R${i + 1}`).join(' | ') + ' | Ränder |', '|' + ' --- |'.repeat(regeln.length + 3)];
 for (const e of ergebnisse) {
