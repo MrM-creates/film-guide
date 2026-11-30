@@ -6,7 +6,9 @@ Schweizer Schreibweise in allen Texten. Verwende ss statt ß.
 
 ## Gestaltung
 
-Es gilt der Skill [Hausstil](/Users/MrM/.codex/skills/hausstil/SKILL.md). Die Richtung nach E56 ist die Familie Produkt mit eigener Marke «Film Stock Guide». Die Oberfläche bleibt dunkel, mit Bernstein aus dem App-Symbol und Packshots als Bilder. Die Hausstil-Sitzung führt die Umstellung in einem eigenen Auftrag zuerst am iPhone durch. Grundlage sind der [Umstellungsplan](/Volumes/Interne%20SSD/Hausstil%20für%20Apps/05-Umstellungsplan.md) und die Skizze `19-Film-Stock-Guide-Skizze.html` im selben Ordner.
+Gestaltung nach Skill [Hausstil](/Users/MrM/.claude/skills/hausstil/SKILL.md), Familie Produkt mit eigener Marke «Film Stock Guide», Kopie in `hausstil/` (siehe `hausstil/LIESMICH.md`). Die Oberfläche ist dunkel, mit Bernstein aus dem App-Symbol als einzigem Akzent und Packshots als Bilder. Eigene Bausteine stehen in `css/film-stock-guide.css`, die Kopie in `hausstil/` bleibt unverändert. Hauptgerät ist das iPhone hochkant (E56). Grundlage sind der Bauplan `21-Film-Stock-Guide-Aufbau.html` und die Skizze `19-Film-Stock-Guide-Skizze.html` im Ordner «Hausstil für Apps». Für Nutzerinnen und Nutzer heisst die App überall «Film Stock Guide», «FilmGuide» bleibt nur intern für Ordner und Code.
+
+Vor jeder Änderung an der Oberfläche: `npm test` (Datenprüfung, Funktionsvergleich mit Referenz in `tests/referenz/`) und `node tests/gestaltung.mjs` (Gestaltungsprüfung am iPhone). Aufrufe an `script.google.com` werden in den Tests immer abgefangen.
 
 ## Filmdaten
 

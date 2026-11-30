@@ -12,6 +12,30 @@
   --aktion-h: 65px;
 }
 
+/* ---------- Marke «Film Stock Guide» (Stufe 4, Skizze 19) ----------
+   Dunkel, Bernstein aus dem App-Symbol als einziger Akzent, Packshots als Bilder.
+   Schriften: Outfit für Titel, Inter für Text, IBM Plex Mono für Zahlen (ISO, Roll-ID, Datum).
+   Kontrast auf #141210: Text 15.3, Nebentext 7.1, Bernstein 8.8, Fehler 7.7 : 1. */
+:root {
+  color-scheme: dark;
+  --hs-font-titel: 'Outfit', system-ui, sans-serif;
+  --hs-font-text: 'Inter', system-ui, -apple-system, sans-serif;
+  --hs-font-zahlen: 'IBM Plex Mono', ui-monospace, monospace;
+  --hs-r: 6px;
+  --hs-h: 40px; --hs-fs: 15px; --hs-gap: 16px; --hs-pad: 16px;
+
+  --hs-canvas: #0C0B0A; --hs-flaeche: #141210; --hs-karte: #25211C;
+  --hs-text: #EFE8DA; --hs-text-neben: #A79F90; --hs-label: #A79F90;
+  --hs-linie: #34302A; --hs-linie-leise: #2A2620; --hs-feld-rand: #4A453D; --hs-feld-grund: #1D1A16;
+  --hs-bildflaeche: #2B2823;
+  --hs-haupt-grund: #E2A835; --hs-haupt-text: #1A1407; --hs-haupt-hover: #EDB84C;
+  --hs-akzent: #E2A835; --hs-akzent-leise: #3A2F14; --hs-auf-akzent: #1A1407;
+  --hs-fehler: #F08A7E; --hs-fehler-leise: #3A1D18;
+  --hs-gut: #7FB487; --hs-genuegend: #E0B456; --hs-genuegend-leise: #2E2614; --hs-hinweis-leise: #25211C;
+  --fsg-leiste: #1D1A16;
+  --fsg-tipp: #2A2416;
+}
+
 /* ---------- Grundlage ---------- */
 html { background: var(--hs-canvas); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body.fsg { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--hs-canvas); -webkit-tap-highlight-color: transparent; }
@@ -145,14 +169,14 @@ body.fsg { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--h
 .hinweis-text { font-size: 15px; line-height: 1.55; }
 .notiz { white-space: pre-wrap; overflow-wrap: anywhere; }
 .detail__ende { padding-top: 8px; border-top: 1px solid var(--hs-linie-leise); }
-.loeschen { color: var(--hs-fehler); padding-left: 0; padding-right: 0; }
+.loeschen { color: var(--hs-fehler); }
 .loeschen:hover { color: var(--hs-fehler); background: transparent; }
 
 /* ---------- Blätter von unten ---------- */
 dialog.blatt {
   position: fixed; inset: auto 0 0 0; margin: 0 auto; width: min(100%, var(--spalte)); max-width: none; box-sizing: border-box;
   max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 24px); padding: 0; border: 0; border-radius: 14px 14px 0 0;
-  background: var(--hs-flaeche); color: var(--hs-text); display: none; flex-direction: column; overflow: hidden;
+  background: var(--hs-flaeche); color: var(--hs-text); display: none; flex-direction: column; overflow: visible;
   transition: transform .15s ease-out;
 }
 dialog.blatt[open] { display: flex; animation: blatt-rein .2s ease-out; }
@@ -214,3 +238,38 @@ button.zeile:disabled { opacity: .45; cursor: default; }
   .kopf--schwebt, dialog.blatt[open] { animation: none; }
   .kopf--weg, dialog.blatt { transition: none; }
 }
+
+/* ---------- Stil der Marke ---------- */
+.kopf--schwebt, .leiste, .aktion-unten, dialog.blatt { background: var(--fsg-leiste); }
+dialog.blatt { --hs-feld-grund: #141210; border-top: 1px solid var(--hs-linie); }
+dialog.blatt::backdrop { background: rgba(0, 0, 0, .6); }
+.blatt__griff { background: #4A453D; }
+.kopf .hs-marke { font: 700 17px var(--hs-font-titel); letter-spacing: .02em; }
+.kopf .hs-marke > img { width: 24px; height: 24px; border-radius: 6px; }
+.blatt__titel, .detail__titel, .leer__titel, .zeile__titel { font-family: var(--hs-font-titel); }
+.zeile__titel { font-size: 17px; font-weight: 600; letter-spacing: .005em; }
+.detail__titel { font-size: 30px; font-weight: 600; letter-spacing: .01em; }
+.fsg .hs-seg { background: var(--fsg-leiste); border: 1px solid var(--hs-linie); border-radius: calc(var(--hs-r) + 1px); padding: 3px; gap: 2px; }
+.fsg .hs-seg > button { border-radius: var(--hs-r); }
+.fsg .hs-seg > button[aria-pressed="true"] { font-weight: 600; }
+.fsg .hs-chip { background: transparent; border-color: var(--hs-linie); }
+.fsg .hs-chip[aria-pressed="true"] { border-color: var(--hs-akzent); color: var(--hs-akzent); background: var(--hs-akzent-leise); box-shadow: none; }
+.fsg .hs-btn--leise:hover { background: var(--hs-linie-leise); }
+.film-zeile .zeile__meta .zahl, .marken .iso { color: var(--hs-akzent); }
+.zeile__bild { background: var(--hs-bildflaeche); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.packshot-gross__bild { box-shadow: 0 12px 28px rgba(0, 0, 0, .5); }
+.zeile:active { background: var(--fsg-leiste); }
+.leiste button[aria-current] { color: var(--hs-akzent); }
+.marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.marken > span { font: 500 13px var(--hs-font-zahlen); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--hs-linie); color: var(--hs-text); }
+.tipp { padding: 12px 14px; border-left: 3px solid var(--hs-akzent); border-radius: 0 var(--hs-r) var(--hs-r) 0; background: var(--fsg-tipp); line-height: 1.55; }
+.tipp b { color: var(--hs-akzent); font-weight: 600; }
+.raster > div { background: var(--hs-karte); border-color: var(--hs-linie); }
+.zeilen { background: var(--hs-karte); border-color: var(--hs-linie); }
+.hs-btn--gefahr-voll { color: #1A0D0A; }
+.fsg input[type="checkbox"] { accent-color: var(--hs-akzent); }
+
+/* Namen, die länger sein können als das Feld: einzeilig begonnen, wachsen mit (nichts abgeschnitten) */
+.fsg textarea.einzeilig { min-height: 48px; height: 48px; padding: 12px 10px; resize: none; overflow: hidden; line-height: 22px; }
+.zeile__meta .teil { white-space: nowrap; }
+.fsg .hs-input > :focus-visible, .suchfeld input:focus-visible, .fsg textarea.hs-textarea:focus-visible { outline: none; }

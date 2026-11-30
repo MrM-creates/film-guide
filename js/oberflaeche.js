@@ -339,6 +339,12 @@ function filmEigenschaft(film) {
     return wert ? `${gruppe.titel} ${wertAnzeige(gruppe.spec, wert)}` : '';
 }
 
+/* Angaben einer Zeile: jede bleibt zusammen, umgebrochen wird nur zwischen den Angaben.
+   Die ersten «frei» Angaben dürfen selbst umbrechen (z. B. ein langer Kameraname). */
+function metaTeile(teile, frei = 0) {
+    return teile.filter(Boolean).map((t, i) => `<span class="${i < frei ? 'teil-frei' : 'teil'}">${t}</span>`).join('<span class="trenner"> · </span>');
+}
+
 function packshot(film, klasse) {
     return film && film.img
         ? `<img class="${klasse}" src="${escapeHtml(film.img)}" alt="" loading="lazy">`
@@ -357,7 +363,7 @@ function executeSearch() {
                     ${packshot(film, 'zeile__bild')}
                     <span class="zeile__text">
                         <span class="zeile__titel">${escapeHtml(filmTitel(film))}</span>
-                        <span class="zeile__meta"><span class="zahl">ISO ${escapeHtml(String(film.iso))}</span> · ${escapeHtml(prozessAnzeige(film.process))}${filmEigenschaft(film) ? ` · ${escapeHtml(filmEigenschaft(film))}` : ''}</span>
+                        <span class="zeile__meta">${metaTeile([`<span class="zahl">ISO ${escapeHtml(String(film.iso))}</span>`, escapeHtml(prozessAnzeige(film.process)), escapeHtml(filmEigenschaft(film))])}</span>
                     </span>
                     ${symbol('weiter')}
                 </button>
@@ -417,10 +423,10 @@ function filmSeiteZeichnen(film) {
             <header class="detail__kopf">
                 <span class="hs-lbl">${escapeHtml(film.brand)}</span>
                 <h1 class="detail__titel" id="filmTitel">${escapeHtml(film.name)}</h1>
-                <p class="detail__meta"><span class="zahl">ISO ${escapeHtml(String(film.iso))}</span> · ${escapeHtml(prozessAnzeige(film.process))} · ${escapeHtml(film.formats.map(formatAnzeige).join(', '))}</p>
+                <p class="marken"><span class="iso">ISO ${escapeHtml(String(film.iso))}</span><span>${escapeHtml(prozessAnzeige(film.process))}</span><span>${escapeHtml(film.formats.map(formatAnzeige).join(' · '))}</span></p>
                 ${film.shortDesc ? `<p class="detail__satz">${escapeHtml(film.shortDesc)}</p>` : ''}
             </header>
-            ${abschnitt('Belichten', film.tips.exposure)}
+            ${film.tips.exposure ? `<p class="tipp"><b>Belichten.</b> ${escapeHtml(film.tips.exposure)}</p>` : ''}
             <section class="abschnitt">
                 <h3 class="abschnitt__titel">Eigenschaften</h3>
                 <dl class="raster">${eigenschaften.map(([l, w]) => `<div><dt class="hs-lbl">${l}</dt><dd>${escapeHtml(w)}</dd></div>`).join('')}</dl>
@@ -496,11 +502,11 @@ function rolleTitel(roll) {
 
 function rollZeile(roll) {
     const film = rolleFilm(roll);
-    const meta = [
+    const meta = metaTeile([
         escapeHtml(getRollCameraName(roll)),
         `<span class="zahl">${escapeHtml(datumAnzeige(getRollDateValue(roll)) || 'Kein Datum')}</span>`,
         getRollRatedIso(roll) ? `<span class="zahl">ISO ${escapeHtml(getRollRatedIso(roll))}</span>` : ''
-    ].filter(Boolean).join(' · ');
+    ], 1);
     return `
         <li>
             <button type="button" class="zeile rollen-zeile" data-roll-id="${escapeHtml(roll.id)}">
@@ -705,6 +711,23 @@ function openEmptyRollForm() {
     openRollForm('');
 }
 
+/* Einzeiliges Namensfeld, das bei langen Namen mitwächst; Enter sichert wie in einem Textfeld */
+function einzeilig(id, wert, platzhalter, klasse = '') {
+    return `<textarea class="hs-textarea einzeilig ${klasse}" id="${id}" rows="1" placeholder="${escapeHtml(platzhalter)}" autocomplete="off" autocapitalize="${klasse ? 'off' : 'sentences'}" spellcheck="false" enterkeyhint="done">${escapeHtml(String(wert || '').replace(/[\r\n]+/g, ' '))}</textarea>`;
+}
+function einzeiligAnpassen(wurzel = document) {
+    wurzel.querySelectorAll('textarea.einzeilig').forEach(t => {
+        if (/[\r\n]/.test(t.value)) t.value = t.value.replace(/[\r\n]+/g, ' ');
+        if (!t.offsetParent) return;
+        t.style.height = 'auto';
+        t.style.height = `${Math.max(48, t.scrollHeight + 2)}px`;
+    });
+}
+document.addEventListener('input', e => { if (e.target.matches?.('textarea.einzeilig')) einzeiligAnpassen(e.target.parentElement); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches?.('textarea.einzeilig')) { e.preventDefault(); e.target.form?.requestSubmit(); }
+});
+
 function feld(id, label, inhalt, {versteckt = false, hilfe = ''} = {}) {
     return `<div class="hs-feld${versteckt ? ' hidden' : ''}" id="${id}Feld">
         <label for="${id}">${label}</label>
@@ -740,6 +763,7 @@ function handleRollFilmChoiceChange() {
     const customFieldWasHidden = customField.classList.contains('hidden');
 
     customField.classList.toggle('hidden', !isCustomFilm);
+    requestAnimationFrame(() => einzeiligAnpassen(customField));
 
     if (film) {
         filmNameInput.value = film.name;
@@ -790,6 +814,7 @@ function handleRollCameraChoiceChange() {
     const customFieldWasHidden = customField.classList.contains('hidden');
 
     customField.classList.toggle('hidden', !isCustomCamera || hatFundusAusruestung());
+    requestAnimationFrame(() => einzeiligAnpassen(customField));
 
     if (selectedCamera) {
         cameraInput.value = getCameraLabel(selectedCamera);
@@ -839,9 +864,9 @@ function openRollForm(filmId, rollId) {
             ${filmOptions}
             <option value="__custom__" ${e.selectedFilmId === '__custom__' ? 'selected' : ''}>Anderer Film</option>
         </select></div>`)}
-        ${feld('rollFilmName', 'Anderer Film', `<div class="hs-input"><input id="rollFilmName" type="text" value="${escapeHtml(w.existingRoll ? w.existingRoll.filmName : e.filmName)}" placeholder="z. B. Kodak ColorPlus 200" autocomplete="off"></div>`, {versteckt: e.selectedFilmId !== '__custom__'})}
+        ${feld('rollFilmName', 'Anderer Film', einzeilig('rollFilmName', w.existingRoll ? w.existingRoll.filmName : e.filmName, 'z. B. Kodak ColorPlus 200'), {versteckt: e.selectedFilmId !== '__custom__'})}
         ${feld('rollCameraSelect', 'Kamera', `<div class="hs-input auswahl"><select id="rollCameraSelect">${cameraOptions}</select></div>`)}
-        ${feld('rollCamera', 'Andere Kamera', `<div class="hs-input"><input id="rollCamera" type="text" value="${escapeHtml(e.camera)}" placeholder="z. B. Leica M6" autocomplete="off"></div>`, {versteckt: !eigeneKamera})}
+        ${feld('rollCamera', 'Andere Kamera', einzeilig('rollCamera', e.camera, 'z. B. Leica M6'), {versteckt: !eigeneKamera})}
         <div class="hs-feld" id="rollFormatFeld">
             <span class="feld-label" id="rollFormatLabel">Format</span>
             <div class="hs-chips formatwahl" id="rollFormatWahl" role="group" aria-labelledby="rollFormatLabel"></div>
@@ -866,11 +891,12 @@ function openRollForm(filmId, rollId) {
             <span class="ordner-zeile__text"><span class="zahl">${escapeHtml(e.rollCode)}</span> · Ordnername <span class="zahl" id="ordnerZeileText"></span></span>
             <button type="button" class="textknopf" data-aktion="ordnername-aendern" aria-controls="rollNameFeld" aria-expanded="false">ändern ${symbol('weiter')}</button>
         </div>
-        ${feld('rollName', 'Ordnername', `<div class="hs-input hs-input--zahl"><input id="rollName" type="text" value="${escapeHtml(w.existingRoll ? w.existingRoll.name : e.name)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`, {versteckt: true, hilfe: 'Name des Scan-Ordners. Er entsteht aus Datum, Film und Kamera.'})}
+        ${feld('rollName', 'Ordnername', einzeilig('rollName', w.existingRoll ? w.existingRoll.name : e.name, '', 'zahl'), {versteckt: true, hilfe: 'Name des Scan-Ordners. Er entsteht aus Datum, Film und Kamera.'})}
     `;
     setRollFormatChoices(w.formatChoices, e.format);
     ordnerZeileAktualisieren();
     blattOeffnen('blattRolle', () => { offenesRollFormular = ''; });
+    einzeiligAnpassen($('blattRolle'));
 }
 
 function fehlerZeigen(id, text) {
@@ -900,6 +926,7 @@ function rollFormularPruefen() {
 
 function ordnernameAufklappen() {
     $('rollNameFeld').classList.remove('hidden');
+    requestAnimationFrame(() => einzeiligAnpassen($('rollNameFeld')));
     $('ordnerZeile').querySelector('button').setAttribute('aria-expanded', 'true');
     $('ordnerZeile').hidden = true;
 }
@@ -1150,9 +1177,9 @@ function profilZeigen(ansicht, id = '') {
         const format = existingCamera ? normalizeRollFormat(existingCamera.format) : '';
         const note = existingCamera ? existingCamera.note || '' : '';
         const selectedLensIds = new Set(existingCamera ? getCameraLensIds(existingCamera.id) : []);
-        kopf.innerHTML = kopfZeile(zurueckZu('kameras', 'Kameras'), existingCamera ? 'Kamera bearbeiten' : 'Neue Kamera', '');
+        kopf.innerHTML = kopfZeile(zurueckZu('kameras', 'Kameras'), existingCamera ? 'Kamera' : 'Neue Kamera', '');
         inhalt.innerHTML = `
-            ${feld('cameraName', 'Kamera', `<div class="hs-input"><input id="cameraName" type="text" value="${escapeHtml(cameraName)}" placeholder="z. B. Leica M6" autocomplete="off"></div>`)}
+            ${feld('cameraName', 'Kamera', einzeilig('cameraName', cameraName, 'z. B. Leica M6'))}
             ${feld('cameraFormat', 'Format', `<div class="hs-input auswahl"><select id="cameraFormat">
                 <option value="">Nicht festlegen</option>
                 ${['135', '120', '4x5', '8x10', 'Instax'].map(f => `<option value="${f}" ${format === f ? 'selected' : ''}>${escapeHtml(formatAnzeige(f))}</option>`).join('')}
@@ -1166,6 +1193,7 @@ function profilZeigen(ansicht, id = '') {
             </fieldset>
             ${existingCamera ? '<div class="detail__ende"><button type="button" class="hs-btn hs-btn--leise loeschen" data-aktion="kamera-loeschen">Kamera löschen</button></div>' : ''}`;
         aktion.innerHTML = '<button type="submit" class="hs-btn hs-btn--haupt">Kamera sichern</button>';
+        einzeiligAnpassen(inhalt);
         return;
     }
 
@@ -1173,10 +1201,10 @@ function profilZeigen(ansicht, id = '') {
         const existingLens = id ? getLensById(id) : null;
         const selectedCameraIds = new Set(existingLens ? getLensCameraIds(existingLens.id) : []);
         const v = k => escapeHtml(existingLens ? existingLens[k] : '');
-        kopf.innerHTML = kopfZeile(zurueckZu('objektive', 'Objektive'), existingLens ? 'Objektiv bearbeiten' : 'Neues Objektiv', '');
+        kopf.innerHTML = kopfZeile(zurueckZu('objektive', 'Objektive'), existingLens ? 'Objektiv' : 'Neues Objektiv', '');
         inhalt.innerHTML = `
             ${feld('lensBrand', 'Marke', `<div class="hs-input"><input id="lensBrand" type="text" value="${v('brand')}" placeholder="z. B. Nikon" autocomplete="off"></div>`)}
-            ${feld('lensName', 'Name', `<div class="hs-input"><input id="lensName" type="text" value="${v('name')}" placeholder="z. B. Nikkor 50mm f/1.8" autocomplete="off"></div>`)}
+            ${feld('lensName', 'Name', einzeilig('lensName', existingLens ? existingLens.name : '', 'z. B. Nikkor 50mm f/1.8'))}
             <div class="feld-paar">
                 ${feld('lensFocalLength', 'Brennweite', `<div class="hs-input"><input id="lensFocalLength" type="text" value="${v('focalLength')}" placeholder="z. B. 50mm" autocomplete="off"></div>`)}
                 ${feld('lensMaxAperture', 'Lichtstärke', `<div class="hs-input"><input id="lensMaxAperture" type="text" value="${v('maxAperture')}" placeholder="z. B. f/1.8" autocomplete="off"></div>`)}
@@ -1196,6 +1224,7 @@ function profilZeigen(ansicht, id = '') {
             ${feld('lensNote', 'Notiz', `<textarea class="hs-textarea" id="lensNote" rows="3" placeholder="z. B. Filtergewinde 52 mm">${v('note')}</textarea>`)}
             ${existingLens ? '<div class="detail__ende"><button type="button" class="hs-btn hs-btn--leise loeschen" data-aktion="objektiv-loeschen">Objektiv löschen</button></div>' : ''}`;
         aktion.innerHTML = '<button type="submit" class="hs-btn hs-btn--haupt">Objektiv sichern</button>';
+        einzeiligAnpassen(inhalt);
     }
 }
 
