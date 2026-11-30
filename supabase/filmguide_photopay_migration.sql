@@ -1,3 +1,4 @@
+-- Archiv, seit Auftrag 14 nicht mehr in Gebrauch.
 -- FilmGuide Supabase setup
 -- Run this in the Supabase SQL editor of the project you want to use.
 

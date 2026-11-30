@@ -17,7 +17,7 @@ echo "FilmGuide Rollordner startet..."
 echo "Adresse: $URL"
 echo
 
-"$NODE_BIN" server/admin-server.mjs &
+"$NODE_BIN" server/rollordner-server.mjs &
 SERVER_PID=$!
 
 for attempt in {1..30}; do
