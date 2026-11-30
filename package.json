@@ -6,6 +6,7 @@
     "filme": "node scripts/filme-aus-fundus.mjs",
     "rolls:agent:install": "bash scripts/install-roll-folder-sync-agent.sh",
     "rolls:agent:uninstall": "bash scripts/uninstall-roll-folder-sync-agent.sh",
-    "rolls:create-folders": "node tools/create-developed-roll-folders.mjs"
+    "rolls:create-folders": "node tools/create-developed-roll-folders.mjs",
+    "vorschau": "node scripts/vorschau.mjs"
   }
 }

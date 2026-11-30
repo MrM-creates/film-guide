@@ -1238,11 +1238,7 @@ function kameraMeta(camera) {
     ].filter(Boolean).join(' · ');
 }
 
-/* Rechtliches im Blatt «Profil»: folgt mit der Fusszeile */
-function rechtlichesZeilen() {
-    const ziel = $('profilRechtliches');
-    if (ziel) ziel.remove();
-}
+/* Rechtliches im Blatt «Profil»: rechtlichesZeilen() in js/texte.js */
 
 /* Kamera und Objektiv sichern: Logik wie bisher */
 async function saveCameraFromForm(event, cameraId) {

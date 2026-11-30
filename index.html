@@ -221,6 +221,18 @@
         </form>
     </dialog>
 
+    <!-- Blatt: Über, Impressum, Datenschutz -->
+    <dialog class="blatt blatt--hoch" id="blattText" aria-labelledby="blattTextTitel">
+        <div class="blatt__griff" aria-hidden="true"></div>
+        <header class="blatt__kopf">
+            <span class="blatt__platz"></span>
+            <h2 class="blatt__titel" id="blattTextTitel">Über Film Stock Guide</h2>
+            <button type="button" class="hs-btn hs-btn--leise" data-aktion="blatt-schliessen">Fertig</button>
+        </header>
+        <div class="blatt__inhalt text-blatt" id="textInhalt"></div>
+        <footer class="blatt__aktion"></footer>
+    </dialog>
+
     <!-- Blatt: Nachfrage vor dem Löschen -->
     <dialog class="blatt" id="blattBestaetigen" aria-labelledby="blattBestaetigenTitel">
         <div class="blatt__griff" aria-hidden="true"></div>
@@ -237,6 +249,7 @@
 
     <script src="js/daten.js"></script>
     <script src="js/oberflaeche.js"></script>
+    <script src="js/texte.js"></script>
 </body>
 
 </html>

@@ -273,3 +273,17 @@ dialog.blatt::backdrop { background: rgba(0, 0, 0, .6); }
 .fsg textarea.einzeilig { min-height: 48px; height: 48px; padding: 12px 10px; resize: none; overflow: hidden; line-height: 22px; }
 .zeile__meta .teil { white-space: nowrap; }
 .fsg .hs-input > :focus-visible, .suchfeld input:focus-visible, .fsg textarea.hs-textarea:focus-visible { outline: none; }
+
+/* ---------- Fusszeile und Blätter «Über», «Impressum», «Datenschutz» ---------- */
+#fussFilme, #fussRollen { margin-top: 32px; }
+.fsg .hs-fuss { padding-bottom: 16px; background: var(--hs-flaeche); }
+a.zeile { text-decoration: none; color: var(--hs-text); }
+.text-blatt { gap: 24px; }
+.text-abschnitt { display: flex; flex-direction: column; gap: 8px; }
+.text-blatt p { font-size: 15px; line-height: 1.6; }
+.text-blatt a { color: var(--hs-text); }
+.text-stand { color: var(--hs-text-neben); }
+.saeulen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.saeulen > div { padding: 10px 12px; border: 1px solid var(--hs-linie); border-radius: var(--hs-r); background: var(--hs-karte); }
+.saeulen p { margin-top: 4px !important; font-size: 14px !important; line-height: 1.45 !important; color: var(--hs-text-neben); }
+@media (max-width: 860px) { .fsg .hs-fuss { padding-left: max(var(--rand), env(safe-area-inset-left, 0px)); padding-right: max(var(--rand), env(safe-area-inset-right, 0px)); } }

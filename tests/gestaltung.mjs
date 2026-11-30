@@ -73,7 +73,7 @@ const ZUSTAENDE = [
 
 const extra = [];
 for (const datei of ['ueber', 'impressum', 'datenschutz']) {
-  if (fs.existsSync(path.join(wurzel, 'js/oberflaeche.js')) && fs.readFileSync(path.join(wurzel, 'js/oberflaeche.js'), 'utf8').includes(`data-blatt="${datei}"`)) {
+  if (fs.existsSync(path.join(wurzel, 'js/texte.js'))) {
     extra.push({name: `blatt-${datei}`, profil: 'gast', schritte: async s => { await profilBlatt(s); await s.click(`#profilInhalt [data-blatt="${datei}"]`); }});
     extra.push({name: `fusszeile-${datei}`, profil: 'ohne', schritte: async s => { await s.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await s.click(`#fussFilme [data-blatt="${datei}"]`); }});
   }
