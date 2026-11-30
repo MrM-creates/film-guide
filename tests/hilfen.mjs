@@ -68,9 +68,12 @@ export function starteServer({ersetzePruefsumme = true, port = 0, host = '127.0.
     res.writeHead(200, {'content-type': typen[endung] || 'application/octet-stream', 'cache-control': 'no-store'});
     res.end(inhalt);
   });
-  return new Promise(resolve => server.listen(port, host, () => {
-    resolve({server, url: `http://${host}:${server.address().port}/`, schliessen: () => new Promise(r => server.close(r))});
-  }));
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => {
+      resolve({server, url: `http://${host}:${server.address().port}/`, schliessen: () => new Promise(r => server.close(r))});
+    });
+  });
 }
 
 /* ---------- Nachgebildetes Apps Script ---------- */
