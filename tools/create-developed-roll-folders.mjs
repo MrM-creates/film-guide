@@ -233,10 +233,10 @@ FilmGuide Ordner-Sync
 Erstellt für alle Rollen mit Status "${defaultStatus}" einen Ordner im angegebenen Zielordner.
 
 Aufruf:
-  npm run rolls:create-folders -- --email "du@example.com"
+  npm run rolls:create-folders -- --email "DEINE-PROFIL-ADRESSE"
 
 Mit anderem Zielordner:
-  npm run rolls:create-folders -- --target "/Volumes/SSD/Film Scans" --email "du@example.com"
+  npm run rolls:create-folders -- --target "/Volumes/SSD/Film Scans" --email "DEINE-PROFIL-ADRESSE"
 
 Optionen:
   --target   Zielordner auf der SSD, Standard: ${defaultTargetDir}

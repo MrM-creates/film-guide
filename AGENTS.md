@@ -12,6 +12,10 @@ Es gilt der Skill [Hausstil](/Users/MrM/.codex/skills/hausstil/SKILL.md). Die Ri
 
 Fundus ist die einzige Quelle der Filme und Packshots. `npm run filme` holt eine Kopie aus Fundus. `data/films.json` und `img/filme/` sind erzeugte Dateien. Neue Filme und Korrekturen werden in Fundus gepflegt.
 
+## Kameras
+
+Die analogen Kameras des Fundus-Profils werden in Fundus gepflegt. `npm run filme` erzeugt dafür `data/ausruestung.json` und `img/ausruestung/` zusammen mit der Filmkopie. Kamera-IDs bestehender Rollen werden über `data/ausruestung-zuordnung.json` aufgelöst. Für dieses Profil gibt es in FilmGuide keine Objektivverwaltung. Andere Profile pflegen ihre Ausrüstung weiterhin in der App.
+
 ## Supabase
 
 Supabase ist eine historische Quelle und darf nur gelesen werden. Zugangsschlüssel gehören nicht ins Projekt.
