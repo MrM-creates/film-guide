@@ -1,0 +1,15 @@
+{
+  "kameraIds": {
+    "camera_1778060899413": "nikon-f3",
+    "camera_1778060912807": "nikon-fe2",
+    "camera_1778060935621": "rolleiflex",
+    "camera_1779463721565": "nikon-f2as"
+  },
+  "kameraNamen": {
+    "nikon f3": "nikon-f3",
+    "nikon fe2": "nikon-fe2",
+    "rolleiflex 2.8 f": "rolleiflex",
+    "rolleiflex 2.8f": "rolleiflex",
+    "nikon f2as": "nikon-f2as"
+  }
+}

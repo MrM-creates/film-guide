@@ -1045,7 +1045,7 @@
                     <button type="button" class="secondary-btn" onclick="syncAllData()">Sync</button>
                     <button type="button" class="secondary-btn" onclick="openProfileForm()">Profil</button>
                     <button type="button" class="secondary-btn" onclick="openCamerasForm()">Kameras</button>
-                    <button type="button" class="secondary-btn" onclick="openLensesForm()">Objektive</button>
+                    <button type="button" id="lensesNavBtn" class="secondary-btn" hidden onclick="openLensesForm()">Objektive</button>
                     <button type="button" class="primary-btn" onclick="openEmptyRollForm()">Rolle anlegen</button>
                     <span class="sync-status" id="rollsSyncStatus">Lokal gespeichert</span>
                 </div>
@@ -1084,7 +1084,7 @@
     <footer>
         <p>
             Made with 🎞️ & Code by <strong>MrM</strong> |
-            <a href="mailto:deine-email@example.com">Feedback</a>
+            <a href="https://www.mrmimagines.ch/contact">Feedback</a>
         </p>
         <p class="disclaimer">
             Alle Angaben basieren auf Erfahrungswerten und sind ohne Gewähr.<br>
@@ -1375,7 +1375,8 @@
             const compactFormat = rawFormat.toLowerCase().replace(/\s+/g, '');
             if (!compactFormat) return '';
             if (compactFormat === '35mm' || compactFormat === '35' || compactFormat === '135mm') return '135';
-            if (compactFormat === '120mm') return '120';
+            if (compactFormat === 'kleinbild') return '135';
+            if (compactFormat === '120mm' || compactFormat === 'mittelformat6×6') return '120';
             if (compactFormat === 'sheet') return 'Sheet';
             if (compactFormat.includes('4x5') || compactFormat.includes('4×5')) return '4x5';
             if (compactFormat.includes('8x10') || compactFormat.includes('8×10')) return '8x10';
@@ -1456,6 +1457,62 @@
             }
 
             fetchRollsFromSync({ silent: true });
+        }
+
+        let ausruestungProfil = null;
+        const fundusProfilHash = '0d4b616dee2f4698b3b502a1e7e5a1162eaf8848e13a8c0a184392c79c49f5dd';
+        const fundusHinweis = 'Deine Kameras pflegst du in Fundus.';
+
+        function hatFundusAusruestung() {
+            return ausruestungProfil?.art === 'fundus';
+        }
+
+        function darfAusruestungPflegen() {
+            return ausruestungProfil?.art === 'eigen' && ausruestungProfil.email === userProfile?.email;
+        }
+
+        async function ausruestungLaden(pfad) {
+            const antwort = await fetch(pfad, {cache: 'no-store'});
+            if (!antwort.ok) throw new Error('Ausrüstung HTTP ' + antwort.status);
+            return antwort.json();
+        }
+
+        async function loadProfileEquipment() {
+            const stand = {email: userProfile?.email, art: 'laedt', bereit: false, zuordnung: null};
+            ausruestungProfil = stand;
+            document.getElementById('lensesNavBtn').hidden = true;
+            camerasData = [];
+            lensesData = [];
+            cameraLensesData = [];
+            try {
+                const adresse = String(stand.email || '').toLowerCase().replace(/\s/g, '');
+                const hash = adresse ? await crypto.subtle.digest('SHA-256', new TextEncoder().encode(adresse)) : null;
+                if (ausruestungProfil !== stand || stand.email !== userProfile?.email) return;
+                const hex = hash && Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+                if (hex === fundusProfilHash) {
+                    stand.art = 'fundus';
+                    const [ausruestung, zuordnung] = await Promise.all([
+                        ausruestungLaden('data/ausruestung.json'), ausruestungLaden('data/ausruestung-zuordnung.json')
+                    ]);
+                    if (ausruestungProfil !== stand || stand.email !== userProfile?.email) return;
+                    camerasData = ausruestung.kameras.map(k => ({
+                        ...k, name: k.anzeige, note: k.notiz
+                    }));
+                    stand.zuordnung = zuordnung;
+                } else {
+                    stand.art = 'eigen';
+                    document.getElementById('lensesNavBtn').hidden = false;
+                    loadCameras();
+                    loadLenses();
+                }
+                stand.bereit = true;
+            } catch (error) {
+                if (ausruestungProfil !== stand || stand.email !== userProfile?.email) return;
+                console.error('Fehler beim Laden der Ausrüstung', error);
+                stand.fehler = 'Die Ausrüstung konnte nicht geladen werden. Lade die Seite neu.';
+                setRollsSyncStatus(stand.fehler);
+            }
+            renderRolls();
         }
 
         function loadCameras() {
@@ -1676,6 +1733,8 @@
         }
 
         async function fetchCamerasFromSync(options = {}) {
+            if (!darfAusruestungPflegen()) return;
+            const stand = ausruestungProfil;
             if (!hasUserProfile()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
@@ -1693,6 +1752,7 @@
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                 const payload = await response.json();
+                if (ausruestungProfil !== stand || !darfAusruestungPflegen()) return;
                 if (!Array.isArray(payload.cameras)) throw new Error('Camera sync not available');
                 camerasData = mergeSyncedCameras(payload.cameras);
                 cacheCameras();
@@ -1704,6 +1764,8 @@
         }
 
         async function fetchLensesFromSync(options = {}) {
+            if (!darfAusruestungPflegen()) return;
+            const stand = ausruestungProfil;
             if (!hasUserProfile()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
@@ -1721,6 +1783,7 @@
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                 const payload = await response.json();
+                if (ausruestungProfil !== stand || !darfAusruestungPflegen()) return;
                 if (!Array.isArray(payload.lenses)) throw new Error('Lens sync not available');
                 lensesData = mergeSyncedLenses(payload.lenses);
                 cameraLensesData = mergeSyncedCameraLenses(payload.cameraLenses || []);
@@ -1734,6 +1797,7 @@
         }
 
         async function syncCameraMutation(action, camera) {
+            if (!darfAusruestungPflegen()) return;
             if (!requireApprovedAccess()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
@@ -1777,6 +1841,7 @@
         }
 
         async function syncLensMutation(action, lens, cameraIds = []) {
+            if (!darfAusruestungPflegen()) return;
             if (!requireApprovedAccess()) {
                 setRollsSyncStatus('Profil fehlt');
                 return;
@@ -1877,12 +1942,15 @@
         }
 
         function getCameraById(cameraId) {
-            return camerasData.find(camera => camera.id === cameraId) || null;
+            const id = hatFundusAusruestung() ? ausruestungProfil.zuordnung?.kameraIds[cameraId] ?? cameraId : cameraId;
+            return camerasData.find(camera => camera.id === id) || null;
         }
 
         function getCameraByName(cameraName) {
             const normalizedName = normalizeCameraName(cameraName);
             if (!normalizedName) return null;
+            const zugeordnet = hatFundusAusruestung() && ausruestungProfil.zuordnung?.kameraNamen[normalizedName];
+            if (zugeordnet) return getCameraById(zugeordnet);
             return camerasData.find(camera => normalizeCameraName(getCameraLabel(camera)) === normalizedName) || null;
         }
 
@@ -1893,11 +1961,10 @@
 
         function getCameraMeta(camera) {
             const lensLabels = getCameraLensLabels(camera.id);
-            const lensSummary = lensLabels.length
-                ? lensLabels.slice(0, 3).join(', ') + (lensLabels.length > 3 ? ` +${lensLabels.length - 3}` : '')
-                : '';
+            const lensSummary = lensLabels.slice(0, 3).join(', ') + (lensLabels.length > 3 ? ` +${lensLabels.length - 3}` : '');
             return [
                 camera.format,
+                hatFundusAusruestung() && camera.status === 'nicht-mehr-da' ? 'Nicht mehr da' : '',
                 lensSummary,
                 camera.note
             ].filter(Boolean).join(' · ');
@@ -2606,7 +2673,8 @@
         }
 
         function buildCameraOptions(selectedCameraId, selectedCameraName = '') {
-            const options = [...camerasData]
+            const options = camerasData
+                .filter(camera => !hatFundusAusruestung() || camera.status === 'im-einsatz' || camera.id === selectedCameraId)
                 .sort((a, b) => getCameraLabel(a).localeCompare(getCameraLabel(b)))
                 .map(camera => `<option value="${escapeHtml(camera.id)}" ${camera.id === selectedCameraId ? 'selected' : ''}>${escapeHtml(getCameraLabel(camera))}</option>`)
                 .join('');
@@ -2615,7 +2683,9 @@
             return `
                 <option value="">Kamera wählen</option>
                 ${options}
-                <option value="__custom__" ${customSelected ? 'selected' : ''}>Andere Kamera eintragen</option>
+                ${hatFundusAusruestung()
+                    ? (customSelected ? `<option value="__custom__" selected>${escapeHtml(selectedCameraName)}</option>` : '')
+                    : `<option value="__custom__" ${customSelected ? 'selected' : ''}>Andere Kamera eintragen</option>`}
             `;
         }
 
@@ -2630,8 +2700,8 @@
             const selectedCamera = getCameraById(cameraSelect.value);
             const customFieldWasHidden = customField.classList.contains('hidden');
 
-            customField.classList.toggle('hidden', !isCustomCamera);
-            cameraInput.required = isCustomCamera;
+            customField.classList.toggle('hidden', !isCustomCamera || hatFundusAusruestung());
+            cameraInput.required = isCustomCamera && !hatFundusAusruestung();
 
             if (selectedCamera) {
                 cameraInput.value = getCameraLabel(selectedCamera);
@@ -2649,6 +2719,10 @@
 
         function openCamerasForm() {
             if (!requireApprovedAccess()) return;
+            if (!ausruestungProfil?.bereit) {
+                setRollsSyncStatus(ausruestungProfil?.fehler || 'Ausrüstung lädt …');
+                return;
+            }
             const overlay = document.getElementById('modalOverlay');
             const contentBlock = document.querySelector('.modal-content');
             const cameraRows = camerasData.length
@@ -2658,10 +2732,10 @@
                             <strong>${escapeHtml(getCameraLabel(camera))}</strong>
                             <span>${escapeHtml(getCameraMeta(camera) || 'Keine Details')}</span>
                         </div>
-                        <div class="roll-actions">
+                        ${hatFundusAusruestung() ? '' : `<div class="roll-actions">
                             <button type="button" class="secondary-btn" onclick="openCameraForm('${escapeHtml(camera.id)}')">Bearbeiten</button>
                             <button type="button" class="danger-btn" onclick="deleteCamera('${escapeHtml(camera.id)}')">Löschen</button>
-                        </div>
+                        </div>`}
                     </div>
                 `).join('')
                 : '<div class="empty-state" style="margin-top:0;">Noch keine Kameras.</div>';
@@ -2671,8 +2745,8 @@
                 <div class="modal-body">
                     <span class="card-brand" style="color:var(--primary);">Kameras</span>
                     <h2 style="font-family: var(--font-headings); font-weight:800; margin: 5px 0 12px; font-size: 2rem; color: #fff; line-height:1.1;">Deine Kameras</h2>
-                    <p style="color:#a1a1aa; line-height:1.5; margin:0 0 18px;">Diese Liste erscheint beim Anlegen einer neuen Rolle.</p>
-                    <button type="button" class="primary-btn" onclick="openCameraForm()">Kamera anlegen</button>
+                    <p style="color:#a1a1aa; line-height:1.5; margin:0 0 18px;">${hatFundusAusruestung() ? fundusHinweis : 'Diese Liste erscheint beim Anlegen einer neuen Rolle.'}</p>
+                    ${hatFundusAusruestung() ? '' : '<button type="button" class="primary-btn" onclick="openCameraForm()">Kamera anlegen</button>'}
                     <div class="camera-list">${cameraRows}</div>
                 </div>
             `;
@@ -2682,6 +2756,7 @@
         }
 
         function openCameraForm(cameraId = '') {
+            if (!darfAusruestungPflegen()) return;
             if (!requireApprovedAccess()) return;
             const existingCamera = cameraId ? getCameraById(cameraId) : null;
             const overlay = document.getElementById('modalOverlay');
@@ -2740,6 +2815,7 @@
 
         async function saveCameraFromForm(event, cameraId) {
             event.preventDefault();
+            if (!darfAusruestungPflegen()) return;
             const existingCamera = cameraId ? getCameraById(cameraId) : null;
             const name = document.getElementById('cameraName').value.trim();
             const format = normalizeRollFormat(document.getElementById('cameraFormat').value);
@@ -2775,6 +2851,7 @@
         }
 
         async function deleteCamera(cameraId) {
+            if (!darfAusruestungPflegen()) return;
             const camera = getCameraById(cameraId);
             if (!camera) return;
             if (!window.confirm(`Kamera "${getCameraLabel(camera)}" löschen? Rollen behalten den Kameranamen.`)) return;
@@ -2790,7 +2867,7 @@
         }
 
         function openLensesForm() {
-            if (!requireApprovedAccess()) return;
+            if (!requireApprovedAccess() || !darfAusruestungPflegen()) return;
             const overlay = document.getElementById('modalOverlay');
             const contentBlock = document.querySelector('.modal-content');
             const lensRows = lensesData.length
@@ -2831,6 +2908,7 @@
         }
 
         function openLensForm(lensId = '') {
+            if (!darfAusruestungPflegen()) return;
             if (!requireApprovedAccess()) return;
             const existingLens = lensId ? getLensById(lensId) : null;
             const overlay = document.getElementById('modalOverlay');
@@ -2904,6 +2982,7 @@
 
         async function saveLensFromForm(event, lensId) {
             event.preventDefault();
+            if (!darfAusruestungPflegen()) return;
             const existingLens = lensId ? getLensById(lensId) : null;
             const selectedCameraIds = Array.from(document.querySelectorAll('input[name="lensCamera"]:checked')).map(input => input.value);
             const lens = {
@@ -2936,6 +3015,7 @@
         }
 
         async function deleteLens(lensId) {
+            if (!darfAusruestungPflegen()) return;
             const lens = getLensById(lensId);
             if (!lens) return;
             if (!window.confirm(`Objektiv "${getLensLabel(lens)}" löschen?`)) return;
@@ -2975,7 +3055,7 @@
                         </div>
                         <div class="form-field">
                             <label for="profileEmail">Mail</label>
-                            <input id="profileEmail" type="email" value="${escapeHtml(email)}" placeholder="name@example.com" required>
+                            <input id="profileEmail" type="email" value="${escapeHtml(email)}" placeholder="E-Mail-Adresse" required>
                         </div>
                         <div class="form-field">
                             <label for="profileAccessInfo">Kurzinfo</label>
@@ -2999,15 +3079,20 @@
                 ? userProfile.accessStatus
                 : '';
             saveUserProfile({ name, email, accessInfo, accessStatus: previousStatus || 'pending' });
+            ausruestungProfil = null;
+            document.getElementById('lensesNavBtn').hidden = true;
             await requestAccessFromSync();
             closeModal(null);
-            loadCameras();
-            loadLenses();
+            loadProfileEquipment();
             loadRolls();
         }
 
         function openRollForm(filmId, rollId) {
             if (!requireApprovedAccess()) return;
+            if (!ausruestungProfil?.bereit) {
+                setRollsSyncStatus(ausruestungProfil?.fehler || 'Ausrüstung lädt …');
+                return;
+            }
             const existingRoll = rollId ? rollsData.find(roll => roll.id === rollId) : null;
             const fallbackFilmName = existingRoll ? getRollValue(existingRoll, ['filmName', 'Film']) : '';
             const film = getFilmById(filmId) || getFilmByName(fallbackFilmName) || null;
@@ -3037,7 +3122,7 @@
             const customFilmHiddenClass = selectedFilmValue === '__custom__' ? '' : ' hidden';
             const selectedCameraValue = existingCamera ? existingCamera.id : (camera ? '__custom__' : '');
             const cameraOptions = buildCameraOptions(existingCamera ? existingCamera.id : '', camera);
-            const customCameraHiddenClass = selectedCameraValue === '__custom__' ? '' : ' hidden';
+            const customCameraHiddenClass = selectedCameraValue === '__custom__' && !hatFundusAusruestung() ? '' : ' hidden';
 
             rollNameWasEdited = Boolean(existingRoll);
             lastGeneratedRollName = rollName;
@@ -3072,7 +3157,7 @@
                         </div>
                         <div class="form-field${customCameraHiddenClass}" id="rollCustomCameraField">
                             <label for="rollCamera">Neue Kamera</label>
-                            <input id="rollCamera" type="text" value="${escapeHtml(camera)}" placeholder="z.B. Leica M6" oninput="syncRollNameDefault()" ${selectedCameraValue === '__custom__' ? 'required' : ''}>
+                            <input id="rollCamera" type="text" value="${escapeHtml(camera)}" placeholder="z.B. Leica M6" oninput="syncRollNameDefault()" ${selectedCameraValue === '__custom__' && !hatFundusAusruestung() ? 'required' : ''}>
                         </div>
                         <div class="form-field">
                             <label for="rollLoadedAt">Datum eingelegt</label>
@@ -3136,6 +3221,7 @@
 
         async function saveRollFromForm(event, rollId) {
             event.preventDefault();
+            if (!ausruestungProfil?.bereit || ausruestungProfil.email !== userProfile?.email) return;
 
             const selectedFilmId = document.getElementById('rollFilmSelect').value;
             const selectedFilm = selectedFilmId && selectedFilmId !== '__custom__' ? getFilmById(selectedFilmId) : null;
@@ -3155,7 +3241,16 @@
             const rollCode = existingRoll ? getRollCode(existingRoll) : (document.getElementById('rollCode').value.trim() || generateNextRollCode(rollsData));
             let newCamera = null;
 
-            if (!cameraId && camera) {
+            if (hatFundusAusruestung()) {
+                const alteKamera = existingRoll && (getCameraById(existingRoll.cameraId) || getCameraByName(existingRoll.camera));
+                if (existingRoll && selectedCamera?.id === alteKamera?.id) {
+                    cameraId = existingRoll.cameraId ?? '';
+                    camera = existingRoll.camera ?? '';
+                } else if (selectedCamera?.status !== 'im-einsatz') {
+                    setRollsSyncStatus('Wähle eine Kamera aus Fundus.');
+                    return;
+                }
+            } else if (!cameraId && camera) {
                 const matchingCamera = getCameraByName(camera);
                 if (matchingCamera) {
                     cameraId = matchingCamera.id;
@@ -3361,8 +3456,7 @@
         if (hasUserProfile() && !hasApprovedAccess()) {
             fetchAccessStatusFromSync({ silent: true });
         }
-        loadCameras();
-        loadLenses();
+        loadProfileEquipment();
         loadRolls();
         loadFilms();
     </script>

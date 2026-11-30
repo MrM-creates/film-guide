@@ -63,11 +63,11 @@ Das Install-Skript prueft nach dem Start, ob die lokale URL wirklich erreichbar 
 Vorschau:
 
 ```bash
-npm run rolls:create-folders -- --email "maniwinkler@icloud.com" --dry-run
+npm run rolls:create-folders -- --email "DEINE-PROFIL-ADRESSE" --dry-run
 ```
 
 Ordner erstellen:
 
 ```bash
-npm run rolls:create-folders -- --email "maniwinkler@icloud.com"
+npm run rolls:create-folders -- --email "DEINE-PROFIL-ADRESSE"
 ```
