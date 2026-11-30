@@ -1,0 +1,33 @@
+/* =====================================================================
+   Hausstil 1.3 · Familie Produkt · Vorlage
+   Jedes Produkt hat eine eigene Marke. Diese Datei kopieren, umbenennen
+   (z. B. scatla.css) und die Werte ersetzen. Variablennamen nie ändern,
+   dann funktionieren alle Bausteine aus basis.css unverändert.
+
+   Regeln (siehe LEITFADEN.md, Abschnitt Produkt):
+   - genau ein Akzent, für Hauptaktion und aktive Navigation
+   - drei Schriftrollen: Text, Zahlen/Labels (Mono), Titel (darf Charakter haben)
+   - Rundung 0–6 px, überall gleich
+   - Bildflächen neutral, wenn Bilder beurteilt werden
+   - Kontrast Text auf Fläche mindestens 4.5 : 1
+   - Kundenseiten der Nutzer tragen deren Design, nicht das der App
+
+   Die eingesetzten Werte sind das Beispiel Scatla Studio, Stil C.
+   ===================================================================== */
+:root {
+  --hs-font-titel: 'Cormorant Garamond', Georgia, serif;   /* Titel, z. B. kursiv */
+  --hs-font-text: 'IBM Plex Sans', system-ui, sans-serif;  /* Text */
+  --hs-font-zahlen: 'IBM Plex Mono', ui-monospace, monospace; /* Zahlen, Labels */
+  --hs-r: 2px;
+  --hs-h: 38px; --hs-fs: 15px; --hs-gap: 16px; --hs-pad: 40px;
+
+  --hs-canvas: #DDD8CD; --hs-flaeche: #F3F0E8; --hs-karte: #FBF9F4;
+  --hs-text: #1B1E17; --hs-text-neben: #545A4E; --hs-label: #6A7062;
+  --hs-linie: #C9C3B6; --hs-linie-leise: #DDD8CD; --hs-feld-rand: #8F9585; --hs-feld-grund: #FFFFFF;
+  --hs-bildflaeche: #D6D6D6;
+  /* Bei Produkten ist die Hauptaktion meist in der Akzentfarbe */
+  --hs-haupt-grund: #56643F; --hs-haupt-text: #FFFFFF; --hs-haupt-hover: #47532F;
+  --hs-akzent: #56643F; --hs-akzent-leise: #DCE3CF; --hs-auf-akzent: #FFFFFF;
+  --hs-fehler: #A3352A; --hs-fehler-leise: #F4E1DD;
+  --hs-gut: #3F6B3A; --hs-genuegend: #8A5A0B; --hs-genuegend-leise: #F2E8D5; --hs-hinweis-leise: #ECE8DE;
+}

@@ -1,0 +1,189 @@
+/* =====================================================================
+   Hausstil 1.3 · Basis
+   Gilt für alle Familien. Werte (Farben, Schriften, Rundung, Dichte)
+   kommen aus werkstatt.css, auftritt.css oder der Produkt-Vorlage.
+   Einbinden: zuerst die Familie, dann basis.css.
+   Klassen mit Präfix hs-, damit nichts mit bestehendem CSS kollidiert.
+   ===================================================================== */
+
+/* ---------- Dichte (überschreibt die Familie, wenn gesetzt) ---------- */
+[data-hs-dichte="kompakt"] { --hs-h: 30px; --hs-fs: 13px; --hs-gap: 12px; --hs-pad: 16px; }
+[data-hs-dichte="normal"]  { --hs-h: 36px; --hs-fs: 14px; --hs-gap: 16px; --hs-pad: 24px; }
+[data-hs-dichte="luftig"]  { --hs-h: 50px; --hs-fs: 18px; --hs-gap: 24px; --hs-pad: 40px; }
+
+/* ---------- Grundlage ---------- */
+/* Grundregeln mit :where(), damit sie keine Spezifität haben und Bausteine sie immer überschreiben */
+:where(.hs, .hs *, .hs *::before, .hs *::after) { box-sizing: border-box; }
+.hs { background: var(--hs-flaeche); color: var(--hs-text); font: var(--hs-fs)/1.5 var(--hs-font-text); -webkit-font-smoothing: antialiased; }
+:where(.hs) :where(h1, h2, h3, p, dl, dd, figure) { margin: 0; }
+:where(.hs) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.hs) :where(button) { cursor: pointer; }
+:where(.hs) :where(a) { color: var(--hs-text); text-underline-offset: 3px; }
+.hs :focus-visible { outline: 2px solid var(--hs-fokus, var(--hs-akzent)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hs *, .hs *::before, .hs *::after { transition: none !important; } }
+
+/* ---------- Schriftrollen ---------- */
+.hs-titel { font: 600 20px/1.2 var(--hs-font-titel); letter-spacing: -.01em; }
+.hs-lbl   { font: 500 11px var(--hs-font-zahlen); letter-spacing: .08em; text-transform: uppercase; color: var(--hs-label); }
+.hs-zahl  { font: 500 15px var(--hs-font-zahlen); }
+.hs-neben { color: var(--hs-text-neben); }
+
+/* ---------- Buttons ----------
+   Genau eine .hs-btn--haupt pro Ansicht. Keine Ausrufezeichen. */
+.hs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--hs-h); padding: 0 14px; border: 1px solid var(--hs-linie); border-radius: var(--hs-r); background: var(--hs-karte); color: var(--hs-text); font-weight: 500; white-space: nowrap; text-decoration: none; }
+.hs-btn:hover { border-color: var(--hs-text); }
+.hs-btn--haupt { background: var(--hs-haupt-grund); color: var(--hs-haupt-text); border-color: var(--hs-haupt-grund); }
+.hs-btn--haupt:hover { background: var(--hs-haupt-hover); border-color: var(--hs-haupt-hover); }
+.hs-btn--leise { background: transparent; border-color: transparent; color: var(--hs-text-neben); }
+.hs-btn--leise:hover { color: var(--hs-text); background: var(--hs-linie-leise); border-color: transparent; }
+.hs-btn--gefahr { background: transparent; color: var(--hs-fehler); border-color: var(--hs-fehler); }
+.hs-btn:disabled, .hs-btn[aria-disabled="true"] { opacity: .4; cursor: default; pointer-events: none; }
+
+/* ---------- Felder ----------
+   Label oben, Einheit im Feld, Hilfe oder Fehler darunter.
+   Fehlertext nennt Ursache und Lösung. */
+.hs-feld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.hs-feld > label { font-size: 13px; font-weight: 500; }
+.hs-input { display: flex; align-items: center; gap: 8px; height: var(--hs-h); padding: 0 10px; border: 1px solid var(--hs-feld-rand); border-radius: var(--hs-r); background: var(--hs-feld-grund); }
+.hs-input > input, .hs-input > select { flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; }
+.hs-input > .hs-einheit { color: var(--hs-label); font: 400 12px var(--hs-font-zahlen); }
+.hs-input--zahl > input { font: 500 14px var(--hs-font-zahlen); }
+.hs-input:focus-within { border-color: var(--hs-akzent); box-shadow: 0 0 0 3px var(--hs-akzent-leise); }
+.hs-feld--fehler .hs-input { border-color: var(--hs-fehler); box-shadow: 0 0 0 3px var(--hs-fehler-leise); }
+.hs-input:has(:disabled) { opacity: .45; }
+.hs-hilfe { font-size: 12px; color: var(--hs-text-neben); }
+.hs-fehlertext { font-size: 12px; color: var(--hs-fehler); }
+textarea.hs-textarea { width: 100%; min-height: 96px; padding: 8px 10px; border: 1px solid var(--hs-feld-rand); border-radius: var(--hs-r); background: var(--hs-feld-grund); resize: vertical; }
+textarea.hs-textarea:focus { outline: none; border-color: var(--hs-akzent); box-shadow: 0 0 0 3px var(--hs-akzent-leise); }
+
+/* ---------- Auswahl ---------- */
+.hs-seg { display: inline-flex; gap: 2px; padding: 2px; background: var(--hs-linie-leise); border-radius: calc(var(--hs-r) + 1px); }
+.hs-seg > button { height: calc(var(--hs-h) - 6px); padding: 0 12px; border: 0; border-radius: max(0px, calc(var(--hs-r) - 1px)); background: transparent; color: var(--hs-text-neben); font-weight: 500; white-space: nowrap; }
+.hs-seg > button[aria-pressed="true"] { background: var(--hs-akzent); color: var(--hs-auf-akzent); }
+.hs-seg > button:disabled { opacity: .45; cursor: not-allowed; }
+.hs-seg--voll { display: flex; } .hs-seg--voll > button { flex: 1; padding: 0 6px; }
+.hs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hs-chip { height: calc(var(--hs-h) - 6px); padding: 0 10px; border: 1px solid var(--hs-linie); border-radius: var(--hs-r); background: var(--hs-karte); font: 500 12px var(--hs-font-zahlen); }
+.hs-chip[aria-pressed="true"] { border-color: var(--hs-akzent); background: var(--hs-akzent-leise); box-shadow: inset 0 0 0 1px var(--hs-akzent); }
+.hs input[type="checkbox"], .hs input[type="radio"], .hs input[type="range"] { accent-color: var(--hs-akzent); }
+
+/* ---------- Zusammenfassung mit «Ändern» ----------
+   Statt langer Formulare: eine Zeile pro Einstellung, nur eine offen. */
+.hs-zf { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 14px var(--hs-pad); border-bottom: 1px solid var(--hs-linie-leise); }
+.hs-zf > .hs-lbl { grid-column: 1; }
+.hs-zf > .hs-wert { grid-column: 1; }
+.hs-zf > .hs-wert small { display: block; font-size: 12px; color: var(--hs-text-neben); }
+.hs-zf > a, .hs-zf > button { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 13px; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.hs-zf-offen { display: flex; flex-direction: column; gap: 12px; padding: 16px var(--hs-pad) 18px; border-bottom: 1px solid var(--hs-linie-leise); background: var(--hs-flaeche); }
+
+/* ---------- Hinweise ----------
+   Fettes Wort am Anfang: «Hinweis.», «Genügend.», «Fehler.» */
+.hs-hinweis { display: flex; gap: 10px; padding: 10px 12px; border-radius: var(--hs-r); background: var(--hs-hinweis-leise); font-size: 13px; }
+.hs-hinweis b { font-weight: 600; }
+.hs-hinweis--warn { background: var(--hs-genuegend-leise); } .hs-hinweis--warn b { color: var(--hs-genuegend); }
+.hs-hinweis--fehler { background: var(--hs-fehler-leise); } .hs-hinweis--fehler b { color: var(--hs-fehler); }
+
+/* ---------- Bewertung als Wort (Gut · Genügend · Ungenügend) ---------- */
+.hs-wort { font-weight: 600; letter-spacing: 0; }
+.hs-wort--gut { color: var(--hs-gut); }
+.hs-wort--genuegend { color: var(--hs-genuegend); }
+.hs-wort--ungenuegend { color: var(--hs-fehler); }
+.hs-details > summary { list-style: none; display: inline-flex; align-items: baseline; gap: 8px; cursor: pointer; }
+.hs-details > summary::-webkit-details-marker { display: none; }
+.hs-details > summary .hs-mehr { font: 400 12px var(--hs-font-text); color: var(--hs-text-neben); text-decoration: underline; text-underline-offset: 3px; }
+.hs-details > p { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--hs-text-neben); max-width: 260px; }
+
+/* ---------- Menü (Datei-Menü immer oben links neben der Marke) ---------- */
+.hs-menu { position: relative; }
+.hs-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: var(--hs-h); padding: 0 10px; border-radius: var(--hs-r); font-weight: 500; cursor: pointer; }
+.hs-menu > summary::-webkit-details-marker { display: none; }
+.hs-menu > summary:hover, .hs-menu[open] > summary { background: var(--hs-linie-leise); }
+.hs-panel { position: absolute; top: calc(var(--hs-h) + 6px); left: 0; z-index: 20; min-width: 300px; padding: 6px 0; background: var(--hs-karte); border: 1px solid var(--hs-linie); border-radius: var(--hs-r); box-shadow: 0 10px 28px rgba(0,0,0,.14); }
+.hs-panel > button, .hs-panel > a { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; border: 0; background: none; text-align: left; text-decoration: none; white-space: nowrap; }
+.hs-panel > button:hover, .hs-panel > a:hover { background: var(--hs-flaeche); }
+.hs-panel kbd { margin-left: auto; padding-left: 16px; font: 400 11px var(--hs-font-zahlen); color: var(--hs-label); white-space: nowrap; }
+.hs-panel hr { border: 0; border-top: 1px solid var(--hs-linie-leise); margin: 6px 0; }
+
+/* ---------- App-Gerüst (Werkzeug) ----------
+   Kopf: Marke · Datei-Menü · Kontext · Hauptaktion rechts.
+   Arbeitsfläche links, Inspektor 336 px rechts; am Handy Vorschau oben fixiert. */
+.hs-kopf { display: flex; align-items: center; gap: var(--hs-gap); height: calc(var(--hs-h) + 24px); padding: 0 var(--hs-pad); border-bottom: 1px solid var(--hs-linie); background: var(--hs-flaeche); }
+.hs-kopf > .hs-wachsen { flex-grow: 1; }
+.hs-geruest { display: grid; grid-template-columns: minmax(0, 1fr) 336px; }
+.hs-arbeit { min-width: 0; padding: var(--hs-pad); display: flex; flex-direction: column; gap: var(--hs-gap); }
+.hs-inspektor { border-left: 1px solid var(--hs-linie); background: var(--hs-karte); }
+.hs-schnellleiste { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hs-gap); padding: 10px 0; border-bottom: 1px solid var(--hs-linie-leise); }
+.hs-messwerte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--hs-gap); }
+.hs-messwerte dd { font: 500 15px var(--hs-font-zahlen); }
+.hs-messwerte small { display: block; margin-top: 2px; font-size: 12px; color: var(--hs-text-neben); }
+
+/* Bildfläche: immer neutral, unabhängig von Familie und Variante */
+.hs-bildflaeche { position: relative; background: var(--hs-bildflaeche, #D6D6D6); border-radius: var(--hs-r); display: grid; place-items: center; overflow: hidden; }
+
+@media (max-width: 860px) {
+  .hs-geruest { grid-template-columns: minmax(0, 1fr); }
+  .hs-inspektor { border-left: 0; border-top: 1px solid var(--hs-linie); }
+  .hs-bildflaeche { position: sticky; top: 0; z-index: 5; }
+  .hs-messwerte { grid-template-columns: 1fr 1fr; }
+  .hs-kopf { padding: 0 12px; gap: 8px; }
+}
+
+/* ---------- Marke im Kopf: App-Symbol 24 px + Name (E28, E36) ---------- */
+.hs-marke { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--hs-font-titel); letter-spacing: -.01em; color: var(--hs-text); text-decoration: none; white-space: nowrap; }
+.hs-marke > img, .hs-marke > svg { width: 24px; height: 24px; border-radius: 5px; flex: none; display: block; }
+@media (max-width: 860px) { .hs-marke > img, .hs-marke > svg { width: 22px; height: 22px; } }
+
+/* ---------- Fusszeile (E54, nach dem Muster von Scatla) ----------
+   <footer class="hs-fuss">
+     <a class="hs-fuss__marke" href="#ueber"><img src="favicon.svg" alt=""><span>App</span></a>
+     <span class="hs-fuss__satz">Kurzsatz</span>
+     <span class="hs-fuss__raum"></span>
+     <nav class="hs-fuss__links" aria-label="Fusszeile"><a href="#ueber">Über App</a><a href="…">Hilfe</a><a href="…/contact">Kontakt</a><a href="…">Datenschutz</a><a href="…">Impressum</a></nav>
+     <span class="hs-fuss__stand">© 2026 MrM Imagines · 1.0.0</span>
+   </footer> */
+.hs-fuss { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 14px max(var(--hs-pad), env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(var(--hs-pad), env(safe-area-inset-left, 0px)); border-top: 1px solid var(--hs-linie); background: var(--hs-flaeche); font: 500 11px var(--hs-font-zahlen); letter-spacing: .07em; text-transform: uppercase; color: var(--hs-text-neben); }
+.hs-fuss__marke { display: inline-flex; align-items: center; gap: 8px; color: var(--hs-text); text-decoration: none; text-transform: none; letter-spacing: 0; font: 600 13px var(--hs-font-titel); }
+.hs-fuss__marke > img, .hs-fuss__marke > svg { width: 16px; height: 16px; border-radius: 4px; display: block; }
+.hs-fuss__raum { flex-grow: 1; }
+.hs-fuss__links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.hs-fuss a { color: var(--hs-text-neben); text-decoration: none; }
+.hs-fuss a:hover, .hs-fuss a:focus-visible { color: var(--hs-text); text-decoration: underline; text-underline-offset: 4px; }
+.hs-fuss__marke:hover { text-decoration: none; }
+@media (max-width: 1024px) { .hs-fuss__links a, .hs-fuss__marke { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 860px) { .hs-fuss { flex-direction: column; align-items: flex-start; gap: 0; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); } .hs-fuss__raum { display: none; } .hs-fuss__links { flex-direction: column; gap: 0; } .hs-fuss__satz, .hs-fuss__stand { display: block; padding: 14px 0; line-height: 16px; } }
+
+/* ---------- Symbole (Lucide, 24er-Raster, Strich 1,6 px bei 16 px) ---------- */
+.hs-symbol { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hs-symbol--20 { width: 20px; height: 20px; stroke-width: 2; }
+.hs-symbol--32 { width: 32px; height: 32px; stroke-width: 1.5; }
+
+/* ---------- Kopf fest und Schnellleiste einzeilig in jeder Breite (E47) ---------- */
+.hs-kopf { position: sticky; top: 0; z-index: 6; }
+.hs-schnellleiste { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.hs-schnellleiste > * { flex: none; }
+
+/* ---------- Touch-Grössen für Handy und Tablet bis 1024 px (E47) ---------- */
+@media (max-width: 1024px) {
+  .hs-btn, .hs-seg > button, .hs-chip, .hs-menu > summary, .hs-zf > a, .hs-zf > button { min-height: 44px; }
+  .hs-btn--symbol, .hs-menu > summary { min-width: 44px; }
+  .hs-input { min-height: 46px; }
+  .hs-input > input, .hs-input > select, textarea.hs-textarea { font-size: 16px; }
+  .hs-input > input, .hs-input > select { min-height: 44px; }
+  .hs-panel > button, .hs-panel > a { min-height: 44px; }
+}
+
+/* ---------- Handy (E47): Menü-Blatt, Vorschau, sichere Ränder ---------- */
+@media (max-width: 860px) {
+  .hs-bildflaeche { max-height: 45vh; }
+  .hs-kopf { padding-top: env(safe-area-inset-top); }
+  .hs-bildflaeche { top: calc(var(--hs-h) + 24px); }
+  /* Datei-Menü als Blatt von unten */
+  .hs-menu[open]::before { content: ''; position: fixed; inset: 0; background: rgba(0,0,0,.28); z-index: 39; }
+  .hs-menu .hs-panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 40; min-width: 0; border-radius: 12px 12px 0 0; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+  .hs-menu .hs-panel > button, .hs-menu .hs-panel > a { min-height: 48px; }
+  /* Feste Leiste unten für die Hauptaktion, falls sie nicht im Kopf steht */
+  .hs-leiste-unten { position: sticky; bottom: 0; z-index: 30; display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--hs-flaeche); border-top: 1px solid var(--hs-linie); }
+  .hs-leiste-unten .hs-btn { flex: 1; }
+}
+/* Handy quer: Vorschau nicht fixieren */
+@media (max-width: 860px) and (max-height: 500px) { .hs-bildflaeche { position: relative; top: auto; } }
