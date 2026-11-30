@@ -22,7 +22,7 @@ cat > "$PLIST_PATH" <<PLIST
   <key>ProgramArguments</key>
   <array>
     <string>$NODE_BIN</string>
-    <string>$ROOT_DIR/server/admin-server.mjs</string>
+    <string>$ROOT_DIR/server/rollordner-server.mjs</string>
   </array>
   <key>WorkingDirectory</key>
   <string>$ROOT_DIR</string>

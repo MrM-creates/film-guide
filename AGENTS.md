@@ -1,23 +1,17 @@
-# AGENTS.md
+# FilmGuide · Regeln für alle Agenten
 
-## UI/UX Default Skills
+## Sprache
 
-For UI, UX, copy, navigation, style-system, design-token, font, and color tasks, prioritize:
+Schweizer Schreibweise in allen Texten. Verwende ss statt ß.
 
-1. `app-ui-foundation`
-2. `flider-ui-system`
-3. `frontend-skill` when stronger visual/art-direction work is needed
+## Gestaltung
 
-Skill paths:
+Es gilt der Skill [Hausstil](/Users/MrM/.codex/skills/hausstil/SKILL.md). Die Richtung nach E56 ist die Familie Produkt mit eigener Marke «Film Stock Guide». Die Oberfläche bleibt dunkel, mit Bernstein aus dem App-Symbol und Packshots als Bilder. Die Hausstil-Sitzung führt die Umstellung in einem eigenen Auftrag zuerst am iPhone durch. Grundlage sind der [Umstellungsplan](/Volumes/Interne%20SSD/Hausstil%20für%20Apps/05-Umstellungsplan.md) und die Skizze `19-Film-Stock-Guide-Skizze.html` im selben Ordner.
 
-- `/Users/MrM/.codex/skills/app-ui-foundation/SKILL.md`
-- `/Users/MrM/.codex/skills/flider-ui-system/SKILL.md`
-- `/Users/MrM/.codex/skills/frontend-skill/SKILL.md`
+## Filmdaten
 
-## Product And UI Defaults
+Fundus ist die einzige Quelle der Filme und Packshots. `npm run filme` holt eine Kopie aus Fundus. `data/films.json` und `img/filme/` sind erzeugte Dateien. Neue Filme und Korrekturen werden in Fundus gepflegt.
 
-- Start with app purpose, information architecture, layout contract, and copy contract before deep UI implementation.
-- Reuse existing skill references and local style patterns before inventing new style rules.
-- Keep user-facing language simple, human, and non-technical.
-- Prefer one primary action per screen.
-- Use progressive disclosure instead of exposing every option at once.
+## Supabase
+
+Supabase ist eine historische Quelle und darf nur gelesen werden. Zugangsschlüssel gehören nicht ins Projekt.

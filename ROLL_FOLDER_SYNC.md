@@ -48,7 +48,7 @@ Entfernen:
 scripts/uninstall-roll-folder-sync-agent.sh
 ```
 
-Der LaunchAgent startet den lokalen Server beim Login automatisch und startet ihn nach Absturz neu.
+Der LaunchAgent startet den lokalen Rollordner-Dienst beim Login automatisch und startet ihn nach einem Absturz neu. Wenn der LaunchAgent vor Auftrag 14 installiert wurde, installiere ihn nach der Übernahme erneut, damit er den neuen Dienst startet.
 Das Install-Skript prueft nach dem Start, ob die lokale URL wirklich erreichbar ist. Wenn nicht, gibt es den LaunchAgent-Status und das Fehlerlog aus.
 
 ## Logs

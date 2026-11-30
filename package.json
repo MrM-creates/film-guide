@@ -1,17 +1,8 @@
 {
   "scripts": {
-    "add-packshot": "node tools/add-packshot.js",
-    "admin:dev": "node server/admin-server.mjs",
-    "factsheets:import-repo": "node tools/import-repo-factsheets.mjs",
-    "packshots:import-local": "node tools/import-local-packshots.mjs",
+    "filme": "node scripts/filme-aus-fundus.mjs",
     "rolls:agent:install": "bash scripts/install-roll-folder-sync-agent.sh",
     "rolls:agent:uninstall": "bash scripts/uninstall-roll-folder-sync-agent.sh",
     "rolls:create-folders": "node tools/create-developed-roll-folders.mjs"
-  },
-  "dependencies": {
-    "@napi-rs/canvas": "^0.1.80",
-    "@supabase/supabase-js": "^2.87.1",
-    "pdf-parse": "^2.4.5",
-    "pdfjs-dist": "^5.4.296"
   }
 }

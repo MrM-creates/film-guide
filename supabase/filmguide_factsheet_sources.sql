@@ -1,3 +1,4 @@
+-- Archiv, seit Auftrag 14 nicht mehr in Gebrauch.
 -- FilmGuide factsheet source and proposal setup.
 -- Run this after the base FilmGuide setup in the Supabase SQL editor.
 
