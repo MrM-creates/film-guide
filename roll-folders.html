@@ -379,6 +379,19 @@
       errorBox: document.querySelector("#errorBox")
     };
 
+    // Die Seite merkt sich die eingetragene Adresse. Ein Profil des Film Stock Guide hat Vorrang.
+    const ADRESSE_KEY = 'filmGuideRollordnerEmail_v1';
+
+    function adresseMerken() {
+      try {
+        const adresse = els.userEmail.value.trim();
+        if (adresse) localStorage.setItem(ADRESSE_KEY, adresse);
+        else localStorage.removeItem(ADRESSE_KEY);
+      } catch {
+        // Ohne Speicher im Browser bleibt das Feld beim nächsten Öffnen leer.
+      }
+    }
+
     let lastPreview = null;
 
     init();
@@ -386,10 +399,13 @@
     async function init() {
       try {
         const profil = JSON.parse(localStorage.getItem('filmGuideUserProfile_v1'));
-        if (typeof profil?.email === 'string') els.userEmail.value = profil.email;
+        if (typeof profil?.email === 'string' && profil.email.trim()) els.userEmail.value = profil.email;
+        else els.userEmail.value = localStorage.getItem(ADRESSE_KEY) || '';
       } catch {
         // Ohne gespeichertes Profil kann die Adresse im Formular eingegeben werden.
+        try { els.userEmail.value = localStorage.getItem(ADRESSE_KEY) || ''; } catch { /* kein Speicher */ }
       }
+      els.userEmail.addEventListener("change", adresseMerken);
       try {
         const response = await fetch("/api/roll-folders/defaults");
         const defaults = await response.json();
@@ -444,6 +460,7 @@
     }
 
     async function runSync(dryRun) {
+      adresseMerken();
       setBusy(dryRun ? "Prüfe..." : "Erstelle...");
       showError("");
 

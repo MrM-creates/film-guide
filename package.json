@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "test": "node tests/daten-pruefen.mjs && node tests/funktionsvergleich.mjs",
+    "test": "node tests/daten-pruefen.mjs && node tests/funktionsvergleich.mjs && node tests/rollordner-seite.mjs",
     "test:daten": "node tests/daten-pruefen.mjs",
     "test:funktion": "node tests/funktionsvergleich.mjs",
     "filme": "node scripts/filme-aus-fundus.mjs",
