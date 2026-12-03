@@ -51,6 +51,27 @@ scripts/uninstall-roll-folder-sync-agent.sh
 Der LaunchAgent startet den lokalen Rollordner-Dienst beim Login automatisch und startet ihn nach einem Absturz neu. Wenn der LaunchAgent vor Auftrag 14 installiert wurde, installiere ihn nach der Übernahme erneut, damit er den neuen Dienst startet.
 Das Install-Skript prueft nach dem Start, ob die lokale URL wirklich erreichbar ist. Wenn nicht, gibt es den LaunchAgent-Status und das Fehlerlog aus.
 
+## Auf dem MacBook (unterwegs)
+
+Der Dienst läuft auf jedem Mac, an dem die Foto-SSD hängt, auch ausserhalb des Heimnetzes. Er braucht Internet (die entwickelten Rollen kommen aus der Tabelle) und die angeschlossene SSD.
+
+Einmal einrichten (Node und Git müssen installiert sein, prüfen mit `node -v`, sonst `brew install node`):
+
+```bash
+git clone https://github.com/MrM-creates/film-guide.git ~/FilmGuide
+cd ~/FilmGuide && npm run rolls:agent:install
+```
+
+Danach am MacBook öffnen:
+
+```text
+http://127.0.0.1:4173/roll-folders.html
+```
+
+- Das Ziel `/Volumes/Fotos/analog photography` passt, solange die SSD am MacBook «Fotos» heisst. Sonst einmal mit «Ordner wählen» setzen.
+- Die E-Mail-Adresse beim ersten Mal eintragen, die Seite merkt sich sie.
+- Neuen Stand holen: `cd ~/FilmGuide && git pull`. Ändert sich der Dienst selbst, danach `npm run rolls:agent:install` erneut ausführen.
+
 ## Logs
 
 ```text
