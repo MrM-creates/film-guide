@@ -714,6 +714,7 @@ function rolleSeiteZeichnen() {
         <div class="detail">
             <header class="detail__kopf">
                 <p class="detail__status"><span class="status-wort">${escapeHtml(status)}</span> · <span class="zahl">${escapeHtml(getRollCode(roll))}</span></p>
+                ${typeof scanMeldungHtml === 'function' ? scanMeldungHtml(roll.id) : ''}
                 <h1 class="detail__titel" id="rolleTitel">${escapeHtml(rolleTitel(roll))}</h1>
                 ${film ? `<button type="button" class="textknopf film-ansehen" data-aktion="film-ansehen" data-film-id="${escapeHtml(film.id)}">Film ansehen ${symbol('weiter')}</button>` : ''}
             </header>
@@ -1120,6 +1121,8 @@ async function rolleSpeichern(eingaben, rollId, {ausFormular = false, bleiben = 
     }
 
     saveRolls();
+    /* am Computer: Scan-Ordner gleich anlegen, sobald die Rolle entwickelt ist (js/scan-ordner.js) */
+    if (status === 'Entwickelt' && existingRoll?.status !== 'Entwickelt' && typeof scanOrdnerAutomatisch === 'function') scanOrdnerAutomatisch(roll);
     if (ausFormular) await blattSchliessen();
     if (!rollId) {
         await navZurBasis();

@@ -7,7 +7,39 @@
 
 const SCAN_KEY = 'filmGuideScanOrdner_v1';
 const SCAN_STATUS = 'Entwickelt';
-const scanOrdner = {griff: null, geladen: false, plan: null, ergebnis: null, fehler: '', laeuft: false};
+const scanOrdner = {griff: null, geladen: false, plan: null, ergebnis: null, fehler: '', laeuft: false, meldung: null};
+
+/* Sobald eine Rolle als entwickelt markiert wird: ihren Ordner gleich anlegen, wenn am Computer
+   ein Speicherort gewählt ist. Die Meldung steht danach in der Rolle. */
+async function scanOrdnerAutomatisch(roll) {
+    if (!scanOrdnerMoeglich() || !String(roll.name || '').trim()) return;
+    const griff = await scanGriffLaden();
+    if (!griff) return;
+    const name = scanOrdnerName(roll, scanEinstellungen().rollId);
+    const melden = (art, text) => {
+        scanOrdner.meldung = {rollId: roll.id, art, text};
+        if (typeof rolleSeiteZeichnen === 'function' && offeneRolleId === roll.id) rolleSeiteZeichnen();
+    };
+    try {
+        if (!await scanZugriff(griff)) return melden('warn', 'Scan-Ordner nicht angelegt: Chrome hat den Zugriff auf den Speicherort nicht erlaubt. Lege ihn unter «Profil › Scan-Ordner» an.');
+        try {
+            await griff.getDirectoryHandle(name);
+            return melden('info', `Schon vorhanden: ${name}`);
+        } catch (fehler) {
+            if (fehler?.name !== 'NotFoundError') throw fehler;
+        }
+        await griff.getDirectoryHandle(name, {create: true});
+        melden('info', `Angelegt in «${griff.name}»: ${name}`);
+    } catch {
+        melden('warn', `Scan-Ordner nicht angelegt: «${griff.name}» ist nicht erreichbar. Schliesse die Foto-SSD an und lege ihn unter «Profil › Scan-Ordner» an.`);
+    }
+}
+
+function scanMeldungHtml(rollId) {
+    const m = scanOrdner.meldung;
+    if (!m || m.rollId !== rollId) return '';
+    return `<p class="hs-hinweis${m.art === 'warn' ? ' hs-hinweis--warn' : ''} scan-meldung"><span><b>${m.art === 'warn' ? 'Hinweis.' : 'Scan-Ordner.'}</b> ${escapeHtml(m.text)}</span></p>`;
+}
 
 function scanOrdnerMoeglich() {
     return typeof window.showDirectoryPicker === 'function' && !window.matchMedia('(pointer: coarse)').matches;
@@ -96,7 +128,7 @@ function scanOrdnerZeigen(kopf, inhalt, aktion) {
             </section>`;
     }
     inhalt.innerHTML = `
-        <p class="blatt__hinweis">Legt auf der Foto-SSD für jede entwickelte Rolle einen Ordner an, benannt nach ihrem Ordnernamen. Vorhandene Ordner bleiben, gelöscht wird nichts. Den Ordnernamen änderst du in der Rolle unter «Bearbeiten».</p>
+        <p class="blatt__hinweis">Markierst du an diesem Computer eine Rolle als entwickelt, entsteht ihr Ordner auf der Foto-SSD von selbst, benannt nach ihrem Ordnernamen. Für Rollen, die du am iPhone weitergeschaltet hast, tippe hier auf «Ordner prüfen». Vorhandene Ordner bleiben, gelöscht wird nichts.</p>
         <ul class="zeilen">
             <li><div class="zeile zeile--blatt">
                 <span class="zeile__text"><span class="zeile__titel">Speicherort</span><span class="zeile__meta">${escapeHtml(griff ? griff.name : 'Noch nicht gewählt')}</span></span>

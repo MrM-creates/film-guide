@@ -61,6 +61,19 @@ const befunde = [];
   if (JSON.stringify(ohne) !== JSON.stringify(['26-08-02_Kodak_ColorPlus_200_Hasselblad', '26-09-14_Ektar_100_Mamiya_7'])) befunde.push('Ohne Roll-ID: ' + JSON.stringify(ohne));
   const posts = attrappe.anfragen.filter(a => a.methode === 'POST').length;
   if (posts) befunde.push(`${posts} Änderung(en) ans Apps Script gesendet`);
+  /* als entwickelt markieren: Ordner entsteht von selbst */
+  await seite.click('#scanRollId');                          // Roll-ID wieder an
+  await seite.evaluate(() => navZurBasis());
+  await seite.click('.rollen-zeile[data-roll-id="roll_g2"]');
+  await seite.click('#rolleStatusKnopf');                    // Als entwickelt markieren
+  await seite.waitForFunction(() => document.querySelector('.scan-meldung'));
+  const nachStatus = await seite.evaluate(() => [...window.__scanWurzel.kinder.keys()].includes('26-10-28_800T_Nikon_FM2_R002'));
+  if (!nachStatus) befunde.push('Als entwickelt markiert: Ordner 26-10-28_800T_Nikon_FM2_R002 nicht angelegt');
+  const meldung = await seite.locator('.scan-meldung').innerText();
+  if (!meldung.includes('Angelegt in «analog photography»')) befunde.push('Meldung in der Rolle: ' + meldung);
+  await warteRuhe(seite, attrappe);
+  const upsert = attrappe.anfragen.filter(a => a.methode === 'POST');
+  if (upsert.length !== 1 || upsert[0].body.roll.status !== 'Entwickelt') befunde.push('Status ans Apps Script: ' + JSON.stringify(upsert.map(a => a.body.action)));
   befunde.push(...fehler);
   await kontext.close();
 }
@@ -85,4 +98,4 @@ if (befunde.length) {
   console.log('Scan-Ordner nicht bestanden:\n' + befunde.map(b => '  - ' + b).join('\n'));
   process.exit(1);
 }
-console.log('Scan-Ordner bestanden: gleiche Ordner wie der Rollordner-Dienst, vorhandene bleiben, am iPhone nicht sichtbar.');
+console.log('Scan-Ordner bestanden: gleiche Ordner wie der Rollordner-Dienst, Ordner entsteht beim Markieren als entwickelt, vorhandene bleiben, am iPhone nicht sichtbar.');
