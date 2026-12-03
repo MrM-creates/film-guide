@@ -155,8 +155,9 @@ async function szenario(name, {attrappe, localStorage}, schritte) {
     ['Kameraauswahl beim Anlegen', s => treiber.kameraOptionen(s)],
     ['Kameraauswahl einer Rolle mit alter Kamera', s => treiber.kameraOptionen(s, 'roll_n3')],
     ['Rolle aus Film anlegen', s => treiber.rolleAnlegen(s, {ausFilm: 'kodak_portra_400', kamera: 'nikon-f3', format: '135', notiz: 'Erste Rolle'})],
-    /* Heute ersetzt die Antwort auf eine Änderung die Kameras aus Fundus durch die alten aus der Tabelle,
-       bis die Seite neu geladen wird (Befund, gemeldet an die Sitzung «FilmGuide und Fundus»). */
+    /* Auf main 7e8cd5b ersetzte die Antwort auf eine Änderung die Kameras aus Fundus durch die alten aus
+       der Tabelle, bis die Seite neu geladen wurde (Befund F2). Behoben am 3.12.2026, die Abweichungen
+       stehen einzeln in tests/referenz/abweichungen.json. */
     ['Kameraauswahl nach dem Speichern', s => treiber.kameraOptionen(s)],
     ['Rolle bearbeiten, Kamera bleibt', s => treiber.rolleBearbeiten(s, 'roll_n1', {notiz: 'Neue Notiz'})],
     ['Neu laden', s => neuLaden(s)],

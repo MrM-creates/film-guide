@@ -2,7 +2,8 @@
    Unverändert aus dem FilmGuide (main 7e8cd5b) übernommen: Profil und Freigabe, Rollen, Kameras,
    Objektive, Aufrufe an das Apps Script, localStorage, Ordnername und Roll-ID.
    Abweichungen (je mit Kommentar): Knopf «Objektive» im Kopf entfällt (liegt im Blatt «Profil»),
-   die Suche findet auch das Datum in der neuen Schreibweise 24.11.2026 (Begriffe aus Stufe 2).
+   die Suche findet auch das Datum in der neuen Schreibweise 24.11.2026 (Begriffe aus Stufe 2),
+   beim Fundus-Profil ersetzt die Antwort auf eine Rollenänderung die Kameras nicht mehr (Befund F2).
    Die Oberfläche steht in js/oberflaeche.js. */
 const ROLLS_KEY = 'filmGuideRolls_v1';
 const CAMERAS_KEY = 'filmGuideCameras_v1';
@@ -587,7 +588,9 @@ async function syncRollMutation(action, roll) {
             cacheRolls();
             renderRolls();
         }
-        if (Array.isArray(payload.cameras)) {
+        /* Befund F2: Beim Fundus-Profil bleiben die Kameras aus Fundus; die Antwort der Tabelle
+           enthält nur alte Kameras von früher und würde sie bis zum Neuladen ersetzen. */
+        if (Array.isArray(payload.cameras) && !hatFundusAusruestung()) {
             camerasData = mergeSyncedCameras(payload.cameras);
             cacheCameras();
         }

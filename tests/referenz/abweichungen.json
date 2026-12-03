@@ -4,9 +4,162 @@
     {
       "teil": "gast",
       "schritt": "Rollenliste",
-      "pfad": ["wert", "{\"suche\":\"24.11\"}"],
-      "erwartet": ["roll_g4"],
+      "pfad": [
+        "wert",
+        "{\"suche\":\"24.11\"}"
+      ],
+      "erwartet": [
+        "roll_g4"
+      ],
       "grund": "Begriffe aus Stufe 2: Das Datum der Rolle steht neu als 24.11.2026 da. Die Suche findet die Rolle darum auch über diese Schreibweise; die alte Schreibweise 26-11-24 findet sie weiterhin."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Kameraauswahl nach dem Speichern",
+      "pfad": [
+        "wert"
+      ],
+      "erwartet": [
+        {
+          "wert": "",
+          "text": "Kamera wählen",
+          "gewaehlt": true
+        },
+        {
+          "wert": "nikon-f2as",
+          "text": "Nikon F2AS",
+          "gewaehlt": false
+        },
+        {
+          "wert": "nikon-f3",
+          "text": "Nikon F3",
+          "gewaehlt": false
+        },
+        {
+          "wert": "nikon-fe2",
+          "text": "Nikon FE2",
+          "gewaehlt": false
+        },
+        {
+          "wert": "rolleiflex",
+          "text": "Rolleiflex 2.8F",
+          "gewaehlt": false
+        }
+      ],
+      "grund": "Befund F2, behoben am 3.12.2026 auf Wunsch des Nutzers: Beim Fundus-Profil ersetzte die Antwort auf eine Rollenänderung die Kameras aus Fundus durch alte Kameras aus der Tabelle, die Kameraauswahl war bis zum Neuladen leer. Jetzt bleiben die Kameras aus Fundus, und die alten Tabellen-Kameras werden nicht mehr in localStorage geschrieben."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Rolle aus Film anlegen",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Kameraauswahl nach dem Speichern",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Rolle bearbeiten, Kamera bleibt",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Neu laden",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Rolle bearbeiten, andere Kamera",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Status weiter",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Rolle löschen",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Jetzt abgleichen",
+      "pfad": [
+        "speicher",
+        "filmGuideCameras_v1"
+      ],
+      "erwartet": null,
+      "grund": "Befund F2 (siehe oben)."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Rolle aus Film anlegen",
+      "pfad": [
+        "rollen",
+        "2",
+        "kamera"
+      ],
+      "erwartet": "Rolleiflex 2.8F",
+      "grund": "Befund F2: Die Rolle zeigt nach dem Speichern weiter den Namen der Kamera aus Fundus («Rolleiflex 2.8F») statt des alten Tabellen-Namens."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Kameraauswahl nach dem Speichern",
+      "pfad": [
+        "rollen",
+        "2",
+        "kamera"
+      ],
+      "erwartet": "Rolleiflex 2.8F",
+      "grund": "Befund F2: Die Rolle zeigt nach dem Speichern weiter den Namen der Kamera aus Fundus («Rolleiflex 2.8F») statt des alten Tabellen-Namens."
+    },
+    {
+      "teil": "nutzer",
+      "schritt": "Rolle bearbeiten, Kamera bleibt",
+      "pfad": [
+        "rollen",
+        "2",
+        "kamera"
+      ],
+      "erwartet": "Rolleiflex 2.8F",
+      "grund": "Befund F2: Die Rolle zeigt nach dem Speichern weiter den Namen der Kamera aus Fundus («Rolleiflex 2.8F») statt des alten Tabellen-Namens."
     }
   ]
 }
