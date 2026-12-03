@@ -2,6 +2,8 @@
    Legt auf der Foto-SSD für jede entwickelte Rolle einen Ordner an, wie der Rollordner-Dienst
    (tools/create-developed-roll-folders.mjs): Ordnername der Rolle, mit angehängter Roll-ID,
    vorhandene Ordner bleiben, gelöscht wird nichts.
+   Ordner entstehen beim Markieren als entwickelt und nach jedem Abgleich am Computer (erstes Mal
+   pro Gerät nach «Ordner prüfen»).
    Nur am Computer in Chrome oder Edge (File System Access API). Speicherort und Einstellung
    gelten pro Gerät; der gewählte Ordner bleibt im Browser (IndexedDB), nichts geht ins Netz. */
 
@@ -128,7 +130,7 @@ function scanOrdnerZeigen(kopf, inhalt, aktion) {
             </section>`;
     }
     inhalt.innerHTML = `
-        <p class="blatt__hinweis">Markierst du an diesem Computer eine Rolle als entwickelt, entsteht ihr Ordner auf der Foto-SSD von selbst, benannt nach ihrem Ordnernamen. Für Rollen, die du am iPhone weitergeschaltet hast, tippe hier auf «Ordner prüfen». Vorhandene Ordner bleiben, gelöscht wird nichts.</p>
+        <p class="blatt__hinweis">Für jede entwickelte Rolle entsteht auf der Foto-SSD ein Ordner, benannt nach ihrem Ordnernamen: sofort, wenn du die Rolle an diesem Computer als entwickelt markierst, und für Rollen vom iPhone beim nächsten Öffnen der App hier. Beim ersten Mal prüfst du die Liste einmal selbst. Vorhandene Ordner bleiben, gelöscht wird nichts.</p>
         <ul class="zeilen">
             <li><div class="zeile zeile--blatt">
                 <span class="zeile__text"><span class="zeile__titel">Speicherort</span><span class="zeile__meta">${escapeHtml(griff ? griff.name : 'Noch nicht gewählt')}</span></span>
@@ -194,10 +196,12 @@ async function scanOrdnerPruefen() {
             else throw new Error(`«${name}» konnte nicht geprüft werden. Prüfe, ob die Foto-SSD angeschlossen ist.`);
         }
     }
+    if (!plan.neu.length) scanEinstellungenSichern({eingerichtet: true});
     return plan;
 }
 
 async function scanOrdnerAnlegen(plan) {
+    scanEinstellungenSichern({eingerichtet: true});
     let angelegt = 0;
     for (const name of plan.neu) {
         try {
@@ -239,4 +243,68 @@ document.addEventListener('change', event => {
     scanEinstellungenSichern({rollId: event.target.checked});
     Object.assign(scanOrdner, {plan: null, ergebnis: null, fehler: ''});
     scanNeuZeichnen();
+});
+
+/* Nach jedem Abgleich am Computer (auch beim Öffnen): fehlende Ordner entwickelter Rollen anlegen,
+   z. B. für Rollen, die am iPhone als entwickelt markiert wurden. Beim ersten Mal auf einem Gerät
+   entscheidest du selbst («Ordner prüfen»), danach geht es von selbst. Ist die Foto-SSD nicht
+   angeschlossen, passiert nichts. */
+let scanNachAbgleichLaeuft = false;
+async function scanOrdnerNachAbgleich({mitKlick = false} = {}) {
+    if (scanNachAbgleichLaeuft || !scanOrdnerMoeglich() || !hasApprovedAccess()) return;
+    const griff = await scanGriffLaden();
+    if (!griff) return;
+    scanNachAbgleichLaeuft = true;
+    try {
+        const art = {mode: 'readwrite'};
+        let recht = await griff.queryPermission?.(art);
+        if (recht !== 'granted' && mitKlick) recht = await griff.requestPermission?.(art);
+        const mitRollId = scanEinstellungen().rollId;
+        const namen = [...new Set(rollsData
+            .filter(r => String(r.status || '').trim() === SCAN_STATUS && String(r.name || '').trim())
+            .map(r => scanOrdnerName(r, mitRollId)).filter(Boolean))];
+        if (recht !== 'granted') {
+            if (namen.length) scanHinweis(`<b>Scan-Ordner.</b> Chrome fragt, ob die App in «${escapeHtml(griff.name)}» Ordner anlegen darf.`, 'Erlauben');
+            return;
+        }
+        try { for await (const _ of griff.keys()) break; } catch { return; } /* SSD nicht angeschlossen */
+        const fehlt = [];
+        for (const name of namen) {
+            try { await griff.getDirectoryHandle(name); } catch (fehler) { if (fehler?.name === 'NotFoundError') fehlt.push(name); }
+        }
+        if (!fehlt.length) {
+            scanEinstellungenSichern({eingerichtet: true});
+            if (mitKlick) scanHinweis('');
+            return;
+        }
+        if (!scanEinstellungen().eingerichtet) {
+            scanHinweis(`<b>Scan-Ordner.</b> ${fehlt.length === 1 ? '1 Ordner fehlt' : `${fehlt.length} Ordner fehlen`} auf der Foto-SSD.`, 'Prüfen', 'pruefen');
+            return;
+        }
+        const angelegt = [];
+        for (const name of fehlt) {
+            try { await griff.getDirectoryHandle(name, {create: true}); angelegt.push(name); } catch { break; }
+        }
+        if (angelegt.length) scanHinweis(`<b>Scan-Ordner.</b> ${angelegt.length === 1 ? '1 Ordner' : `${angelegt.length} Ordner`} angelegt in «${escapeHtml(griff.name)}»: <span class="zahl">${angelegt.map(escapeHtml).join(', ')}</span>`, 'Ausblenden', 'aus');
+    } catch {
+        /* still: «Ordner prüfen» bleibt im Profil */
+    } finally {
+        scanNachAbgleichLaeuft = false;
+    }
+}
+
+function scanHinweis(html, knopf = '', aktion = 'erlauben') {
+    const ziel = $('scanHinweis');
+    if (!ziel) return;
+    ziel.hidden = !html;
+    ziel.innerHTML = html ? `<span>${html}</span>${knopf ? `<button type="button" class="textknopf" data-scan="${aktion}">${escapeHtml(knopf)}</button>` : ''}` : '';
+}
+
+document.addEventListener('click', event => {
+    const knopf = event.target.closest('[data-scan]');
+    if (!knopf) return;
+    const aktion = knopf.dataset.scan;
+    if (aktion === 'aus') return scanHinweis('');
+    if (aktion === 'pruefen') { scanHinweis(''); profilOeffnen(); return profilZeigen('ordner'); }
+    scanOrdnerNachAbgleich({mitKlick: true});
 });

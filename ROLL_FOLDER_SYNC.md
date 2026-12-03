@@ -2,7 +2,7 @@
 
 Lokaler Helfer fuer Scan-Ordner auf dem Mac mini.
 
-**Einfacher am Computer:** Im Film Stock Guide in Chrome oder Edge unter «Meine Rollen › Profil › Scan-Ordner» den Ordner auf der Foto-SSD wählen und «Ordner prüfen», dann «Ordner anlegen». Das geht auf jedem Mac ohne Installation, auch unterwegs. Gleiche Regeln wie dieser Dienst: ein Ordner pro entwickelter Rolle, Ordnername mit Roll-ID, vorhandene Ordner bleiben.
+**Einfacher am Computer:** Im Film Stock Guide in Chrome oder Edge unter «Meine Rollen › Profil › Scan-Ordner» den Ordner auf der Foto-SSD wählen und einmal «Ordner prüfen», dann «Ordner anlegen». Danach entstehen die Ordner von selbst: beim Markieren als entwickelt am Computer und für Rollen vom iPhone beim nächsten Öffnen der App am Computer. Das geht auf jedem Mac ohne Installation, auch unterwegs. Gleiche Regeln wie dieser Dienst: ein Ordner pro entwickelter Rolle, Ordnername mit Roll-ID, vorhandene Ordner bleiben.
 
 ## UI
 

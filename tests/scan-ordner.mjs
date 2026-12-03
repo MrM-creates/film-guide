@@ -74,6 +74,16 @@ const befunde = [];
   await warteRuhe(seite, attrappe);
   const upsert = attrappe.anfragen.filter(a => a.methode === 'POST');
   if (upsert.length !== 1 || upsert[0].body.roll.status !== 'Entwickelt') befunde.push('Status ans Apps Script: ' + JSON.stringify(upsert.map(a => a.body.action)));
+  /* am iPhone als entwickelt markiert, danach am Computer abgeglichen: Ordner entsteht von selbst */
+  attrappe.daten.get(GAST_ADRESSE).rolls.find(r => r.id === 'roll_g4').status = 'Entwickelt';
+  await seite.evaluate(() => navZurBasis());
+  await seite.evaluate(() => syncAllData());
+  await seite.waitForFunction(() => !document.querySelector('#scanHinweis').hidden, null, {timeout: 5000}).catch(() => {});
+  const erwartet = await seite.evaluate(() => scanOrdnerName(rollsData.find(r => r.id === 'roll_g4'), true));
+  const da = await seite.evaluate(n => window.__scanWurzel.kinder.has(n), erwartet);
+  if (!da) befunde.push(`Nach dem Abgleich: Ordner ${erwartet} nicht angelegt`);
+  const hinweis = await seite.locator('#scanHinweis').innerText().catch(() => '');
+  if (!hinweis.includes('angelegt')) befunde.push('Hinweis nach dem Abgleich: ' + hinweis);
   befunde.push(...fehler);
   await kontext.close();
 }
@@ -98,4 +108,4 @@ if (befunde.length) {
   console.log('Scan-Ordner nicht bestanden:\n' + befunde.map(b => '  - ' + b).join('\n'));
   process.exit(1);
 }
-console.log('Scan-Ordner bestanden: gleiche Ordner wie der Rollordner-Dienst, Ordner entsteht beim Markieren als entwickelt, vorhandene bleiben, am iPhone nicht sichtbar.');
+console.log('Scan-Ordner bestanden: gleiche Ordner wie der Rollordner-Dienst, Ordner entsteht beim Markieren als entwickelt und nach dem Abgleich am Computer, vorhandene bleiben, am iPhone nicht sichtbar.');

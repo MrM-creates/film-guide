@@ -292,6 +292,8 @@ function setRollsSyncStatus(message) {
     if (/synchronisiert$/i.test(abgleichMeldung) && !/nicht synchronisiert$/i.test(abgleichMeldung)) letzterAbgleich = Date.now();
     abgleichHinweisZeigen();
     if (profilAnsicht === 'uebersicht' && $('blattProfil').open) profilZeigen('uebersicht');
+    /* am Computer: fehlende Scan-Ordner nach jedem Abgleich anlegen (js/scan-ordner.js) */
+    if (abgleichMeldung === 'Synchronisiert' && typeof scanOrdnerNachAbgleich === 'function') scanOrdnerNachAbgleich();
 }
 
 function abgleichProblem() {

@@ -392,3 +392,5 @@ a.zeile { text-decoration: none; color: var(--hs-text); }
 .ordner-liste { list-style: none; margin: 0; padding: 8px 12px; border: 1px solid var(--hs-linie); border-radius: var(--hs-r); background: var(--hs-karte); max-height: 240px; overflow-y: auto; }
 .ordner-liste li { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
 .scan-meldung { margin-top: 8px !important; font-size: 14px; overflow-wrap: anywhere; }
+.scan-hinweis { align-items: center; margin: 0 var(--rand) 12px; padding: 4px 4px 4px 12px; font-size: 14px; overflow-wrap: anywhere; }
+.scan-hinweis > span { flex: 1; min-width: 0; }
