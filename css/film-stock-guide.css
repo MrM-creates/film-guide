@@ -387,3 +387,7 @@ a.zeile { text-decoration: none; color: var(--hs-text); }
   .filterknopf { padding: 0 10px; }
   .filterknopf .hs-symbol { display: none; }
 }
+
+/* Scan-Ordner: Liste der Ordner, die entstehen */
+.ordner-liste { list-style: none; margin: 0; padding: 8px 12px; border: 1px solid var(--hs-linie); border-radius: var(--hs-r); background: var(--hs-karte); max-height: 240px; overflow-y: auto; }
+.ordner-liste li { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }

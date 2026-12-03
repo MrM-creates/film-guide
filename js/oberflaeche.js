@@ -1225,12 +1225,15 @@ function profilZeigen(ansicht, id = '') {
                 </button></li>
                 ${bereit && !fundus ? `<li><button type="button" class="zeile zeile--blatt" data-profil="objektive">
                     <span class="zeile__text"><span class="zeile__titel">Objektive</span></span><span class="zeile__wert">${lensesData.length}</span>${symbol('weiter')}
-                </button></li>` : ''}` : ''}
+                </button></li>` : ''}
+                ${typeof scanOrdnerZeile === 'function' ? scanOrdnerZeile() : ''}` : ''}
             </ul>
             <ul class="zeilen" id="profilRechtliches"></ul>`;
         rechtlichesZeilen();
         return;
     }
+
+    if (ansicht === 'ordner') return scanOrdnerZeigen(kopf, inhalt, aktion);
 
     if (ansicht === 'kameras') {
         kopf.innerHTML = kopfZeile(zurueckZu('uebersicht', 'Profil'), 'Kameras', fundus ? '' : `<button type="button" class="hs-btn hs-btn--leise" data-profil="kamera">${symbol('plus')}Hinzufügen</button>`);
@@ -1545,6 +1548,7 @@ $('rollForm').addEventListener('input', e => {
 $('profilForm').addEventListener('submit', e => {
     if (profilAnsicht === 'kamera') return saveCameraFromForm(e, profilBearbeitetId);
     if (profilAnsicht === 'objektiv') return saveLensFromForm(e, profilBearbeitetId);
+    if (profilAnsicht === 'ordner') return scanOrdnerAktion(e);
     e.preventDefault();
 });
 $('zugriffForm').addEventListener('submit', saveProfileFromForm);

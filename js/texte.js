@@ -4,7 +4,7 @@
    Kommt ein Dienst dazu, Datenschutz anpassen und das Stand-Datum nachführen. */
 
 const KONTAKT = 'mrmimagines@gmail.com';
-const STAND = '30. November 2026';
+const STAND = '3. Dezember 2026';
 const JAHR = new Date().getFullYear();
 
 const TEXTE = {
@@ -87,7 +87,7 @@ const TEXTE = {
             </section>
             <section class="text-abschnitt">
                 <h3 class="abschnitt__titel">7 · Speicherung im Browser, Cookies, Tracking</h3>
-                <p>Profil, Rollen, Kameras und Objektive legt die App im Speicher deines Browsers ab (localStorage). Dort merkt sie sich auch, welchen Bereich du zuletzt offen hattest. Du kannst diese Daten über die Website-Daten deines Browsers löschen. Die App setzt keine Cookies und nutzt keine Statistik- oder Werbedienste.</p>
+                <p>Profil, Rollen, Kameras und Objektive legt die App im Speicher deines Browsers ab (localStorage). Dort merkt sie sich auch, welchen Bereich du zuletzt offen hattest. Am Computer kannst du in Chrome oder Edge einen Ordner für Scans wählen: Die App merkt sich diesen Ordner und die Einstellung dazu nur auf diesem Gerät und legt darin Ordner für deine Rollen an, ohne Daten zu übertragen. Du kannst diese Daten über die Website-Daten deines Browsers löschen. Die App setzt keine Cookies und nutzt keine Statistik- oder Werbedienste.</p>
             </section>
             <section class="text-abschnitt">
                 <h3 class="abschnitt__titel">8 · Aufbewahrung</h3>

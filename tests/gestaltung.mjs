@@ -66,6 +66,7 @@ const ZUSTAENDE = [
   {name: 'kamera-neu', profil: 'gast', haupt: blattAktion, schritte: async s => { await profilBlatt(s); await s.click('[data-profil="kameras"]'); await s.click('#profilKopf [data-profil="kamera"]'); }},
   {name: 'objektive-gast', profil: 'gast', schritte: async s => { await profilBlatt(s); await s.click('[data-profil="objektive"]'); }},
   {name: 'objektiv-bearbeiten', profil: 'gast', haupt: blattAktion, schritte: async s => { await profilBlatt(s); await s.click('[data-profil="objektive"]'); await s.click('[data-profil="objektiv"][data-id="lens_g1"]'); }},
+  {name: 'scan-ordner', profil: 'gast', nurBreit: true, nurMac: true, schritte: async s => { await profilBlatt(s); await s.click('[data-profil="ordner"]'); }},
   {name: 'profil-aendern', profil: 'gast', haupt: blattAktion, schritte: async s => { await profilBlatt(s); await s.click('[data-aktion="profil-aendern"]'); }},
   {name: 'rollen-nutzer', profil: 'nutzer', haupt: '#rolleAnlegenKnopf', schritte: async s => { await zuRollen(s); }},
   {name: 'profil-nutzer', profil: 'nutzer', schritte: async s => { await profilBlatt(s); }},
@@ -130,9 +131,10 @@ const ergebnisse = [];
 const fremd = new Set();
 const seitenFehler = [];
 
-if (BREIT) ZUSTAENDE.splice(0, ZUSTAENDE.length, ...ZUSTAENDE.filter(z => z.name !== 'filme-kopf-erscheint'));
+ZUSTAENDE.splice(0, ZUSTAENDE.length, ...ZUSTAENDE.filter(z => BREIT ? z.name !== 'filme-kopf-erscheint' : !z.nurBreit));
 for (const z of ZUSTAENDE) {
   for (const g of GERAETE) {
+    if (z.nurMac && g.breite <= 1024) continue; /* nur am Computer mit Maus (Scan-Ordner) */
     const attrappe = attrappeFuer(z.profil);
     const {kontext, seite, fremd: f, fehler} = await neueSeite(browser, {breite: g.breite, hoehe: g.hoehe, skala: BREIT ? 1 : 2, mobil: g.mobil ?? true, attrappe, localStorage: speicherFuer(z.profil)});
     attrappe.fehlerModus = Boolean(z.fehler);
